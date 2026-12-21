@@ -96,7 +96,7 @@ public class JJKMod {
     }
 
     /** Vanilla caps max health at 1024; Rika and the Disasters (with curses' doubled health) go past it. */
-    public static final double HEALTH_CAP = 4096;
+    public static final double HEALTH_CAP = 1_000_000;   // JJK Additions: was 4096, which capped Sukuna at 4096 without AttributeFix
 
     private static void raiseHealthCap() {
         try {

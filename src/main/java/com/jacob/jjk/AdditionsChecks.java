@@ -111,22 +111,29 @@ public final class AdditionsChecks {
         }
         c.discard();
 
-        // One melee hit and one technique hit each deal 2x
-        CurseEntity glutton = spawn(level, ModEntities.type(CurseType.GLUTTON), 24.5);
-        Pig pig = spawn(level, EntityType.PIG, 25.5);
-        pig.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
-        pig.setHealth(1000);
-        float attack = (float) glutton.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        glutton.doHurtTarget(pig);
-        float melee = 1000 - pig.getHealth();
-        check("curse melee deals 2x", Math.abs(melee - attack * 2) < 0.01, "attack " + attack + " -> dealt " + melee);
-        pig.invulnerableTime = 0;
-        pig.setHealth(1000);
-        pig.hurt(JjkDamage.technique(glutton, glutton), 5f);
-        float tech = 1000 - pig.getHealth();
-        check("curse technique deals 2x", Math.abs(tech - 10f) < 0.01, "technique 5 -> dealt " + tech);
-        glutton.discard();
-        pig.discard();
+        // One melee hit and one technique hit each deal 2x. The pig also takes JJK's own outsider resistance (a third of
+        // a curse's hit), so compare the same hit at curseDamageMultiplier 1.0 and at 2.0.
+        var mult = com.jacob.jjk.config.ServerConfig.CURSE_DAMAGE_MULT;
+        double configured = mult.get();
+        float[] melee = new float[2], tech = new float[2];
+        for (int i = 0; i < 2; i++) {
+            mult.set(i == 0 ? 1.0 : 2.0);
+            CurseEntity glutton = spawn(level, ModEntities.type(CurseType.GLUTTON), 24.5);
+            Pig pig = spawn(level, EntityType.PIG, 25.5);
+            pig.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+            pig.setHealth(1000);
+            glutton.doHurtTarget(pig);
+            melee[i] = 1000 - pig.getHealth();
+            pig.invulnerableTime = 0;
+            pig.setHealth(1000);
+            pig.hurt(JjkDamage.technique(glutton, glutton), 5f);
+            tech[i] = 1000 - pig.getHealth();
+            glutton.discard();
+            pig.discard();
+        }
+        mult.set(configured);
+        check("curse melee deals 2x", melee[0] > 0 && Math.abs(melee[1] / melee[0] - 2f) < 0.01, "at 1.0: " + melee[0] + ", at 2.0: " + melee[1]);
+        check("curse technique deals 2x", tech[0] > 0 && Math.abs(tech[1] / tech[0] - 2f) < 0.01, "at 1.0: " + tech[0] + ", at 2.0: " + tech[1]);
     }
 
     private AdditionsChecks() {}
