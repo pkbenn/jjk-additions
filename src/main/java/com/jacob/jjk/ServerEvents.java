@@ -180,8 +180,9 @@ public final class ServerEvents {
             CurseType ct = curse.curseType();
             d.exorcised.merge(ct.id, 1, Integer::sum);
             if (earned) {
-                Sorcery.addXp(p, d, ct.xp);
-                p.displayClientMessage(Component.literal("Exorcised " + ct.displayName + " (" + ct.gradeName() + ")  +" + ct.xp + " XP")
+                int gained = com.jacob.jjk.sorcery.Grades.killXp(ct.xp);
+                Sorcery.addXp(p, d, gained);
+                p.displayClientMessage(Component.literal("Exorcised " + ct.displayName + " (" + ct.gradeName() + ")  +" + gained + " XP")
                         .withStyle(ChatFormatting.AQUA), true);
             }
             chance = ct == CurseType.FINGER_BEARER ? 1f : ct == CurseType.SUKUNA ? 0 : 0.01f + ct.grade * 0.02f;   // (Sukuna drops his own)
@@ -198,7 +199,7 @@ public final class ServerEvents {
             // Not curses, so not much: 1 XP for most mobs, up to 5 for tough ones; the great vanilla bosses are worth more.
             int xp = type == EntityType.WITHER || type == EntityType.ENDER_DRAGON ? 50 : type == EntityType.WARDEN ? 40 : type == EntityType.ELDER_GUARDIAN ? 20
                     : Math.max(1, Math.min(5, Math.round(victim.getMaxHealth() / 20f)));
-            if (earned) Sorcery.addXp(p, d, xp);
+            if (earned) Sorcery.addXp(p, d, com.jacob.jjk.sorcery.Grades.killXp(xp));
             chance = -1;
         }
         if (chance >= 0) {

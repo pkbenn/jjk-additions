@@ -8,7 +8,21 @@ package com.jacob.jjk.sorcery;
  * other hostile mobs), clearing cursed sites, and milestones; never from simply using a technique.
  */
 public final class Grades {
-    public static final int[] XP_REQUIRED = {0, 120, 480, 1050, 2600};
+    /** Jacob's thresholds; the live ones in XP_REQUIRED are these times the server's gradeXpMultiplier. */
+    public static final int[] BASE_XP_REQUIRED = {0, 120, 480, 1050, 2600};
+    public static final int[] XP_REQUIRED = BASE_XP_REQUIRED.clone();
+    static { refresh(); }
+
+    /** Re-reads gradeXpMultiplier; called when the server config loads or changes (it is synced to clients too). */
+    public static void refresh() {
+        double m = com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.GRADE_XP_MULT, 3.0);
+        for (int i = 0; i < XP_REQUIRED.length; i++) XP_REQUIRED[i] = (int) Math.round(BASE_XP_REQUIRED[i] * m);
+    }
+
+    /** Grade XP for a kill or an absorbed curse after the server's killXpMultiplier. */
+    public static int killXp(int base) {
+        return (int) Math.round(base * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.KILL_XP_MULT, 1.0));
+    }
     public static final String[] NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
     public static final int SPECIAL = 4;
 

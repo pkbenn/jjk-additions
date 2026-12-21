@@ -170,7 +170,7 @@ public final class SpiritManipulation {
         d.spirits.add(t.id);
         d.spiritSel = d.spirits.size() - 1;
         c.discard();   // taken in whole: no corpse, no drops
-        Sorcery.addXp(p, d, t.xp);   // it counts as an exorcism
+        Sorcery.addXp(p, d, com.jacob.jjk.sorcery.Grades.killXp(t.xp));   // it counts as an exorcism
         d.exorcised.merge(t.id, 1, Integer::sum);
         Fx.on(p, FxType.SPIRIT_SWALLOW);
         p.level().playSound(null, p.getX(), p.getEyeY(), p.getZ(), ModSounds.SPIRIT_SWALLOW.get(), SoundSource.PLAYERS, 1.2f, 1f);

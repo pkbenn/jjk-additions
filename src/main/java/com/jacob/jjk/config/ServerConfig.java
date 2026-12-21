@@ -12,6 +12,8 @@ public final class ServerConfig {
     public static final ModConfigSpec.IntValue HEAL_SECONDS, MAX_BLOCKS_PER_BLAST, HEAL_PER_TICK;
     public static final ModConfigSpec.DoubleValue PVP_TECHNIQUE_DAMAGE;
     public static final ModConfigSpec.BooleanValue DOMAIN_CUTSCENES;
+    public static final ModConfigSpec.DoubleValue CURSE_HEALTH_MULT, CURSE_DAMAGE_MULT, SPECIAL_MIN_HEALTH, GRADE_XP_MULT, KILL_XP_MULT;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -38,6 +40,20 @@ public final class ServerConfig {
                 "(or hurt anyone) for those three seconds, so it stays fair. Players can turn the camera work off for themselves in their client config.")
                 .define("domainCutscenes", true);
         b.pop();
+        b.comment("JJK Additions difficulty. Changes apply to curses as they next load, and to XP at once.").push("difficulty");
+        CURSE_HEALTH_MULT = b.comment("Multiplier on every curse's max health, tamed curses included.")
+                .defineInRange("curseHealthMultiplier", 2.0, 0.1, 20.0);
+        CURSE_DAMAGE_MULT = b.comment("Multiplier on all damage a curse deals: melee, techniques, projectiles and domains. Tamed curses included.")
+                .defineInRange("curseDamageMultiplier", 2.0, 0.1, 20.0);
+        SPECIAL_MIN_HEALTH = b.comment("Special Grade curses never have less max health than this (after the multiplier).")
+                .defineInRange("specialGradeMinHealth", 1500.0, 0.0, 1000000.0);
+        BOSS_HEALTH = b.comment("Exact max health for particular curses, overriding the two settings above. Format: curse_id=health.")
+                .defineListAllowEmpty("bossHealth", java.util.List.of("sukuna=5000"), () -> "sukuna=5000", o -> o instanceof String str && str.matches("[a-z_]+=[0-9.]+"));
+        GRADE_XP_MULT = b.comment("Multiplier on the total XP each sorcerer grade needs.")
+                .defineInRange("gradeXpMultiplier", 3.0, 0.1, 100.0);
+        KILL_XP_MULT = b.comment("Multiplier on the grade XP every kill (and every absorbed curse) gives.")
+                .defineInRange("killXpMultiplier", 1.0, 0.0, 100.0);
+        b.pop();
         SPEC = b.build();
     }
 
@@ -51,6 +67,10 @@ public final class ServerConfig {
     }
 
     public static double get(ModConfigSpec.DoubleValue v, double fallback) {
+        try { return SPEC.isLoaded() ? v.get() : fallback; } catch (Exception e) { return fallback; }
+    }
+
+    public static java.util.List<? extends String> get(ModConfigSpec.ConfigValue<java.util.List<? extends String>> v, java.util.List<? extends String> fallback) {
         try { return SPEC.isLoaded() ? v.get() : fallback; } catch (Exception e) { return fallback; }
     }
 

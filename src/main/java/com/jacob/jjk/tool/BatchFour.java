@@ -747,7 +747,7 @@ public final class BatchFour {
         Fx.onDir(c, FxType.SPIRIT_ABSORB, p.getEyePosition().subtract(c.position()), 14);
         sound(c, ModSounds.SPIRIT_ABSORB.get(), 1.2f, 1.2f);
         c.discard();
-        Sorcery.addXp(p, Sorcery.data(p), t.xp);
+        Sorcery.addXp(p, Sorcery.data(p), com.jacob.jjk.sorcery.Grades.killXp(t.xp));
         ItemStack full = new ItemStack(stack.getItem());
         CompoundTag tag = new CompoundTag();
         tag.putString("curse", t.id);

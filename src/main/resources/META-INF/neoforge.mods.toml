@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="jjk"
-version="0.59.0"
+version="0.60.0"
 displayName="Jujutsu Sorcery"
 description='''Cursed energy, techniques, Sukuna's Fingers and the Six Eyes.'''
 [[dependencies.jjk]]

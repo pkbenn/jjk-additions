@@ -1,7 +1,7 @@
 plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
-version = '0.59.0'
+version = '0.60.0'
 group = 'com.jacob.jjk'
-base { archivesName = 'jjk-sorcery' }
+base { archivesName = 'jjk-additions' }
 repositories {
     maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
     maven { url = 'https://maven.ftb.dev/releases'; content { includeGroup 'dev.ftb.mods' } }
@@ -45,6 +45,7 @@ neoForge {
     runs {
         client { client(); jvmArgument '-Xmx4G'; programArguments.addAll '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'; systemProperty 'jjk.qtelog', 'true' }
         server { server(); programArgument '--nogui'; systemProperty 'jjk.selftest', 'true' }
+        checks { server(); programArgument '--nogui'; systemProperty 'jjk.additionstest', 'true' }   // JJK Additions phase checks (CI)
     }
     mods { jjk { sourceSet(sourceSets.main) } }
 }
