@@ -23,6 +23,10 @@ public final class ModLoot {
     public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddItemModifier>> ADD_ITEM =
             LOOT_MODIFIERS.register("add_item", () -> AddItemModifier.CODEC);
 
+    /** JJK Additions: rarer cursed tools, fewer fingers outside our own chests, graded cursed weapons. */
+    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<com.jacob.jjk.tool.Quality.ChestModifier>> CURSED_LOOT =
+            LOOT_MODIFIERS.register("cursed_loot", () -> com.jacob.jjk.tool.Quality.ChestModifier.CODEC);
+
     /** Adds an item to any loot table matched by the JSON conditions (used for fingers in structure chests). */
     public static class AddItemModifier extends LootModifier {
         public static final MapCodec<AddItemModifier> CODEC = RecordCodecBuilder.mapCodec(inst -> codecStart(inst)

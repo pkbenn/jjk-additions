@@ -42,6 +42,7 @@ public class JJKMod {
         modBus.addListener(ModEntities::spawnPlacements);
         ModAttachments.ATTACHMENTS.register(modBus);
         ModLoot.LOOT_MODIFIERS.register(modBus);
+        com.jacob.jjk.tool.Quality.COMPONENTS.register(modBus);   // JJK Additions: cursed weapon grade + quality
         modBus.addListener(ModNetwork::register);
         TABS.register(modBus);
         modBus.addListener(JJKMod::addToTabs);

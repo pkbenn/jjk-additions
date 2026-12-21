@@ -150,7 +150,12 @@ public final class BossRewards {
         boolean first = d.bossesBeaten.add(type.id);
         List<ItemStack> loot = new ArrayList<>();
         loot.add(new ItemStack(CursedArmor.CORE.get(), 2 + r.nextInt(2)));
-        if (first || r.nextFloat() < RELIC_CHANCE) loot.add(new ItemStack(relic(r)));
+        if (first || r.nextFloat() < RELIC_CHANCE) {
+            ItemStack relic = new ItemStack(relic(r));
+            com.jacob.jjk.tool.Quality.grade(relic, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_BOSS),
+                    com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.BOSS_MIN_GRADE, 2), r);   // JJK Additions
+            loot.add(relic);
+        }
         if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE)   // (those two drop fingers of their own)
             loot.add(new ItemStack(ModItems.SUKUNA_FINGER.get()));
         if (first) {

@@ -42,6 +42,7 @@ public final class AdditionsChecks {
         MinecraftServer server = event.getServer();
         try {
             phase1(server.overworld());
+            phase2(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);
             fail++;
@@ -134,6 +135,89 @@ public final class AdditionsChecks {
         mult.set(configured);
         check("curse melee deals 2x", melee[0] > 0 && Math.abs(melee[1] / melee[0] - 2f) < 0.01, "at 1.0: " + melee[0] + ", at 2.0: " + melee[1]);
         check("curse technique deals 2x", tech[0] > 0 && Math.abs(tech[1] / tech[0] - 2f) < 0.01, "at 1.0: " + tech[0] + ", at 2.0: " + tech[1]);
+    }
+
+    static final String[] VANILLA_CHESTS = {"ancient_city", "stronghold_corridor", "stronghold_library", "bastion_treasure", "end_city_treasure",
+            "woodland_mansion", "trial_chambers/reward_ominous_rare", "desert_pyramid", "jungle_temple", "simple_dungeon", "nether_bridge", "buried_treasure",
+            "shipwreck_treasure", "pillager_outpost"};
+    static final String[] JJK_CHESTS = {"shrine_cache", "shrine_offering", "school_cache", "school_offering", "womb_cache", "womb_offering",
+            "sanctum_cache", "sanctum_offering", "chapel_cache", "chapel_offering"};
+
+    /** Rolls n chests cycling through the tables (seeded per chest, so before and after see the same tables' own rolls). */
+    static java.util.TreeMap<String, Integer> roll(ServerLevel level, String ns, String[] tables, int n) {
+        java.util.TreeMap<String, Integer> counts = new java.util.TreeMap<>();
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO)
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        for (int i = 0; i < n; i++) {
+            var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ns, "chests/" + tables[i % tables.length]));
+            for (net.minecraft.world.item.ItemStack s : level.getServer().reloadableRegistries().getLootTable(key).getRandomItems(params, 9000L + i)) {
+                if (!s.is(com.jacob.jjk.tool.Quality.CURSED_OBJECTS)) continue;
+                String name = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
+                var q = s.get(com.jacob.jjk.tool.Quality.QUALITY.get());
+                if (q != null) name += " [" + Grades.NAMES[q.grade()] + "]";
+                else if (com.jacob.jjk.tool.Quality.gradeable(s)) name += " [UNGRADED]";
+                counts.merge(name, s.getCount(), Integer::sum);
+            }
+        }
+        return counts;
+    }
+
+    static int total(java.util.Map<String, Integer> m, String prefix) {
+        return m.entrySet().stream().filter(e -> e.getKey().startsWith(prefix)).mapToInt(java.util.Map.Entry::getValue).sum();
+    }
+
+    static void phase2(ServerLevel level) {
+        var cfg = com.jacob.jjk.config.ServerConfig.class;
+        var rate = com.jacob.jjk.config.ServerConfig.CURSED_ITEM_RATE;
+        var finger = com.jacob.jjk.config.ServerConfig.FINGER_OTHER_CHEST_RATE;
+        double r0 = rate.get(), f0 = finger.get();
+        // "before" = JJK's own rates (both cuts off)
+        rate.set(1.0); finger.set(1.0);
+        var vBefore = roll(level, "minecraft", VANILLA_CHESTS, 200);
+        var jBefore = roll(level, "jjk", JJK_CHESTS, 200);
+        var vBig0 = roll(level, "minecraft", VANILLA_CHESTS, 4000);
+        rate.set(r0); finger.set(f0);
+        var vAfter = roll(level, "minecraft", VANILLA_CHESTS, 200);
+        var jAfter = roll(level, "jjk", JJK_CHESTS, 200);
+        var vBig1 = roll(level, "minecraft", VANILLA_CHESTS, 4000);
+        LOG.info("TABLE 200 vanilla chests BEFORE: {}", vBefore);
+        LOG.info("TABLE 200 vanilla chests AFTER:  {}", vAfter);
+        LOG.info("TABLE 200 JJK chests BEFORE: {}", jBefore);
+        LOG.info("TABLE 200 JJK chests AFTER:  {}", jAfter);
+        int fb = total(vBig0, "sukuna_finger"), fa = total(vBig1, "sukuna_finger");
+        int tb = vBig0.values().stream().mapToInt(Integer::intValue).sum() - fb, ta = vBig1.values().stream().mapToInt(Integer::intValue).sum() - fa;
+        check("vanilla-chest fingers cut to ~10% (4000 chests)", fb > 50 && Math.abs((double) fa / fb - f0) < 0.05, fb + " -> " + fa);
+        check("vanilla-chest cursed tools cut to ~half (4000 chests)", tb > 50 && Math.abs((double) ta / tb - r0) < 0.12, tb + " -> " + ta);
+        check("JJK-chest fingers unchanged (same seeds)", total(jBefore, "sukuna_finger") == total(jAfter, "sukuna_finger"),
+                total(jBefore, "sukuna_finger") + " -> " + total(jAfter, "sukuna_finger"));
+        int jtb = jBefore.values().stream().mapToInt(Integer::intValue).sum() - total(jBefore, "sukuna_finger");
+        int jta = jAfter.values().stream().mapToInt(Integer::intValue).sum() - total(jAfter, "sukuna_finger");
+        check("JJK-chest cursed tools cut", jta < jtb, jtb + " -> " + jta);
+        boolean noneUngraded = vAfter.keySet().stream().noneMatch(k -> k.contains("UNGRADED")) && jAfter.keySet().stream().noneMatch(k -> k.contains("UNGRADED"));
+        check("every cursed weapon from a chest carries a grade", noneUngraded, "");
+        // grades come out of the weight tables: 2000 boss relics never roll below the boss minimum
+        var r = level.getRandom();
+        int[] boss = new int[5];
+        for (int i = 0; i < 2000; i++) {
+            var s = new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.INVERTED_SPEAR.get());
+            com.jacob.jjk.tool.Quality.grade(s, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_BOSS), 2, r);
+            boss[s.get(com.jacob.jjk.tool.Quality.QUALITY.get()).grade()]++;
+        }
+        check("boss relics never below Grade 2", boss[0] == 0 && boss[1] == 0, Arrays.toString(boss));
+        // damage lands inside the grade's range
+        var spear = new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.INVERTED_SPEAR.get());
+        double base = spear.getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY)
+                .modifiers().get(0).modifier().amount() + 1;
+        com.jacob.jjk.tool.Quality.grade(spear, new double[]{1, 0, 0, 0, 0}, 0, r);
+        double dmg = spear.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).modifiers().get(0).modifier().amount() + 1;
+        check("a Grade 4 roll lands in 0.60-0.75 of the listed damage", dmg >= base * 0.6 - 0.001 && dmg <= base * 0.75 + 0.001,
+                "listed " + base + " -> " + String.format("%.2f", dmg) + " (roll " + spear.get(com.jacob.jjk.tool.Quality.QUALITY.get()).roll() + ")");
+        java.util.List<String> graded = new java.util.ArrayList<>();
+        for (var h : net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(com.jacob.jjk.tool.Quality.CURSED_OBJECTS))
+            if (com.jacob.jjk.tool.Quality.gradeable(new net.minecraft.world.item.ItemStack(h))) graded.add(h.unwrapKey().get().location().getPath());
+        LOG.info("TABLE weapons that get a grade: {}", graded);
     }
 
     private AdditionsChecks() {}

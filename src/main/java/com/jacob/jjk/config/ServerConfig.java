@@ -14,6 +14,10 @@ public final class ServerConfig {
     public static final ModConfigSpec.BooleanValue DOMAIN_CUTSCENES;
     public static final ModConfigSpec.DoubleValue CURSE_HEALTH_MULT, CURSE_DAMAGE_MULT, SPECIAL_MIN_HEALTH, GRADE_XP_MULT, KILL_XP_MULT;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
+    public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE;
+    public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends Double>> Q_VANILLA, Q_JJK, Q_BOSS, Q_MIN, Q_MAX;
+    public static final java.util.List<ModConfigSpec.ConfigValue<java.util.List<? extends Double>>> Q_CURSE = new java.util.ArrayList<>();
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -54,6 +58,23 @@ public final class ServerConfig {
         KILL_XP_MULT = b.comment("Multiplier on the grade XP every kill (and every absorbed curse) gives.")
                 .defineInRange("killXpMultiplier", 1.0, 0.0, 100.0);
         b.pop();
+        b.comment("JJK Additions loot. Grade lists always run Grade 4, Grade 3, Grade 2, Grade 1, Special Grade.").push("loot");
+        CURSED_ITEM_RATE = b.comment("Chance a cursed tool that would drop (any chest, or a curse kill) actually does. Fingers aren't cursed tools here.")
+                .defineInRange("cursedItemRate", 0.5, 0.0, 1.0);
+        FINGER_OTHER_CHEST_RATE = b.comment("Chance a Sukuna Finger in a chest that isn't one of this mod's own structure chests actually stays.")
+                .defineInRange("fingerOtherChestRate", 0.1, 0.0, 1.0);
+        Q_VANILLA = weights(b, "vanillaChestGradeWeights", "Grade weights for cursed weapons found in any chest that isn't this mod's own.", 40, 30, 18, 9, 3);
+        Q_JJK = weights(b, "jjkChestGradeWeights", "Grade weights for cursed weapons in this mod's structure chests.", 20, 30, 28, 16, 6);
+        String[] names = {"grade4", "grade3", "grade2", "grade1", "special"};
+        double[][] drops = {{60, 30, 10, 0, 0}, {30, 45, 20, 5, 0}, {10, 30, 40, 17, 3}, {5, 15, 35, 35, 10}, {0, 5, 25, 40, 30}};
+        for (int i = 0; i < 5; i++)
+            Q_CURSE.add(weights(b, "curseDropGradeWeights_" + names[i], "Grade weights for a cursed weapon dropped by a " + names[i] + " curse.", drops[i]));
+        Q_BOSS = weights(b, "bossGradeWeights", "Grade weights for a relic from a Special Grade boss.", 0, 0, 40, 40, 20);
+        BOSS_MIN_GRADE = b.comment("Lowest grade a boss relic can roll: 0 = Grade 4 ... 4 = Special Grade.")
+                .defineInRange("bossMinGrade", 2, 0, 4);
+        Q_MIN = weights(b, "gradeDamageMin", "Lowest attack damage multiplier (on the weapon's listed damage) at each grade.", 0.60, 0.75, 0.90, 1.05, 1.20);
+        Q_MAX = weights(b, "gradeDamageMax", "Highest attack damage multiplier at each grade. The item's quality roll picks a point between min and max.", 0.75, 0.90, 1.05, 1.20, 1.40);
+        b.pop();
         SPEC = b.build();
     }
 
@@ -72,6 +93,20 @@ public final class ServerConfig {
 
     public static java.util.List<? extends String> get(ModConfigSpec.ConfigValue<java.util.List<? extends String>> v, java.util.List<? extends String> fallback) {
         try { return SPEC.isLoaded() ? v.get() : fallback; } catch (Exception e) { return fallback; }
+    }
+
+    private static ModConfigSpec.ConfigValue<java.util.List<? extends Double>> weights(ModConfigSpec.Builder b, String key, String comment, double... values) {
+        java.util.List<Double> def = new java.util.ArrayList<>();
+        for (double v : values) def.add(v);
+        return b.comment(comment).defineList(key, def, () -> 0.0, o -> o instanceof Number n && n.doubleValue() >= 0);
+    }
+
+    /** One of the five-number grade lists; its default when unloaded or the wrong length. */
+    public static double[] grades(ModConfigSpec.ConfigValue<java.util.List<? extends Double>> v) {
+        try {
+            if (SPEC.isLoaded() && v.get().size() == 5) return v.get().stream().mapToDouble(Number::doubleValue).toArray();
+        } catch (Exception ignored) {}
+        return v.getDefault().stream().mapToDouble(Number::doubleValue).toArray();
     }
 
     private ServerConfig() {}
