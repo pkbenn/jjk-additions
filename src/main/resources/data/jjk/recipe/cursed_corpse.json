@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "wOw",
+    "ObO",
+    "wOw"
+  ],
+  "key": {
+    "O": {
+      "item": "jjk:sinew_cord"
+    },
+    "b": {
+      "item": "jjk:bone_frame"
+    },
+    "w": {
+      "tag": "minecraft:wool"
+    }
+  },
+  "result": {
+    "id": "jjk:cursed_corpse",
+    "count": 1
+  }
+}

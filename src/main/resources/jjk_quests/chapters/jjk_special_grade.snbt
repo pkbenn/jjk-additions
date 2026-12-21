@@ -1,0 +1,518 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_special_grade"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "jjk:calamity_core"
+	}
+	id: "5CF1EF8F6B7DB132"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			description: [
+				"Disaster curses open their own domains once they're hurt badly. Hit one hard while it's making the hand sign and the domain never forms."
+			]
+			icon: {
+				id: "minecraft:shield"
+			}
+			id: "501851D2917773A3"
+			rewards: [
+				{
+					id: "59D37158F4A8A8FE"
+					type: "jjk:sorcerer_xp"
+					xp: 25
+				}
+			]
+			subtitle: "Don't let it close"
+			tasks: [
+				{
+					advancement: "jjk:quest/curse_sign_broken"
+					criterion: ""
+					icon: {
+						id: "minecraft:shield"
+					}
+					id: "525BC5ABD508658E"
+					title: "Break a curse's hand sign"
+					type: "advancement"
+				}
+			]
+			title: "Break the Sign"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			description: [
+				"If a curse's domain does close on you: break its barrier from inside, or hold out until it ends. Simple Domain and a domain of your own both help."
+			]
+			icon: {
+				id: "minecraft:totem_of_undying"
+			}
+			id: "529ABFEA54B81E39"
+			rewards: [
+				{
+					id: "5FEB8659C69CF944"
+					type: "jjk:sorcerer_xp"
+					xp: 25
+				}
+			]
+			subtitle: "Live through a curse's domain"
+			tasks: [
+				{
+					advancement: "jjk:quest/survived_curse_domain"
+					criterion: ""
+					icon: {
+						id: "minecraft:totem_of_undying"
+					}
+					id: "518B965A9CAE0C49"
+					title: "Survive a curse's domain"
+					type: "advancement"
+				}
+			]
+			title: "Inside Their World"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			icon: {
+				id: "minecraft:blaze_powder"
+			}
+			id: "5ED41DCF04A8CF5C"
+			rewards: [
+				{
+					id: "5EB95596374C5F92"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "jjk:cinder_disaster"
+					id: "5D1A6412C9CA1C2C"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Cinder Disaster"
+			x: 3.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			icon: {
+				id: "minecraft:oak_sapling"
+			}
+			id: "58817226CFC67190"
+			rewards: [
+				{
+					id: "55441E0E88798AB8"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "jjk:grove_disaster"
+					id: "5728D529DFC239F1"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Grove Disaster"
+			x: 5.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			icon: {
+				id: "minecraft:heart_of_the_sea"
+			}
+			id: "5DD48E1B9E0C0B2D"
+			rewards: [
+				{
+					id: "550CE692C146A9CD"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "jjk:tide_disaster"
+					id: "52BA898626887853"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Tide Disaster"
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			icon: {
+				id: "minecraft:rotten_flesh"
+			}
+			id: "565D39E85F216E7E"
+			rewards: [
+				{
+					id: "577490A277CE6F9B"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "jjk:flesh_disaster"
+					id: "5CEF3542B23E4081"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Flesh Disaster"
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			icon: {
+				id: "jjk:sukuna_finger"
+			}
+			id: "57957DA033359914"
+			rewards: [
+				{
+					id: "587592FFB2A3BDC2"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "jjk:finger_bearer"
+					id: "538F599B5EFB4180"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Finger Bearer"
+			x: 5.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			icon: {
+				id: "jjk:rika_ring"
+			}
+			id: "5DAF0DEB265FDB8E"
+			rewards: [
+				{
+					id: "5B7F0BBDEED13105"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "jjk:rika"
+					id: "573B0C75747D4A85"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Rika"
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			description: [
+				"&bLimitless only.&r Press &eZ&r to raise Infinity: attacks stop just short of you and projectiles hang in the air. It drains cursed energy every second, and every blow it stops costs energy too."
+				""
+				"With the &bSix Eyes&r that cost is small. Without them it can be raised from Grade 2, but it burns about five times as fast: a few seconds of shelter, not a way to fight."
+				""
+				"What gets through: a domain's sure-hit, the Inverted Spear of Heaven, Mahoraga once it adapts, a Black Flash, or simply too much damage too fast, which shatters it."
+			]
+			icon: {
+				id: "minecraft:heart_of_the_sea"
+			}
+			id: "5E0845C1743AC5C5"
+			optional: true
+			rewards: [
+				{
+					id: "530A6A3ABB2C9BA2"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			shape: "circle"
+			subtitle: "The space that never closes"
+			tasks: [
+				{
+					advancement: "jjk:quest/infinity"
+					criterion: ""
+					icon: {
+						id: "minecraft:heart_of_the_sea"
+					}
+					id: "5E2D28416CDD55CF"
+					title: "Raise Infinity"
+					type: "advancement"
+				}
+			]
+			title: "Infinity"
+			x: 11.5d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5ED41DCF04A8CF5C"
+				"58817226CFC67190"
+				"5DD48E1B9E0C0B2D"
+				"565D39E85F216E7E"
+				"57957DA033359914"
+				"5DAF0DEB265FDB8E"
+			]
+			description: [
+				"The first time you help exorcise each late-game boss, it leaves you its &6trophy&r, a power that works from anywhere in your inventory, and a permanent boost to your max health and cursed energy."
+				""
+				"Everyone who fought it gets their own. Later kills still give calamity cores and a chance at a relic."
+			]
+			icon: {
+				id: "jjk:shrine_fang"
+			}
+			id: "50129AAF337500D4"
+			optional: true
+			rewards: [
+				{
+					id: "52CB3E773B43F377"
+					item: {
+						count: 1
+						id: "jjk:sealed_calamity_core"
+					}
+					type: "item"
+				}
+			]
+			shape: "octagon"
+			subtitle: "One from each of them"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5AAD304CA56C9563"
+					item: {
+						count: 1
+						id: "jjk:cinder_heart"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5BB9DB37953E0102"
+					item: {
+						count: 1
+						id: "jjk:grove_seed"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "51FAE8CAE5B1AB5F"
+					item: {
+						count: 1
+						id: "jjk:tide_pearl"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "584257D25080C3A0"
+					item: {
+						count: 1
+						id: "jjk:flesh_effigy"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5817C631C5B96024"
+					item: {
+						count: 1
+						id: "jjk:bearers_shackle"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "579F8D4966C9777E"
+					item: {
+						count: 1
+						id: "jjk:promise_ribbon"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "53F0772F29FA5D5A"
+					item: {
+						count: 1
+						id: "jjk:shrine_fang"
+					}
+					type: "item"
+				}
+			]
+			title: "Trophy Hunter"
+			x: 11.5d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"5C4AF93CC8B7B078"
+			]
+			description: [
+				"Not happy with the technique you were born with? Craft an &dUnbound Rebirth Seal&r at the Cursed Workbench (two sealed calamity cores, two tempered bone frames, ward paper and one of &cSukuna's fingers&r), then bind it in a Cursed Crucible: 1500 energy, Grade 1."
+				""
+				"Use it to see &ethree techniques&r, drawn with the same odds as when you were born, and take one. The three stay the same until you do, so there's no rerolling the offer."
+				""
+				"&cThe price:&r you drop a grade, and lose your domain mastery and anything tied to the old technique (tamed shikigami, absorbed curses). Six Eyes, fingers, boss boons and Reverse Cursed Technique stay."
+			]
+			icon: {
+				id: "jjk:rebirth_seal"
+			}
+			id: "5829DF9F5683E6CE"
+			optional: true
+			rewards: [ ]
+			shape: "diamond"
+			subtitle: "Rewrite your innate technique"
+			tasks: [
+				{
+					advancement: "jjk:quest/reborn"
+					criterion: ""
+					icon: {
+						id: "jjk:rebirth_seal"
+					}
+					id: "50EE57C6474F5F88"
+					title: "Rewrite your technique"
+					type: "advancement"
+				}
+			]
+			title: "Rebirth Seal"
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5ED41DCF04A8CF5C"
+				"58817226CFC67190"
+				"5DD48E1B9E0C0B2D"
+			]
+			icon: {
+				id: "jjk:calamity_chestplate"
+			}
+			id: "5117FE4B0AB6F308"
+			optional: true
+			rewards: [
+				{
+					id: "54F1DDE5BEC33FDA"
+					item: {
+						count: 2
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5633D8754CBA8776"
+					item: {
+						count: 1
+						id: "jjk:calamity_helmet"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "525A69140CCC3AF1"
+					item: {
+						count: 1
+						id: "jjk:calamity_chestplate"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5E0E75FBE134E4FA"
+					item: {
+						count: 1
+						id: "jjk:calamity_leggings"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "52269797CA54AA5F"
+					item: {
+						count: 1
+						id: "jjk:calamity_boots"
+					}
+					type: "item"
+				}
+			]
+			title: "Calamity Armor"
+			x: 11.5d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Six curses on par with you, each with a domain of its own."
+	]
+	title: "Special Grade: Disasters"
+}

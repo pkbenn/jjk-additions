@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  X",
+    " X ",
+    "PG "
+  ],
+  "key": {
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "P": {
+      "item": "jjk:chitin_plate"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:miwa_katana",
+    "count": 1
+  }
+}

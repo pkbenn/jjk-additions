@@ -1,0 +1,7 @@
+chapters/jjk_grade_4.snbt
+chapters/jjk_grade_3.snbt
+chapters/jjk_grade_2.snbt
+chapters/jjk_grade_1.snbt
+chapters/jjk_special_grade.snbt
+chapters/jjk_cursed_tools.snbt
+chapters/jjk_sukuna.snbt

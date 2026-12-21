@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "BdB",
+    "BXB",
+    "BdB"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    },
+    "d": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "jjk:bone_frame",
+    "count": 1
+  }
+}

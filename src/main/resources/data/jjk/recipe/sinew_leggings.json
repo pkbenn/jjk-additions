@@ -1,0 +1,21 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XOX",
+    "O O",
+    "O O"
+  ],
+  "key": {
+    "O": {
+      "item": "jjk:sinew_cord"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:sinew_leggings",
+    "count": 1
+  }
+}

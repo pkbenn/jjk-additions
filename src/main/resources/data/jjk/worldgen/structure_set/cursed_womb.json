@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:cursed_womb",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 192,
+    "separation": 72,
+    "salt": 734103,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 4
+    }
+  }
+}

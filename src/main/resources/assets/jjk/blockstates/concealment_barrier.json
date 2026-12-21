@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jjk:block/concealment_barrier"
+    },
+    "lit=true": {
+      "model": "jjk:block/concealment_barrier_lit"
+    }
+  }
+}

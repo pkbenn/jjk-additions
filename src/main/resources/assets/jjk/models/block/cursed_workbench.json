@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "jjk:block/cursed_workbench_side",
+    "up": "jjk:block/cursed_workbench_top",
+    "down": "jjk:block/cursed_workbench_bottom",
+    "north": "jjk:block/cursed_workbench_front",
+    "south": "jjk:block/cursed_workbench_front",
+    "east": "jjk:block/cursed_workbench_side",
+    "west": "jjk:block/cursed_workbench_side"
+  }
+}

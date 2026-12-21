@@ -1,0 +1,12 @@
+{
+  "type": "jjk:infusion",
+  "ingredient": {
+    "item": "jjk:unbound_rebirth_seal"
+  },
+  "energy": 1500,
+  "min_grade": 3,
+  "result": {
+    "id": "jjk:rebirth_seal",
+    "count": 1
+  }
+}

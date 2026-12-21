@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "jjk:block/prison_eye",
+    "side": "jjk:block/prison_flesh_dark",
+    "top": "jjk:block/prison_flesh_dark"
+  }
+}

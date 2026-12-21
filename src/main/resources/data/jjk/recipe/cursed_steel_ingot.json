@@ -1,0 +1,12 @@
+{
+  "type": "jjk:infusion",
+  "ingredient": {
+    "item": "jjk:raw_cursed_steel"
+  },
+  "energy": 150,
+  "min_grade": 1,
+  "result": {
+    "id": "jjk:cursed_steel_ingot",
+    "count": 1
+  }
+}

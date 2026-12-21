@@ -1,0 +1,21 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  X",
+    " X ",
+    "G  "
+  ],
+  "key": {
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:slaughter_demon",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "CTC"
+  ],
+  "key": {
+    "C": {
+      "item": "jjk:curse_chitin"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "result": {
+    "id": "jjk:cursed_workbench",
+    "count": 1
+  }
+}

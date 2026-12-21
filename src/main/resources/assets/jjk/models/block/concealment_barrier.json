@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "jjk:block/concealment_barrier_side",
+    "top": "jjk:block/concealment_barrier_top",
+    "bottom": "jjk:block/concealment_barrier_bottom"
+  }
+}

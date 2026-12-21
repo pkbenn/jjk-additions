@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    " QX",
+    " OX",
+    "G  "
+  ],
+  "key": {
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "O": {
+      "item": "jjk:sinew_cord"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:vibraslap",
+    "count": 1
+  }
+}

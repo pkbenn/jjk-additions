@@ -1,0 +1,320 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_grade_3"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "jjk:cursed_sinew"
+	}
+	id: "5C56BA37DA5DA193"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5EA0E825375F6440"
+			]
+			description: [
+				"These curses hit harder and drop &eCursed Sinew&r."
+			]
+			icon: {
+				id: "jjk:cursed_sinew"
+			}
+			id: "5F7519B7ED692582"
+			rewards: [
+				{
+					id: "5C392B8006C92A07"
+					item: {
+						count: 4
+						id: "jjk:cursed_sinew"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Lurkers, Weeping Dolls and the Hundred-Eye"
+			tasks: [
+				{
+					entity: "jjk:lurker"
+					id: "5909562E6A7AFA94"
+					type: "kill"
+					value: 1L
+				}
+				{
+					entity: "jjk:weeping_doll"
+					id: "57AA7EC0CEAEC229"
+					type: "kill"
+					value: 1L
+				}
+				{
+					entity: "jjk:hundred_eye"
+					id: "5F542CD785EC6287"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Grade 3 Curses"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5F7519B7ED692582"
+			]
+			description: [
+				"Cursed sites (ruined shrines, schools, chapels...) are sealed nests of curses. Clear every curse held there and the seal breaks, revealing the site's offering."
+				""
+				"Everyone who fought there shares the XP."
+			]
+			icon: {
+				id: "jjk:veil_talisman"
+			}
+			id: "5635967497FE6A8E"
+			rewards: [
+				{
+					id: "5447BE5E97EDAA0F"
+					type: "jjk:sorcerer_xp"
+					xp: 15
+				}
+			]
+			subtitle: "Exorcise a whole site"
+			tasks: [
+				{
+					advancement: "jjk:quest/site_cleared"
+					criterion: ""
+					icon: {
+						id: "jjk:veil_talisman"
+					}
+					id: "5B0D752350A5A58E"
+					title: "Clear a cursed site"
+					type: "advancement"
+				}
+			]
+			title: "Cursed Site"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5F7519B7ED692582"
+			]
+			description: [
+				"Cursed tools hit curses for real and have abilities of their own. The Slaughter Demon is the easiest: two cursed steel ingots and a bound grip. Cursed steel is finished in a &dCursed Crucible&r."
+				""
+				"See the &eCursed Tools&r chapter for the rest."
+			]
+			icon: {
+				id: "jjk:slaughter_demon"
+			}
+			id: "56FBDA7B61B79538"
+			rewards: [
+				{
+					id: "52DA7E8785654DB5"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			subtitle: "A blade that carries cursed energy"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5B9532A1D8BA1737"
+					item: {
+						count: 1
+						id: "jjk:slaughter_demon"
+					}
+					type: "item"
+				}
+			]
+			title: "Your First Cursed Tool"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"56FBDA7B61B79538"
+			]
+			description: [
+				"Charge &eDivergent Fist&r and land the punch. About one hit in ten becomes a &0&lBlack Flash&r: far more damage, and the strike every sorcerer chases."
+				""
+				"&7Not available to a Heavenly Restriction (Body)."
+			]
+			icon: {
+				id: "minecraft:black_dye"
+			}
+			id: "519401AC78BE7CF2"
+			optional: true
+			rewards: [
+				{
+					id: "537AB38315D0F307"
+					type: "jjk:sorcerer_xp"
+					xp: 15
+				}
+			]
+			subtitle: "A distortion in space"
+			tasks: [
+				{
+					advancement: "jjk:quest/black_flash"
+					criterion: ""
+					icon: {
+						id: "minecraft:black_dye"
+					}
+					id: "5DCF32B70B571AFC"
+					title: "Land a Black Flash"
+					type: "advancement"
+				}
+			]
+			title: "Black Flash"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5635967497FE6A8E"
+			]
+			icon: {
+				id: "jjk:sinew_chestplate"
+			}
+			id: "5E3D97418FF11368"
+			optional: true
+			rewards: [
+				{
+					id: "5D3AF37C0DB0800E"
+					item: {
+						count: 2
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "592BC418B6F889EB"
+					item: {
+						count: 1
+						id: "jjk:sinew_helmet"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5582EF625FBD0987"
+					item: {
+						count: 1
+						id: "jjk:sinew_chestplate"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5CC23409AB92BD1E"
+					item: {
+						count: 1
+						id: "jjk:sinew_leggings"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5798FC8086780E02"
+					item: {
+						count: 1
+						id: "jjk:sinew_boots"
+					}
+					type: "item"
+				}
+			]
+			title: "Sinew Armor"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5635967497FE6A8E"
+				"56FBDA7B61B79538"
+			]
+			icon: {
+				id: "minecraft:skeleton_skull"
+			}
+			id: "531F20FD03C2AE7C"
+			rewards: [
+				{
+					id: "5824CD16EF9B8940"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					advancement: "jjk:quest/exorcise_50"
+					criterion: ""
+					icon: {
+						id: "minecraft:skeleton_skull"
+					}
+					id: "5FB14A9B603202D4"
+					title: "Exorcise 50 curses"
+					type: "advancement"
+				}
+			]
+			title: "Fifty Exorcised"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"531F20FD03C2AE7C"
+			]
+			description: [
+				"Grade 2 unlocks &eSimple Domain&r for sorcerers whose technique has no domain of its own."
+			]
+			icon: {
+				id: "jjk:curse_bone"
+			}
+			id: "53CD96A83B6C7280"
+			rewards: [
+				{
+					id: "589ADCC956819869"
+					item: {
+						count: 2
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+				{
+					id: "518632D6B98DD3E9"
+					item: {
+						count: 3
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "jjk:quest/grade_2"
+					criterion: ""
+					icon: {
+						id: "jjk:curse_bone"
+					}
+					id: "52F1ABEE6C008F0A"
+					title: "Reach Grade 2"
+					type: "advancement"
+				}
+			]
+			title: "Grade 2 Sorcerer"
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Tougher curses, cursed sites and your first cursed tool."
+	]
+	title: "Grade 3: Proving Ground"
+}

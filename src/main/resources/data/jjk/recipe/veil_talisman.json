@@ -1,0 +1,23 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "WiW",
+    "WgW"
+  ],
+  "key": {
+    "W": {
+      "item": "jjk:ward_paper"
+    },
+    "g": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "i": {
+      "item": "minecraft:ink_sac"
+    }
+  },
+  "result": {
+    "id": "jjk:veil_talisman",
+    "count": 2
+  }
+}

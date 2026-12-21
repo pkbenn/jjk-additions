@@ -1,0 +1,1026 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_cursed_tools"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "jjk:slaughter_demon"
+	}
+	id: "5B8FC0B51E2E6059"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"583DE32A4C09B37F"
+			]
+			description: [
+				"The stronger parts are finished in a &dCursed Crucible&r. Right-click it with the part, then &ehold right-click&r on it with an empty hand: your cursed energy pours in. Big infusions take more than one bar of energy, so the crucible keeps its progress."
+				""
+				"Each infusion needs a minimum grade. A body with no cursed energy can feed it curse remains instead (right-click with chitin, sinew, bone or a calamity core). Sneak and right-click to take an item back out."
+			]
+			icon: {
+				id: "jjk:cursed_crucible"
+			}
+			id: "5C3A8E49673C7A9E"
+			rewards: [
+				{
+					id: "58F8F350B7898275"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			shape: "square"
+			subtitle: "Parts are finished with cursed energy"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5E84CF371B43C507"
+					item: {
+						count: 1
+						id: "jjk:cursed_crucible"
+					}
+					type: "item"
+				}
+			]
+			title: "The Cursed Crucible"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"5C3A8E49673C7A9E"
+			]
+			description: [
+				"Most Grade 3 and stronger tools are forged from cursed steel: chitin, sinew, iron and gold, finished in the crucible."
+			]
+			icon: {
+				id: "jjk:cursed_steel_ingot"
+			}
+			id: "503FC679198B596C"
+			rewards: [
+				{
+					id: "56E638C06F730CEB"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			subtitle: "Raw cursed steel, 150 energy, Grade 3"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "507B19C4C4978F11"
+					item: {
+						count: 1
+						id: "jjk:cursed_steel_ingot"
+					}
+					type: "item"
+				}
+			]
+			title: "Cursed Steel"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			description: [
+				"The spine of a Grade 1 tool: curse bone, diamonds and cursed steel."
+			]
+			icon: {
+				id: "jjk:tempered_bone_frame"
+			}
+			id: "56B8F1EDFBA153E2"
+			rewards: [
+				{
+					id: "5BC64C428658B58B"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			subtitle: "A bone frame, 450 energy, Grade 2"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "58D8E02EF79ED981"
+					item: {
+						count: 1
+						id: "jjk:tempered_bone_frame"
+					}
+					type: "item"
+				}
+			]
+			title: "Tempered Bone Frame"
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"56B8F1EDFBA153E2"
+				"5C4AF93CC8B7B078"
+			]
+			description: [
+				"A calamity core caged in echo shards and netherite scrap, then sealed with more cursed energy than even a Special Grade holds at once. Grade 1 tools, Calamity armour and the Finger Altar all need one."
+			]
+			icon: {
+				id: "jjk:sealed_calamity_core"
+			}
+			id: "51331F0EC1909B60"
+			rewards: [
+				{
+					id: "56984B6896911633"
+					type: "jjk:sorcerer_xp"
+					xp: 15
+				}
+			]
+			shape: "hexagon"
+			subtitle: "An unsealed core, 1200 energy, Special Grade"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "593F46D0FC94C1E5"
+					item: {
+						count: 1
+						id: "jjk:sealed_calamity_core"
+					}
+					type: "item"
+				}
+			]
+			title: "Sealed Calamity Core"
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: [
+				"583DE32A4C09B37F"
+			]
+			icon: {
+				id: "jjk:straw_doll"
+			}
+			id: "5CF29DBB6DDD89FE"
+			rewards: [
+				{
+					id: "5E0FAEFBB7053F7B"
+					type: "jjk:sorcerer_xp"
+					xp: 3
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "52426570F5A098FB"
+					item: {
+						count: 1
+						id: "jjk:straw_doll"
+					}
+					type: "item"
+				}
+			]
+			title: "Straw Doll"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+			]
+			icon: {
+				id: "jjk:gojo_blindfold"
+			}
+			id: "54A205606AA6A8AC"
+			rewards: [
+				{
+					id: "570FC9241E231E19"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "597ADCB9B4EE8C3B"
+					item: {
+						count: 1
+						id: "jjk:gojo_blindfold"
+					}
+					type: "item"
+				}
+			]
+			title: "Gojo's Blindfold"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+			]
+			icon: {
+				id: "jjk:kamo_bow"
+			}
+			id: "56BAEB96278182CC"
+			rewards: [
+				{
+					id: "568ECBBA69240517"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "53D1B1DDBC6B637F"
+					item: {
+						count: 1
+						id: "jjk:kamo_bow"
+					}
+					type: "item"
+				}
+			]
+			title: "Kamo's Bow"
+			x: 1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+			]
+			icon: {
+				id: "jjk:maki_glasses"
+			}
+			id: "5BB3CB7379156B57"
+			rewards: [
+				{
+					id: "55D5E804B7C38C48"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5EDA37DE34139E22"
+					item: {
+						count: 1
+						id: "jjk:maki_glasses"
+					}
+					type: "item"
+				}
+			]
+			title: "Maki's Glasses"
+			x: 3.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+			]
+			icon: {
+				id: "jjk:miwa_katana"
+			}
+			id: "547D58250934896C"
+			rewards: [
+				{
+					id: "57589804EF9B1DCC"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5ACF3463B8CB2701"
+					item: {
+						count: 1
+						id: "jjk:miwa_katana"
+					}
+					type: "item"
+				}
+			]
+			title: "Miwa's Katana"
+			x: 4.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+			]
+			icon: {
+				id: "jjk:slaughter_demon"
+			}
+			id: "5037269527796988"
+			rewards: [
+				{
+					id: "519878622E7DC328"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5DBBCA1D543672AA"
+					item: {
+						count: 1
+						id: "jjk:slaughter_demon"
+					}
+					type: "item"
+				}
+			]
+			title: "Slaughter Demon"
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+			]
+			icon: {
+				id: "jjk:throat_medicine"
+			}
+			id: "5CE43BA327C2FB69"
+			rewards: [
+				{
+					id: "511DED42C0DCD261"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "587EED068F0EC083"
+					item: {
+						count: 1
+						id: "jjk:throat_medicine"
+					}
+					type: "item"
+				}
+			]
+			title: "Throat Medicine"
+			x: 7.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:cursed_corpse"
+			}
+			id: "59EDB5C9959ACF8F"
+			rewards: [
+				{
+					id: "553A25C75244F3BA"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "533AD7A548B41D0C"
+					item: {
+						count: 1
+						id: "jjk:cursed_corpse"
+					}
+					type: "item"
+				}
+			]
+			title: "Yaga's Cursed Corpse"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:kashimo_staff"
+			}
+			id: "56B1CCF49DA9BC93"
+			rewards: [
+				{
+					id: "56A50FA10B92BFC4"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "52BBAF4591FD25CA"
+					item: {
+						count: 1
+						id: "jjk:kashimo_staff"
+					}
+					type: "item"
+				}
+			]
+			title: "Kashimo's Staff"
+			x: 1.5d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:mai_revolver"
+			}
+			id: "56B21F0B58762625"
+			rewards: [
+				{
+					id: "5470E8A8E42DE123"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5A7571216065AD5D"
+					item: {
+						count: 1
+						id: "jjk:mai_revolver"
+					}
+					type: "item"
+				}
+			]
+			title: "Mai's Revolver"
+			x: 3.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:meimei_axe"
+			}
+			id: "5AA1D7C0B3F5CF99"
+			rewards: [
+				{
+					id: "5331E497263085C0"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5A8817D685465F16"
+					item: {
+						count: 1
+						id: "jjk:meimei_axe"
+					}
+					type: "item"
+				}
+			]
+			title: "Mei Mei's Battle Axe"
+			x: 4.5d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:momo_broom"
+			}
+			id: "5C6F2BD5FCC3B7C4"
+			rewards: [
+				{
+					id: "5285E0D96B8C82DA"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5DCF9E0593359C98"
+					item: {
+						count: 1
+						id: "jjk:momo_broom"
+					}
+					type: "item"
+				}
+			]
+			title: "Momo's Broom"
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:nobara_hammer"
+			}
+			id: "522180332E3DA970"
+			rewards: [
+				{
+					id: "50CF2E3007A44AFB"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "581054E432CE99E0"
+					item: {
+						count: 1
+						id: "jjk:nobara_hammer"
+					}
+					type: "item"
+				}
+			]
+			title: "Nobara's Hammer & Nails"
+			x: 7.5d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"503FC679198B596C"
+				"53CD96A83B6C7280"
+			]
+			icon: {
+				id: "jjk:vibraslap"
+			}
+			id: "5E284EA27543D4D0"
+			rewards: [
+				{
+					id: "569A133287CA26C0"
+					type: "jjk:sorcerer_xp"
+					xp: 8
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "50B02C317CD6A2AF"
+					item: {
+						count: 1
+						id: "jjk:vibraslap"
+					}
+					type: "item"
+				}
+			]
+			title: "Todo's Vibraslap"
+			x: 9.0d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"56B8F1EDFBA153E2"
+				"51331F0EC1909B60"
+			]
+			icon: {
+				id: "jjk:black_rope"
+			}
+			id: "581D7C1D17580590"
+			rewards: [
+				{
+					id: "57FF741AC2516E11"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "50F4D360E07664B8"
+					item: {
+						count: 1
+						id: "jjk:black_rope"
+					}
+					type: "item"
+				}
+			]
+			title: "Black Rope"
+			x: 0.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"56B8F1EDFBA153E2"
+				"51331F0EC1909B60"
+			]
+			icon: {
+				id: "jjk:dragon_bone"
+			}
+			id: "57B79E49E7E8438B"
+			rewards: [
+				{
+					id: "577F4E53802D2D54"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5E21B77A1CBAF91E"
+					item: {
+						count: 1
+						id: "jjk:dragon_bone"
+					}
+					type: "item"
+				}
+			]
+			title: "Dragon-Bone"
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"56B8F1EDFBA153E2"
+				"51331F0EC1909B60"
+			]
+			icon: {
+				id: "jjk:nanami_blunt_blade"
+			}
+			id: "5E310EE004A63934"
+			rewards: [
+				{
+					id: "591234729588BB66"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "59ED2D7F3E9FC58B"
+					item: {
+						count: 1
+						id: "jjk:nanami_blunt_blade"
+					}
+					type: "item"
+				}
+			]
+			title: "Nanami's Blunt Blade"
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: [
+				"56B8F1EDFBA153E2"
+				"51331F0EC1909B60"
+			]
+			icon: {
+				id: "jjk:yuta_katana"
+			}
+			id: "52823F30AFE83E9C"
+			rewards: [
+				{
+					id: "583426386F7C5C02"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "58DE21BD3DA8213A"
+					item: {
+						count: 1
+						id: "jjk:yuta_katana"
+					}
+					type: "item"
+				}
+			]
+			title: "Yuta's Katana"
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			description: [
+				"Can't be crafted. Look for it in the offerings of cursed sites."
+			]
+			icon: {
+				id: "jjk:inverted_spear_of_heaven"
+			}
+			id: "57E31EC341951507"
+			optional: true
+			rewards: [
+				{
+					id: "5CA8664D858EEDE2"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5B147EB1E4FED9CD"
+					item: {
+						count: 1
+						id: "jjk:inverted_spear_of_heaven"
+					}
+					type: "item"
+				}
+			]
+			title: "Inverted Spear of Heaven"
+			x: 0.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:playful_cloud"
+			}
+			id: "502A154B4F1B33BB"
+			optional: true
+			rewards: [
+				{
+					id: "55A898DD339E430C"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "50584D0B5BA95B4F"
+					item: {
+						count: 1
+						id: "jjk:playful_cloud"
+					}
+					type: "item"
+				}
+			]
+			title: "Playful Cloud"
+			x: 1.5d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:split_soul_katana"
+			}
+			id: "5DC6551B79F6C59D"
+			optional: true
+			rewards: [
+				{
+					id: "54E64A8C2B0CF8A5"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "581C2AF3B431CBB9"
+					item: {
+						count: 1
+						id: "jjk:split_soul_katana"
+					}
+					type: "item"
+				}
+			]
+			title: "Split Soul Katana"
+			x: 3.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:chain_of_a_thousand_miles"
+			}
+			id: "5818B6453DB9DC25"
+			optional: true
+			rewards: [
+				{
+					id: "56E8A09F83CC616B"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5F98AB132B046329"
+					item: {
+						count: 1
+						id: "jjk:chain_of_a_thousand_miles"
+					}
+					type: "item"
+				}
+			]
+			title: "Chain of a Thousand Miles"
+			x: 4.5d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:executioner_sword"
+			}
+			id: "51B433B2E96DE46F"
+			optional: true
+			rewards: [
+				{
+					id: "51A067A862160B71"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "505E4303E1187841"
+					item: {
+						count: 1
+						id: "jjk:executioner_sword"
+					}
+					type: "item"
+				}
+			]
+			title: "Executioner's Sword"
+			x: 6.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:kamutoke"
+			}
+			id: "50AB5CE9DCEEE570"
+			optional: true
+			rewards: [
+				{
+					id: "5203E486E89456D2"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5BFE8C280AF325BA"
+					item: {
+						count: 1
+						id: "jjk:kamutoke"
+					}
+					type: "item"
+				}
+			]
+			title: "Kamutoke"
+			x: 7.5d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:kusakabe_katana"
+			}
+			id: "5C7EDD054B32D978"
+			optional: true
+			rewards: [
+				{
+					id: "5F296903279AEBEB"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5B299D39E74304F1"
+					item: {
+						count: 1
+						id: "jjk:kusakabe_katana"
+					}
+					type: "item"
+				}
+			]
+			title: "Kusakabe's Katana"
+			x: 9.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:death_painting_womb"
+			}
+			id: "508A50400A19F858"
+			optional: true
+			rewards: [
+				{
+					id: "51516FE44DABA588"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5498E5238640B92B"
+					item: {
+						count: 1
+						id: "jjk:death_painting_womb"
+					}
+					type: "item"
+				}
+			]
+			title: "Death Painting Womb"
+			x: 10.5d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:inventory_curse"
+			}
+			id: "51F86822CBD52707"
+			optional: true
+			rewards: [
+				{
+					id: "55C17E180A070FF0"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "578C85BF4CC88619"
+					item: {
+						count: 1
+						id: "jjk:inventory_curse"
+					}
+					type: "item"
+				}
+			]
+			title: "Inventory Curse"
+			x: 12.0d
+			y: 9.0d
+		}
+		{
+			icon: {
+				id: "jjk:rika_ring"
+			}
+			id: "5E6CE30E730A58E2"
+			optional: true
+			rewards: [
+				{
+					id: "5F51CE222FF46451"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "57F317CB287F7006"
+					item: {
+						count: 1
+						id: "jjk:rika_ring"
+					}
+					type: "item"
+				}
+			]
+			title: "Rika's Ring"
+			x: 13.5d
+			y: 9.0d
+		}
+	]
+	subtitle: [
+		"The top row are the parts the stronger tools are made from. Then rows by tier: Chitin, Sinew, Bone, Calamity. The bottom row are relics found at cursed sites."
+	]
+	title: "Cursed Tools"
+}

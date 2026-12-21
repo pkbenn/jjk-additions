@@ -1,0 +1,25 @@
+{
+  "type": "jjk:cursed_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "jjk:curse_chitin"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    }
+  ],
+  "result": {
+    "id": "jjk:ward_paper",
+    "count": 3
+  }
+}

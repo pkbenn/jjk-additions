@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  l",
+    " Q ",
+    "Gr "
+  ],
+  "key": {
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "l": {
+      "item": "minecraft:lightning_rod"
+    },
+    "r": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "jjk:kashimo_staff",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "QOQ",
+    "OZO",
+    "QOQ"
+  ],
+  "key": {
+    "O": {
+      "item": "jjk:sinew_cord"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "Z": {
+      "item": "jjk:sealed_calamity_core"
+    }
+  },
+  "result": {
+    "id": "jjk:black_rope",
+    "count": 1
+  }
+}

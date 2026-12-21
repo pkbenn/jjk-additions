@@ -1,0 +1,320 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_sukuna"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "jjk:sukuna_finger"
+	}
+	id: "5ED8261FB6E477B3"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5E97F27CEEFF8FEF"
+			]
+			description: [
+				"Each finger you eat adds cursed energy, health and damage for good. Each one also gives Sukuna a chance to take over your body for a while."
+			]
+			icon: {
+				id: "jjk:sukuna_finger"
+			}
+			id: "565C4A629BC4242D"
+			rewards: [
+				{
+					id: "56F426480995E962"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			subtitle: "Power, at a price"
+			tasks: [
+				{
+					advancement: "jjk:quest/finger_1"
+					criterion: ""
+					icon: {
+						id: "jjk:sukuna_finger"
+					}
+					id: "5A84B71DFF6BF6F6"
+					title: "Eat a Sukuna finger"
+					type: "advancement"
+				}
+			]
+			title: "One Finger"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"565C4A629BC4242D"
+			]
+			description: [
+				"When Sukuna takes over, he hunts the nearest living thing, friends and pets included. &eMash Jump&r to fill the meter and force him back down."
+				""
+				"The more fingers you've eaten, the longer the meter."
+			]
+			icon: {
+				id: "minecraft:iron_bars"
+			}
+			id: "53D6EF4D09453444"
+			rewards: [
+				{
+					id: "536C513FF044DB89"
+					type: "jjk:sorcerer_xp"
+					xp: 20
+				}
+			]
+			subtitle: "Take your body back"
+			tasks: [
+				{
+					advancement: "jjk:quest/takeover_resisted"
+					criterion: ""
+					icon: {
+						id: "minecraft:iron_bars"
+					}
+					id: "52DB279E680C1A97"
+					title: "Throw Sukuna off"
+					type: "advancement"
+				}
+			]
+			title: "Fight for Control"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"565C4A629BC4242D"
+			]
+			icon: {
+				id: "jjk:sukuna_finger"
+			}
+			id: "5A0E03D501BC4829"
+			rewards: [
+				{
+					id: "59CF6F98F8B4514D"
+					type: "jjk:sorcerer_xp"
+					xp: 15
+				}
+			]
+			tasks: [
+				{
+					advancement: "jjk:quest/finger_5"
+					criterion: ""
+					icon: {
+						id: "jjk:sukuna_finger"
+					}
+					id: "5CB39A1131CE8E6C"
+					title: "Eat 5 fingers"
+					type: "advancement"
+				}
+			]
+			title: "Five Fingers"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5A0E03D501BC4829"
+			]
+			icon: {
+				id: "jjk:sukuna_finger"
+			}
+			id: "55FB553407B9AA9C"
+			rewards: [
+				{
+					id: "5D7BF469E4F61F2F"
+					type: "jjk:sorcerer_xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					advancement: "jjk:quest/finger_10"
+					criterion: ""
+					icon: {
+						id: "jjk:sukuna_finger"
+					}
+					id: "5CEC45B9E6195F2A"
+					title: "Eat 10 fingers"
+					type: "advancement"
+				}
+			]
+			title: "Ten Fingers"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"55FB553407B9AA9C"
+			]
+			icon: {
+				id: "jjk:sukuna_finger"
+			}
+			id: "5AF63BEEFBDE2A90"
+			optional: true
+			rewards: [
+				{
+					id: "5224D0EADF7B55F7"
+					type: "jjk:sorcerer_xp"
+					xp: 25
+				}
+			]
+			tasks: [
+				{
+					advancement: "jjk:quest/finger_15"
+					criterion: ""
+					icon: {
+						id: "jjk:sukuna_finger"
+					}
+					id: "55F831DF6AA2AB82"
+					title: "Eat 15 fingers"
+					type: "advancement"
+				}
+			]
+			title: "Fifteen Fingers"
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5AF63BEEFBDE2A90"
+			]
+			description: [
+				"Eat the twentieth finger and Sukuna tears his way out of you, at full strength. If he kills you, he takes five fingers back."
+			]
+			icon: {
+				id: "minecraft:wither_rose"
+			}
+			id: "5AA814F6FDB83BA6"
+			optional: true
+			rewards: [ ]
+			shape: "octagon"
+			subtitle: "&cHe comes out"
+			tasks: [
+				{
+					advancement: "jjk:quest/finger_20"
+					criterion: ""
+					icon: {
+						id: "minecraft:wither_rose"
+					}
+					id: "56F61EB40A98CD1B"
+					title: "Eat all 20 fingers"
+					type: "advancement"
+				}
+			]
+			title: "The Vessel"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"53D6EF4D09453444"
+				"501851D2917773A3"
+			]
+			description: [
+				"Crafted at the Cursed Workbench. Right-click it with fingers to offer them; at five the ritual begins. Sneak-right-click with an empty hand to take the fingers back first."
+			]
+			icon: {
+				id: "jjk:finger_altar"
+			}
+			id: "5B94EA0EC7F59602"
+			rewards: [ ]
+			subtitle: "Summon him on purpose"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5452E879352F4A99"
+					item: {
+						count: 1
+						id: "jjk:finger_altar"
+					}
+					type: "item"
+				}
+			]
+			title: "Finger Altar"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5B94EA0EC7F59602"
+			]
+			icon: {
+				id: "minecraft:red_candle"
+			}
+			id: "51EE050B56E0E01B"
+			rewards: [ ]
+			tasks: [
+				{
+					advancement: "jjk:quest/altar_ritual"
+					criterion: ""
+					icon: {
+						id: "minecraft:red_candle"
+					}
+					id: "530B8B85F9C80B91"
+					title: "Offer five fingers at the altar"
+					type: "advancement"
+				}
+			]
+			title: "The Ritual"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"51EE050B56E0E01B"
+			]
+			description: [
+				"1800 health and three phases: Dismantle and Cleave, then Fuga below 60%, then &4Malevolent Shrine&r below 35%. Break his hand sign or get far away when he casts it."
+				""
+				"Everyone near him when he falls completes this quest."
+			]
+			icon: {
+				id: "minecraft:dragon_head"
+			}
+			id: "5F0CA3085ECA586B"
+			rewards: [
+				{
+					id: "578BD61E4DE27C37"
+					item: {
+						count: 3
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+				{
+					id: "5BCA8C374CA77E14"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			subtitle: "Defeat Ryomen Sukuna"
+			tasks: [
+				{
+					advancement: "jjk:quest/sukuna_defeated"
+					criterion: ""
+					icon: {
+						id: "minecraft:dragon_head"
+					}
+					id: "5FC104AE18119E00"
+					title: "Defeat Sukuna"
+					type: "advancement"
+				}
+			]
+			title: "King of Curses"
+			x: 10.0d
+			y: -1.5d
+		}
+	]
+	subtitle: [
+		"The King of Curses, in twenty fingers."
+	]
+	title: "Ryomen Sukuna"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "womb",
+  "biomes": "#jjk:has_structure/cursed_womb",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

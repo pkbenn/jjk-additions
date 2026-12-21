@@ -1,0 +1,2351 @@
+{
+  "level_up": {
+    "subtitle": "subtitles.jjk.level_up",
+    "sounds": [
+      {
+        "name": "jjk:gojo/level_up"
+      }
+    ]
+  },
+  "six_eyes": {
+    "subtitle": "subtitles.jjk.six_eyes",
+    "sounds": [
+      {
+        "name": "jjk:gojo/six_eyes"
+      }
+    ]
+  },
+  "finger_eat": {
+    "subtitle": "subtitles.jjk.finger_eat",
+    "sounds": [
+      {
+        "name": "jjk:gojo/finger_eat"
+      }
+    ]
+  },
+  "takeover": {
+    "subtitle": "subtitles.jjk.takeover",
+    "sounds": [
+      {
+        "name": "jjk:gojo/takeover"
+      }
+    ]
+  },
+  "dismantle": {
+    "subtitle": "subtitles.jjk.dismantle",
+    "sounds": [
+      {
+        "name": "jjk:gojo/dismantle_1"
+      },
+      {
+        "name": "jjk:gojo/dismantle_2"
+      }
+    ]
+  },
+  "fist_charge": {
+    "subtitle": "subtitles.jjk.fist_charge",
+    "sounds": [
+      {
+        "name": "jjk:gojo/fist_charge"
+      }
+    ]
+  },
+  "divergent_hit": {
+    "subtitle": "subtitles.jjk.divergent_hit",
+    "sounds": [
+      {
+        "name": "jjk:gojo/divergent_hit_1"
+      },
+      {
+        "name": "jjk:gojo/divergent_hit_2"
+      }
+    ]
+  },
+  "delayed_hit": {
+    "subtitle": "subtitles.jjk.delayed_hit",
+    "sounds": [
+      {
+        "name": "jjk:gojo/delayed_hit"
+      }
+    ]
+  },
+  "black_flash": {
+    "subtitle": "subtitles.jjk.black_flash",
+    "sounds": [
+      {
+        "name": "jjk:gojo/black_flash"
+      }
+    ]
+  },
+  "blue_cast": {
+    "subtitle": "subtitles.jjk.blue_cast",
+    "sounds": [
+      {
+        "name": "jjk:gojo/blue_cast"
+      }
+    ]
+  },
+  "blue_loop": {
+    "subtitle": "subtitles.jjk.blue_loop",
+    "sounds": [
+      {
+        "name": "jjk:gojo/blue_loop"
+      }
+    ]
+  },
+  "red_blast": {
+    "subtitle": "subtitles.jjk.red_blast",
+    "sounds": [
+      {
+        "name": "jjk:gojo/red_blast"
+      }
+    ]
+  },
+  "purple_stage1": {
+    "subtitle": "subtitles.jjk.purple_stage1",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_stage1"
+      }
+    ]
+  },
+  "purple_stage2": {
+    "subtitle": "subtitles.jjk.purple_stage2",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_stage2"
+      }
+    ]
+  },
+  "purple_ready": {
+    "subtitle": "subtitles.jjk.purple_ready",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_ready"
+      }
+    ]
+  },
+  "purple_loop": {
+    "subtitle": "subtitles.jjk.purple_loop",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_loop"
+      }
+    ]
+  },
+  "purple_launch": {
+    "subtitle": "subtitles.jjk.purple_launch",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_launch"
+      }
+    ]
+  },
+  "purple_impact": {
+    "subtitle": "subtitles.jjk.purple_impact",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_impact"
+      }
+    ]
+  },
+  "purple_collapse": {
+    "subtitle": "subtitles.jjk.purple_collapse",
+    "sounds": [
+      {
+        "name": "jjk:gojo/purple_collapse"
+      }
+    ]
+  },
+  "fizzle": {
+    "subtitle": "subtitles.jjk.fizzle",
+    "sounds": [
+      {
+        "name": "jjk:gojo/fizzle"
+      }
+    ]
+  },
+  "restriction_grant": {
+    "subtitle": "subtitles.jjk.restriction_grant",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/restriction_grant"
+      }
+    ]
+  },
+  "crush_charge": {
+    "subtitle": "subtitles.jjk.crush_charge",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/crush_charge"
+      }
+    ]
+  },
+  "leap_launch": {
+    "subtitle": "subtitles.jjk.leap_launch",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/leap_launch"
+      }
+    ]
+  },
+  "unshackled": {
+    "subtitle": "subtitles.jjk.unshackled",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/unshackled"
+      }
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.jjk.heartbeat",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/heartbeat"
+      }
+    ]
+  },
+  "flash_step": {
+    "subtitle": "subtitles.jjk.flash_step",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/flash_step_1"
+      },
+      {
+        "name": "jjk:heavenly/flash_step_2"
+      },
+      {
+        "name": "jjk:heavenly/flash_step_3"
+      }
+    ]
+  },
+  "crush_hit": {
+    "subtitle": "subtitles.jjk.crush_hit",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/crush_hit_1"
+      },
+      {
+        "name": "jjk:heavenly/crush_hit_2"
+      }
+    ]
+  },
+  "leap_slam": {
+    "subtitle": "subtitles.jjk.leap_slam",
+    "sounds": [
+      {
+        "name": "jjk:heavenly/leap_slam"
+      }
+    ]
+  },
+  "blade_slash": {
+    "subtitle": "subtitles.jjk.blade_slash",
+    "sounds": [
+      {
+        "name": "jjk:tools/blade_slash_1"
+      },
+      {
+        "name": "jjk:tools/blade_slash_2"
+      },
+      {
+        "name": "jjk:tools/blade_slash_3"
+      }
+    ]
+  },
+  "soul_cut": {
+    "subtitle": "subtitles.jjk.soul_cut",
+    "sounds": [
+      {
+        "name": "jjk:tools/soul_cut"
+      }
+    ]
+  },
+  "nullify": {
+    "subtitle": "subtitles.jjk.nullify",
+    "sounds": [
+      {
+        "name": "jjk:tools/nullify"
+      }
+    ]
+  },
+  "staff_whoosh": {
+    "subtitle": "subtitles.jjk.staff_whoosh",
+    "sounds": [
+      {
+        "name": "jjk:tools/staff_whoosh_1"
+      },
+      {
+        "name": "jjk:tools/staff_whoosh_2"
+      },
+      {
+        "name": "jjk:tools/staff_whoosh_3"
+      }
+    ]
+  },
+  "staff_spin": {
+    "subtitle": "subtitles.jjk.staff_spin",
+    "sounds": [
+      {
+        "name": "jjk:tools/staff_spin"
+      }
+    ]
+  },
+  "ratio_hit": {
+    "subtitle": "subtitles.jjk.ratio_hit",
+    "sounds": [
+      {
+        "name": "jjk:tools/ratio_hit"
+      }
+    ]
+  },
+  "ratio_perfect": {
+    "subtitle": "subtitles.jjk.ratio_perfect",
+    "sounds": [
+      {
+        "name": "jjk:tools/ratio_perfect"
+      }
+    ]
+  },
+  "quickdraw_ready": {
+    "subtitle": "subtitles.jjk.quickdraw_ready",
+    "sounds": [
+      {
+        "name": "jjk:tools/quickdraw_ready"
+      }
+    ]
+  },
+  "quickdraw_cut": {
+    "subtitle": "subtitles.jjk.quickdraw_cut",
+    "sounds": [
+      {
+        "name": "jjk:tools/quickdraw_cut"
+      }
+    ]
+  },
+  "quickdraw_dash": {
+    "subtitle": "subtitles.jjk.quickdraw_dash",
+    "sounds": [
+      {
+        "name": "jjk:tools/quickdraw_dash"
+      }
+    ]
+  },
+  "chain_throw": {
+    "subtitle": "subtitles.jjk.chain_throw",
+    "sounds": [
+      {
+        "name": "jjk:tools/chain_throw"
+      }
+    ]
+  },
+  "chain_hook": {
+    "subtitle": "subtitles.jjk.chain_hook",
+    "sounds": [
+      {
+        "name": "jjk:tools/chain_hook"
+      }
+    ]
+  },
+  "chain_grapple": {
+    "subtitle": "subtitles.jjk.chain_grapple",
+    "sounds": [
+      {
+        "name": "jjk:tools/chain_grapple"
+      }
+    ]
+  },
+  "dragon_guard": {
+    "subtitle": "subtitles.jjk.dragon_guard",
+    "sounds": [
+      {
+        "name": "jjk:tools/dragon_guard_1"
+      },
+      {
+        "name": "jjk:tools/dragon_guard_2"
+      }
+    ]
+  },
+  "dragon_release": {
+    "subtitle": "subtitles.jjk.dragon_release",
+    "sounds": [
+      {
+        "name": "jjk:tools/dragon_release"
+      }
+    ]
+  },
+  "parry_perfect": {
+    "subtitle": "subtitles.jjk.parry_perfect",
+    "sounds": [
+      {
+        "name": "jjk:tools/parry_perfect"
+      }
+    ]
+  },
+  "parry_good": {
+    "subtitle": "subtitles.jjk.parry_good",
+    "sounds": [
+      {
+        "name": "jjk:tools/parry_good"
+      }
+    ]
+  },
+  "parry_miss": {
+    "subtitle": "subtitles.jjk.parry_miss",
+    "sounds": [
+      {
+        "name": "jjk:tools/parry_miss"
+      }
+    ]
+  },
+  "katana_charge": {
+    "subtitle": "subtitles.jjk.katana_charge",
+    "sounds": [
+      {
+        "name": "jjk:tools/katana_charge"
+      }
+    ]
+  },
+  "yuta_slash": {
+    "subtitle": "subtitles.jjk.yuta_slash",
+    "sounds": [
+      {
+        "name": "jjk:tools/yuta_slash"
+      }
+    ]
+  },
+  "crescent_hit": {
+    "subtitle": "subtitles.jjk.crescent_hit",
+    "sounds": [
+      {
+        "name": "jjk:tools/crescent_hit"
+      }
+    ]
+  },
+  "nail_throw": {
+    "subtitle": "subtitles.jjk.nail_throw",
+    "sounds": [
+      {
+        "name": "jjk:tools/nail_throw"
+      }
+    ]
+  },
+  "nail_stick": {
+    "subtitle": "subtitles.jjk.nail_stick",
+    "sounds": [
+      {
+        "name": "jjk:tools/nail_stick_1"
+      },
+      {
+        "name": "jjk:tools/nail_stick_2"
+      },
+      {
+        "name": "jjk:tools/nail_stick_3"
+      }
+    ]
+  },
+  "resonance_start": {
+    "subtitle": "subtitles.jjk.resonance_start",
+    "sounds": [
+      {
+        "name": "jjk:tools/resonance_start"
+      }
+    ]
+  },
+  "resonance_beat": {
+    "subtitle": "subtitles.jjk.resonance_beat",
+    "sounds": [
+      {
+        "name": "jjk:tools/resonance_beat_1"
+      },
+      {
+        "name": "jjk:tools/resonance_beat_2"
+      },
+      {
+        "name": "jjk:tools/resonance_beat_3"
+      }
+    ]
+  },
+  "resonance_miss": {
+    "subtitle": "subtitles.jjk.resonance_miss",
+    "sounds": [
+      {
+        "name": "jjk:tools/resonance_miss"
+      }
+    ]
+  },
+  "resonance_finisher": {
+    "subtitle": "subtitles.jjk.resonance_finisher",
+    "sounds": [
+      {
+        "name": "jjk:tools/resonance_finisher"
+      }
+    ]
+  },
+  "qte_cue": {
+    "subtitle": "subtitles.jjk.qte_cue",
+    "sounds": [
+      {
+        "name": "jjk:qte/qte_cue"
+      }
+    ]
+  },
+  "qte_perfect": {
+    "subtitle": "subtitles.jjk.qte_perfect",
+    "sounds": [
+      {
+        "name": "jjk:qte/qte_perfect"
+      }
+    ]
+  },
+  "qte_good": {
+    "subtitle": "subtitles.jjk.qte_good",
+    "sounds": [
+      {
+        "name": "jjk:qte/qte_good"
+      }
+    ]
+  },
+  "qte_miss": {
+    "subtitle": "subtitles.jjk.qte_miss",
+    "sounds": [
+      {
+        "name": "jjk:qte/qte_miss"
+      }
+    ]
+  },
+  "curse_ambient": {
+    "subtitle": "subtitles.jjk.curse_ambient",
+    "sounds": [
+      {
+        "name": "jjk:curse/curse_ambient_1"
+      },
+      {
+        "name": "jjk:curse/curse_ambient_2"
+      },
+      {
+        "name": "jjk:curse/curse_ambient_3"
+      }
+    ]
+  },
+  "curse_hurt": {
+    "subtitle": "subtitles.jjk.curse_hurt",
+    "sounds": [
+      {
+        "name": "jjk:curse/curse_hurt_1"
+      },
+      {
+        "name": "jjk:curse/curse_hurt_2"
+      },
+      {
+        "name": "jjk:curse/curse_hurt_3"
+      }
+    ]
+  },
+  "curse_death": {
+    "subtitle": "subtitles.jjk.curse_death",
+    "sounds": [
+      {
+        "name": "jjk:curse/curse_death_1"
+      },
+      {
+        "name": "jjk:curse/curse_death_2"
+      }
+    ]
+  },
+  "curse_sealed": {
+    "subtitle": "subtitles.jjk.curse_sealed",
+    "sounds": [
+      {
+        "name": "jjk:curse/curse_sealed"
+      }
+    ]
+  },
+  "doll_wail": {
+    "subtitle": "subtitles.jjk.doll_wail",
+    "sounds": [
+      {
+        "name": "jjk:curse/doll_wail"
+      }
+    ]
+  },
+  "eye_charge": {
+    "subtitle": "subtitles.jjk.eye_charge",
+    "sounds": [
+      {
+        "name": "jjk:curse/eye_charge"
+      }
+    ]
+  },
+  "eye_beam": {
+    "subtitle": "subtitles.jjk.eye_beam",
+    "sounds": [
+      {
+        "name": "jjk:curse/eye_beam"
+      }
+    ]
+  },
+  "neck_lunge": {
+    "subtitle": "subtitles.jjk.neck_lunge",
+    "sounds": [
+      {
+        "name": "jjk:curse/neck_lunge"
+      }
+    ]
+  },
+  "neck_bite": {
+    "subtitle": "subtitles.jjk.neck_bite",
+    "sounds": [
+      {
+        "name": "jjk:curse/neck_bite"
+      }
+    ]
+  },
+  "flesh_slash": {
+    "subtitle": "subtitles.jjk.flesh_slash",
+    "sounds": [
+      {
+        "name": "jjk:curse/flesh_slash"
+      }
+    ]
+  },
+  "flesh_morph": {
+    "subtitle": "subtitles.jjk.flesh_morph",
+    "sounds": [
+      {
+        "name": "jjk:curse/flesh_morph"
+      }
+    ]
+  },
+  "teke_skitter": {
+    "subtitle": "subtitles.jjk.teke_skitter",
+    "sounds": [
+      {
+        "name": "jjk:curse/teke_skitter_1"
+      },
+      {
+        "name": "jjk:curse/teke_skitter_2"
+      },
+      {
+        "name": "jjk:curse/teke_skitter_3"
+      }
+    ]
+  },
+  "teke_lunge": {
+    "subtitle": "subtitles.jjk.teke_lunge",
+    "sounds": [
+      {
+        "name": "jjk:curse/teke_lunge"
+      }
+    ]
+  },
+  "cinder_charge": {
+    "subtitle": "subtitles.jjk.cinder_charge",
+    "sounds": [
+      {
+        "name": "jjk:curse/cinder_charge"
+      }
+    ]
+  },
+  "cinder_erupt": {
+    "subtitle": "subtitles.jjk.cinder_erupt",
+    "sounds": [
+      {
+        "name": "jjk:curse/cinder_erupt"
+      }
+    ]
+  },
+  "cinder_fireball": {
+    "subtitle": "subtitles.jjk.cinder_fireball",
+    "sounds": [
+      {
+        "name": "jjk:curse/cinder_fireball"
+      }
+    ]
+  },
+  "bearer_charge": {
+    "subtitle": "subtitles.jjk.bearer_charge",
+    "sounds": [
+      {
+        "name": "jjk:curse/bearer_charge"
+      }
+    ]
+  },
+  "bearer_summon": {
+    "subtitle": "subtitles.jjk.bearer_summon",
+    "sounds": [
+      {
+        "name": "jjk:curse/bearer_summon"
+      }
+    ]
+  },
+  "bearer_beam": {
+    "subtitle": "subtitles.jjk.bearer_beam",
+    "sounds": [
+      {
+        "name": "jjk:curse/bearer_beam"
+      }
+    ]
+  },
+  "grove_roots": {
+    "subtitle": "subtitles.jjk.grove_roots",
+    "sounds": [
+      {
+        "name": "jjk:curse/grove_roots"
+      }
+    ]
+  },
+  "grove_spike": {
+    "subtitle": "subtitles.jjk.grove_spike",
+    "sounds": [
+      {
+        "name": "jjk:curse/grove_spike"
+      }
+    ]
+  },
+  "tide_charge": {
+    "subtitle": "subtitles.jjk.tide_charge",
+    "sounds": [
+      {
+        "name": "jjk:curse/tide_charge"
+      }
+    ]
+  },
+  "tide_wave": {
+    "subtitle": "subtitles.jjk.tide_wave",
+    "sounds": [
+      {
+        "name": "jjk:curse/tide_wave"
+      }
+    ]
+  },
+  "grub_burrow": {
+    "subtitle": "subtitles.jjk.grub_burrow",
+    "sounds": [
+      {
+        "name": "jjk:curse/grub_burrow_1"
+      },
+      {
+        "name": "jjk:curse/grub_burrow_2"
+      }
+    ]
+  },
+  "grub_emerge": {
+    "subtitle": "subtitles.jjk.grub_emerge",
+    "sounds": [
+      {
+        "name": "jjk:curse/grub_emerge"
+      }
+    ]
+  },
+  "glutton_burst": {
+    "subtitle": "subtitles.jjk.glutton_burst",
+    "sounds": [
+      {
+        "name": "jjk:curse/glutton_burst"
+      }
+    ]
+  },
+  "web_shot": {
+    "subtitle": "subtitles.jjk.web_shot",
+    "sounds": [
+      {
+        "name": "jjk:curse/web_shot"
+      }
+    ]
+  },
+  "kuchisake_whisper": {
+    "subtitle": "subtitles.jjk.kuchisake_whisper",
+    "sounds": [
+      {
+        "name": "jjk:curse/kuchisake_whisper"
+      }
+    ]
+  },
+  "kuchisake_blink": {
+    "subtitle": "subtitles.jjk.kuchisake_blink",
+    "sounds": [
+      {
+        "name": "jjk:curse/kuchisake_blink"
+      }
+    ]
+  },
+  "static_build": {
+    "subtitle": "subtitles.jjk.static_build",
+    "sounds": [
+      {
+        "name": "jjk:tools/static_build"
+      }
+    ]
+  },
+  "discharge": {
+    "subtitle": "subtitles.jjk.discharge",
+    "sounds": [
+      {
+        "name": "jjk:tools/discharge"
+      }
+    ]
+  },
+  "arc_jump": {
+    "subtitle": "subtitles.jjk.arc_jump",
+    "sounds": [
+      {
+        "name": "jjk:tools/arc_jump"
+      }
+    ]
+  },
+  "axe_windup": {
+    "subtitle": "subtitles.jjk.axe_windup",
+    "sounds": [
+      {
+        "name": "jjk:tools/axe_windup"
+      }
+    ]
+  },
+  "axe_cleave": {
+    "subtitle": "subtitles.jjk.axe_cleave",
+    "sounds": [
+      {
+        "name": "jjk:tools/axe_cleave"
+      }
+    ]
+  },
+  "axe_hit": {
+    "subtitle": "subtitles.jjk.axe_hit",
+    "sounds": [
+      {
+        "name": "jjk:tools/axe_hit_1"
+      },
+      {
+        "name": "jjk:tools/axe_hit_2"
+      }
+    ]
+  },
+  "crow_caw": {
+    "subtitle": "subtitles.jjk.crow_caw",
+    "sounds": [
+      {
+        "name": "jjk:tools/crow_caw_1"
+      },
+      {
+        "name": "jjk:tools/crow_caw_2"
+      },
+      {
+        "name": "jjk:tools/crow_caw_3"
+      }
+    ]
+  },
+  "crow_peck": {
+    "subtitle": "subtitles.jjk.crow_peck",
+    "sounds": [
+      {
+        "name": "jjk:tools/crow_peck"
+      }
+    ]
+  },
+  "crow_burst": {
+    "subtitle": "subtitles.jjk.crow_burst",
+    "sounds": [
+      {
+        "name": "jjk:tools/crow_burst"
+      }
+    ]
+  },
+  "rope_lash": {
+    "subtitle": "subtitles.jjk.rope_lash",
+    "sounds": [
+      {
+        "name": "jjk:tools/rope_lash"
+      }
+    ]
+  },
+  "rope_miss": {
+    "subtitle": "subtitles.jjk.rope_miss",
+    "sounds": [
+      {
+        "name": "jjk:tools/rope_miss"
+      }
+    ]
+  },
+  "unravel": {
+    "subtitle": "subtitles.jjk.unravel",
+    "sounds": [
+      {
+        "name": "jjk:tools/unravel"
+      }
+    ]
+  },
+  "storm_gather": {
+    "subtitle": "subtitles.jjk.storm_gather",
+    "sounds": [
+      {
+        "name": "jjk:tools/storm_gather"
+      }
+    ]
+  },
+  "thunder_pulse": {
+    "subtitle": "subtitles.jjk.thunder_pulse",
+    "sounds": [
+      {
+        "name": "jjk:tools/thunder_pulse"
+      }
+    ]
+  },
+  "kamutoke_strike": {
+    "subtitle": "subtitles.jjk.kamutoke_strike",
+    "sounds": [
+      {
+        "name": "jjk:tools/kamutoke_strike_1"
+      },
+      {
+        "name": "jjk:tools/kamutoke_strike_2"
+      }
+    ]
+  },
+  "kamutoke_fizzle": {
+    "subtitle": "subtitles.jjk.kamutoke_fizzle",
+    "sounds": [
+      {
+        "name": "jjk:tools/kamutoke_fizzle"
+      }
+    ]
+  },
+  "stun": {
+    "subtitle": "subtitles.jjk.stun",
+    "sounds": [
+      {
+        "name": "jjk:tools/stun"
+      }
+    ]
+  },
+  "stun_resist": {
+    "subtitle": "subtitles.jjk.stun_resist",
+    "sounds": [
+      {
+        "name": "jjk:tools/stun_resist"
+      }
+    ]
+  },
+  "gate_open": {
+    "subtitle": "subtitles.jjk.gate_open",
+    "sounds": [
+      {
+        "name": "jjk:prison/gate_open"
+      }
+    ]
+  },
+  "gate_tick": {
+    "subtitle": "subtitles.jjk.gate_tick",
+    "sounds": [
+      {
+        "name": "jjk:prison/gate_tick_1"
+      },
+      {
+        "name": "jjk:prison/gate_tick_2"
+      },
+      {
+        "name": "jjk:prison/gate_tick_3"
+      }
+    ]
+  },
+  "gate_fail": {
+    "subtitle": "subtitles.jjk.gate_fail",
+    "sounds": [
+      {
+        "name": "jjk:prison/gate_fail"
+      }
+    ]
+  },
+  "seal": {
+    "subtitle": "subtitles.jjk.seal",
+    "sounds": [
+      {
+        "name": "jjk:prison/seal"
+      }
+    ]
+  },
+  "prison_release": {
+    "subtitle": "subtitles.jjk.prison_release",
+    "sounds": [
+      {
+        "name": "jjk:prison/prison_release"
+      }
+    ]
+  },
+  "prison_breakout": {
+    "subtitle": "subtitles.jjk.prison_breakout",
+    "sounds": [
+      {
+        "name": "jjk:prison/prison_breakout"
+      }
+    ]
+  },
+  "cube_crack": {
+    "subtitle": "subtitles.jjk.cube_crack",
+    "sounds": [
+      {
+        "name": "jjk:prison/cube_crack_1"
+      },
+      {
+        "name": "jjk:prison/cube_crack_2"
+      }
+    ]
+  },
+  "reinforce": {
+    "subtitle": "subtitles.jjk.reinforce",
+    "sounds": [
+      {
+        "name": "jjk:prison/reinforce"
+      }
+    ]
+  },
+  "prison_heartbeat": {
+    "subtitle": "subtitles.jjk.prison_heartbeat",
+    "sounds": [
+      {
+        "name": "jjk:prison/prison_heartbeat"
+      }
+    ]
+  },
+  "prison_drone": {
+    "subtitle": "subtitles.jjk.prison_drone",
+    "sounds": [
+      {
+        "name": "jjk:prison/prison_drone"
+      }
+    ]
+  },
+  "prison_blink": {
+    "subtitle": "subtitles.jjk.prison_blink",
+    "sounds": [
+      {
+        "name": "jjk:prison/prison_blink_1"
+      },
+      {
+        "name": "jjk:prison/prison_blink_2"
+      },
+      {
+        "name": "jjk:prison/prison_blink_3"
+      }
+    ]
+  },
+  "worm_open": {
+    "subtitle": "subtitles.jjk.worm_open",
+    "sounds": [
+      {
+        "name": "jjk:tools/worm_open"
+      }
+    ]
+  },
+  "worm_close": {
+    "subtitle": "subtitles.jjk.worm_close",
+    "sounds": [
+      {
+        "name": "jjk:tools/worm_close"
+      }
+    ]
+  },
+  "veil_drop": {
+    "subtitle": "subtitles.jjk.veil_drop",
+    "sounds": [
+      {
+        "name": "jjk:tools/veil_drop"
+      }
+    ]
+  },
+  "veil_lift": {
+    "subtitle": "subtitles.jjk.veil_lift",
+    "sounds": [
+      {
+        "name": "jjk:tools/veil_lift"
+      }
+    ]
+  },
+  "broom_mount": {
+    "subtitle": "subtitles.jjk.broom_mount",
+    "sounds": [
+      {
+        "name": "jjk:tools/broom_mount"
+      }
+    ]
+  },
+  "medicine": {
+    "subtitle": "subtitles.jjk.medicine",
+    "sounds": [
+      {
+        "name": "jjk:tools/medicine"
+      }
+    ]
+  },
+  "cloth": {
+    "subtitle": "subtitles.jjk.cloth",
+    "sounds": [
+      {
+        "name": "jjk:tools/cloth"
+      }
+    ]
+  },
+  "shadow_summon": {
+    "subtitle": "subtitles.jjk.shadow_summon",
+    "sounds": [
+      {
+        "name": "jjk:shadows/shadow_summon"
+      }
+    ]
+  },
+  "shadow_dismiss": {
+    "subtitle": "subtitles.jjk.shadow_dismiss",
+    "sounds": [
+      {
+        "name": "jjk:shadows/shadow_dismiss"
+      }
+    ]
+  },
+  "hand_sign": {
+    "subtitle": "subtitles.jjk.hand_sign",
+    "sounds": [
+      {
+        "name": "jjk:shadows/hand_sign"
+      }
+    ]
+  },
+  "ritual_start": {
+    "subtitle": "subtitles.jjk.ritual_start",
+    "sounds": [
+      {
+        "name": "jjk:shadows/ritual_start"
+      }
+    ]
+  },
+  "ritual_tamed": {
+    "subtitle": "subtitles.jjk.ritual_tamed",
+    "sounds": [
+      {
+        "name": "jjk:shadows/ritual_tamed"
+      }
+    ]
+  },
+  "ritual_void": {
+    "subtitle": "subtitles.jjk.ritual_void",
+    "sounds": [
+      {
+        "name": "jjk:shadows/ritual_void"
+      }
+    ]
+  },
+  "shiki_destroyed": {
+    "subtitle": "subtitles.jjk.shiki_destroyed",
+    "sounds": [
+      {
+        "name": "jjk:shadows/shiki_destroyed"
+      }
+    ]
+  },
+  "dog_growl": {
+    "subtitle": "subtitles.jjk.dog_growl",
+    "sounds": [
+      {
+        "name": "jjk:shadows/dog_growl_1"
+      },
+      {
+        "name": "jjk:shadows/dog_growl_2"
+      }
+    ]
+  },
+  "dog_bite": {
+    "subtitle": "subtitles.jjk.dog_bite",
+    "sounds": [
+      {
+        "name": "jjk:shadows/dog_bite_1"
+      },
+      {
+        "name": "jjk:shadows/dog_bite_2"
+      }
+    ]
+  },
+  "totality_howl": {
+    "subtitle": "subtitles.jjk.totality_howl",
+    "sounds": [
+      {
+        "name": "jjk:shadows/totality_howl"
+      }
+    ]
+  },
+  "nue_cry": {
+    "subtitle": "subtitles.jjk.nue_cry",
+    "sounds": [
+      {
+        "name": "jjk:shadows/nue_cry_1"
+      },
+      {
+        "name": "jjk:shadows/nue_cry_2"
+      }
+    ]
+  },
+  "nue_wings": {
+    "subtitle": "subtitles.jjk.nue_wings",
+    "sounds": [
+      {
+        "name": "jjk:shadows/nue_wings_1"
+      },
+      {
+        "name": "jjk:shadows/nue_wings_2"
+      }
+    ]
+  },
+  "nue_strike": {
+    "subtitle": "subtitles.jjk.nue_strike",
+    "sounds": [
+      {
+        "name": "jjk:shadows/nue_strike"
+      }
+    ]
+  },
+  "toad_croak": {
+    "subtitle": "subtitles.jjk.toad_croak",
+    "sounds": [
+      {
+        "name": "jjk:shadows/toad_croak_1"
+      },
+      {
+        "name": "jjk:shadows/toad_croak_2"
+      }
+    ]
+  },
+  "tongue_lash": {
+    "subtitle": "subtitles.jjk.tongue_lash",
+    "sounds": [
+      {
+        "name": "jjk:shadows/tongue_lash"
+      }
+    ]
+  },
+  "rabbit_squeak": {
+    "subtitle": "subtitles.jjk.rabbit_squeak",
+    "sounds": [
+      {
+        "name": "jjk:shadows/rabbit_squeak_1"
+      },
+      {
+        "name": "jjk:shadows/rabbit_squeak_2"
+      },
+      {
+        "name": "jjk:shadows/rabbit_squeak_3"
+      }
+    ]
+  },
+  "mahoraga_roar": {
+    "subtitle": "subtitles.jjk.mahoraga_roar",
+    "sounds": [
+      {
+        "name": "jjk:shadows/mahoraga_roar"
+      }
+    ]
+  },
+  "mahoraga_adapt": {
+    "subtitle": "subtitles.jjk.mahoraga_adapt",
+    "sounds": [
+      {
+        "name": "jjk:shadows/mahoraga_adapt"
+      }
+    ]
+  },
+  "mahoraga_slam": {
+    "subtitle": "subtitles.jjk.mahoraga_slam",
+    "sounds": [
+      {
+        "name": "jjk:shadows/mahoraga_slam"
+      }
+    ]
+  },
+  "mahoraga_step": {
+    "subtitle": "subtitles.jjk.mahoraga_step",
+    "sounds": [
+      {
+        "name": "jjk:shadows/mahoraga_step_1"
+      },
+      {
+        "name": "jjk:shadows/mahoraga_step_2"
+      }
+    ]
+  },
+  "speech_stop": {
+    "subtitle": "subtitles.jjk.speech_stop",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_stop"
+      }
+    ]
+  },
+  "speech_blast_away": {
+    "subtitle": "subtitles.jjk.speech_blast_away",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_blast_away"
+      }
+    ]
+  },
+  "speech_come_here": {
+    "subtitle": "subtitles.jjk.speech_come_here",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_come_here"
+      }
+    ]
+  },
+  "speech_sleep": {
+    "subtitle": "subtitles.jjk.speech_sleep",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_sleep"
+      }
+    ]
+  },
+  "speech_run_away": {
+    "subtitle": "subtitles.jjk.speech_run_away",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_run_away"
+      }
+    ]
+  },
+  "speech_plummet": {
+    "subtitle": "subtitles.jjk.speech_plummet",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_plummet"
+      }
+    ]
+  },
+  "speech_crush": {
+    "subtitle": "subtitles.jjk.speech_crush",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_crush"
+      }
+    ]
+  },
+  "speech_get_twisted": {
+    "subtitle": "subtitles.jjk.speech_get_twisted",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_get_twisted"
+      }
+    ]
+  },
+  "speech_explode": {
+    "subtitle": "subtitles.jjk.speech_explode",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_explode"
+      }
+    ]
+  },
+  "speech_die": {
+    "subtitle": "subtitles.jjk.speech_die",
+    "sounds": [
+      {
+        "name": "jjk:speech/speech_die"
+      }
+    ]
+  },
+  "cough": {
+    "subtitle": "subtitles.jjk.cough",
+    "sounds": [
+      {
+        "name": "jjk:speech/cough_1"
+      },
+      {
+        "name": "jjk:speech/cough_2"
+      },
+      {
+        "name": "jjk:speech/cough_3"
+      }
+    ]
+  },
+  "clap": {
+    "subtitle": "subtitles.jjk.clap",
+    "sounds": [
+      {
+        "name": "jjk:boogie/clap_1"
+      },
+      {
+        "name": "jjk:boogie/clap_2"
+      },
+      {
+        "name": "jjk:boogie/clap_3"
+      }
+    ]
+  },
+  "swap": {
+    "subtitle": "subtitles.jjk.swap",
+    "sounds": [
+      {
+        "name": "jjk:boogie/swap"
+      }
+    ]
+  },
+  "blood_compress": {
+    "subtitle": "subtitles.jjk.blood_compress",
+    "sounds": [
+      {
+        "name": "jjk:blood/blood_compress"
+      }
+    ]
+  },
+  "blood_pierce": {
+    "subtitle": "subtitles.jjk.blood_pierce",
+    "sounds": [
+      {
+        "name": "jjk:blood/blood_pierce"
+      }
+    ]
+  },
+  "supernova": {
+    "subtitle": "subtitles.jjk.supernova",
+    "sounds": [
+      {
+        "name": "jjk:blood/supernova"
+      }
+    ]
+  },
+  "red_scale": {
+    "subtitle": "subtitles.jjk.red_scale",
+    "sounds": [
+      {
+        "name": "jjk:blood/red_scale"
+      }
+    ]
+  },
+  "spirit_absorb": {
+    "subtitle": "subtitles.jjk.spirit_absorb",
+    "sounds": [
+      {
+        "name": "jjk:spirit/spirit_absorb"
+      }
+    ]
+  },
+  "spirit_swallow": {
+    "subtitle": "subtitles.jjk.spirit_swallow",
+    "sounds": [
+      {
+        "name": "jjk:spirit/spirit_swallow"
+      }
+    ]
+  },
+  "spirit_release": {
+    "subtitle": "subtitles.jjk.spirit_release",
+    "sounds": [
+      {
+        "name": "jjk:spirit/spirit_release"
+      }
+    ]
+  },
+  "uzumaki_charge": {
+    "subtitle": "subtitles.jjk.uzumaki_charge",
+    "sounds": [
+      {
+        "name": "jjk:spirit/uzumaki_charge"
+      }
+    ]
+  },
+  "uzumaki_fire": {
+    "subtitle": "subtitles.jjk.uzumaki_fire",
+    "sounds": [
+      {
+        "name": "jjk:spirit/uzumaki_fire"
+      }
+    ]
+  },
+  "soul_touch": {
+    "subtitle": "subtitles.jjk.soul_touch",
+    "sounds": [
+      {
+        "name": "jjk:transfig/soul_touch"
+      }
+    ]
+  },
+  "soul_heal": {
+    "subtitle": "subtitles.jjk.soul_heal",
+    "sounds": [
+      {
+        "name": "jjk:transfig/soul_heal"
+      }
+    ]
+  },
+  "body_repel": {
+    "subtitle": "subtitles.jjk.body_repel",
+    "sounds": [
+      {
+        "name": "jjk:transfig/body_repel"
+      }
+    ]
+  },
+  "reshape": {
+    "subtitle": "subtitles.jjk.reshape",
+    "sounds": [
+      {
+        "name": "jjk:transfig/reshape"
+      }
+    ]
+  },
+  "proj_dash": {
+    "subtitle": "subtitles.jjk.proj_dash",
+    "sounds": [
+      {
+        "name": "jjk:projection/proj_dash"
+      }
+    ]
+  },
+  "frame_freeze": {
+    "subtitle": "subtitles.jjk.frame_freeze",
+    "sounds": [
+      {
+        "name": "jjk:projection/frame_freeze"
+      }
+    ]
+  },
+  "ember_swarm": {
+    "subtitle": "subtitles.jjk.ember_swarm",
+    "sounds": [
+      {
+        "name": "jjk:flames/ember_swarm"
+      }
+    ]
+  },
+  "ember_pop": {
+    "subtitle": "subtitles.jjk.ember_pop",
+    "sounds": [
+      {
+        "name": "jjk:flames/ember_pop_1"
+      },
+      {
+        "name": "jjk:flames/ember_pop_2"
+      }
+    ]
+  },
+  "eruption_rumble": {
+    "subtitle": "subtitles.jjk.eruption_rumble",
+    "sounds": [
+      {
+        "name": "jjk:flames/eruption_rumble"
+      }
+    ]
+  },
+  "eruption": {
+    "subtitle": "subtitles.jjk.eruption",
+    "sounds": [
+      {
+        "name": "jjk:flames/eruption"
+      }
+    ]
+  },
+  "flame_wave": {
+    "subtitle": "subtitles.jjk.flame_wave",
+    "sounds": [
+      {
+        "name": "jjk:flames/flame_wave"
+      }
+    ]
+  },
+  "meteor_fall": {
+    "subtitle": "subtitles.jjk.meteor_fall",
+    "sounds": [
+      {
+        "name": "jjk:flames/meteor_fall"
+      }
+    ]
+  },
+  "meteor_impact": {
+    "subtitle": "subtitles.jjk.meteor_impact",
+    "sounds": [
+      {
+        "name": "jjk:flames/meteor_impact"
+      }
+    ]
+  },
+  "frost_wave": {
+    "subtitle": "subtitles.jjk.frost_wave",
+    "sounds": [
+      {
+        "name": "jjk:ice/frost_wave"
+      }
+    ]
+  },
+  "ice_spike": {
+    "subtitle": "subtitles.jjk.ice_spike",
+    "sounds": [
+      {
+        "name": "jjk:ice/ice_spike_1"
+      },
+      {
+        "name": "jjk:ice/ice_spike_2"
+      },
+      {
+        "name": "jjk:ice/ice_spike_3"
+      }
+    ]
+  },
+  "encase": {
+    "subtitle": "subtitles.jjk.encase",
+    "sounds": [
+      {
+        "name": "jjk:ice/encase"
+      }
+    ]
+  },
+  "domain_cast": {
+    "subtitle": "subtitles.jjk.domain_cast",
+    "sounds": [
+      {
+        "name": "jjk:domain/domain_cast"
+      }
+    ]
+  },
+  "domain_expand": {
+    "subtitle": "subtitles.jjk.domain_expand",
+    "sounds": [
+      {
+        "name": "jjk:domain/domain_expand"
+      }
+    ]
+  },
+  "domain_shatter": {
+    "subtitle": "subtitles.jjk.domain_shatter",
+    "sounds": [
+      {
+        "name": "jjk:domain/domain_shatter"
+      }
+    ]
+  },
+  "barrier_hit": {
+    "subtitle": "subtitles.jjk.barrier_hit",
+    "sounds": [
+      {
+        "name": "jjk:domain/barrier_hit_1"
+      },
+      {
+        "name": "jjk:domain/barrier_hit_2"
+      }
+    ]
+  },
+  "simple_domain": {
+    "subtitle": "subtitles.jjk.simple_domain",
+    "sounds": [
+      {
+        "name": "jjk:domain/simple_domain"
+      }
+    ]
+  },
+  "simple_cut": {
+    "subtitle": "subtitles.jjk.simple_cut",
+    "sounds": [
+      {
+        "name": "jjk:domain/simple_cut_1"
+      },
+      {
+        "name": "jjk:domain/simple_cut_2"
+      },
+      {
+        "name": "jjk:domain/simple_cut_3"
+      }
+    ]
+  },
+  "rct_start": {
+    "subtitle": "subtitles.jjk.rct_start",
+    "sounds": [
+      {
+        "name": "jjk:rct/rct_start"
+      }
+    ]
+  },
+  "rct_hum": {
+    "subtitle": "subtitles.jjk.rct_hum",
+    "sounds": [
+      {
+        "name": "jjk:rct/rct_hum_1"
+      },
+      {
+        "name": "jjk:rct/rct_hum_2"
+      }
+    ]
+  },
+  "rct_awaken": {
+    "subtitle": "subtitles.jjk.rct_awaken",
+    "sounds": [
+      {
+        "name": "jjk:rct/rct_awaken"
+      }
+    ]
+  },
+  "rct_burn": {
+    "subtitle": "subtitles.jjk.rct_burn",
+    "sounds": [
+      {
+        "name": "jjk:rct/rct_burn_1"
+      },
+      {
+        "name": "jjk:rct/rct_burn_2"
+      }
+    ]
+  },
+  "seal_break": {
+    "subtitle": "subtitles.jjk.seal_break",
+    "sounds": [
+      {
+        "name": "jjk:sites/seal_break"
+      }
+    ]
+  },
+  "offering": {
+    "subtitle": "subtitles.jjk.offering",
+    "sounds": [
+      {
+        "name": "jjk:sites/offering"
+      }
+    ]
+  },
+  "site_ambience": {
+    "subtitle": "subtitles.jjk.site_ambience",
+    "sounds": [
+      {
+        "name": "jjk:sites/site_ambience_1"
+      },
+      {
+        "name": "jjk:sites/site_ambience_2"
+      },
+      {
+        "name": "jjk:sites/site_ambience_3"
+      }
+    ]
+  },
+  "puppet_deploy": {
+    "subtitle": "subtitles.jjk.puppet_deploy",
+    "sounds": [
+      {
+        "name": "jjk:puppet/puppet_deploy"
+      }
+    ]
+  },
+  "puppet_slash": {
+    "subtitle": "subtitles.jjk.puppet_slash",
+    "sounds": [
+      {
+        "name": "jjk:puppet/puppet_slash_1"
+      },
+      {
+        "name": "jjk:puppet/puppet_slash_2"
+      }
+    ]
+  },
+  "puppet_shot": {
+    "subtitle": "subtitles.jjk.puppet_shot",
+    "sounds": [
+      {
+        "name": "jjk:puppet/puppet_shot_1"
+      },
+      {
+        "name": "jjk:puppet/puppet_shot_2"
+      }
+    ]
+  },
+  "puppet_break": {
+    "subtitle": "subtitles.jjk.puppet_break",
+    "sounds": [
+      {
+        "name": "jjk:puppet/puppet_break"
+      }
+    ]
+  },
+  "cannon_charge": {
+    "subtitle": "subtitles.jjk.cannon_charge",
+    "sounds": [
+      {
+        "name": "jjk:puppet/cannon_charge"
+      }
+    ]
+  },
+  "cannon_fire": {
+    "subtitle": "subtitles.jjk.cannon_fire",
+    "sounds": [
+      {
+        "name": "jjk:puppet/cannon_fire"
+      }
+    ]
+  },
+  "mech_assemble": {
+    "subtitle": "subtitles.jjk.mech_assemble",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_assemble"
+      }
+    ]
+  },
+  "mech_step": {
+    "subtitle": "subtitles.jjk.mech_step",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_step_1"
+      },
+      {
+        "name": "jjk:puppet/mech_step_2"
+      },
+      {
+        "name": "jjk:puppet/mech_step_3"
+      }
+    ]
+  },
+  "mech_punch": {
+    "subtitle": "subtitles.jjk.mech_punch",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_punch"
+      }
+    ]
+  },
+  "mech_stomp": {
+    "subtitle": "subtitles.jjk.mech_stomp",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_stomp"
+      }
+    ]
+  },
+  "mech_cannon": {
+    "subtitle": "subtitles.jjk.mech_cannon",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_cannon"
+      }
+    ]
+  },
+  "mech_shutdown": {
+    "subtitle": "subtitles.jjk.mech_shutdown",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_shutdown"
+      }
+    ]
+  },
+  "mech_wreck": {
+    "subtitle": "subtitles.jjk.mech_wreck",
+    "sounds": [
+      {
+        "name": "jjk:puppet/mech_wreck"
+      }
+    ]
+  },
+  "rough_hit": {
+    "subtitle": "subtitles.jjk.rough_hit",
+    "sounds": [
+      {
+        "name": "jjk:gamble/rough_hit_1"
+      },
+      {
+        "name": "jjk:gamble/rough_hit_2"
+      },
+      {
+        "name": "jjk:gamble/rough_hit_3"
+      }
+    ]
+  },
+  "shutter_slam": {
+    "subtitle": "subtitles.jjk.shutter_slam",
+    "sounds": [
+      {
+        "name": "jjk:gamble/shutter_slam"
+      }
+    ]
+  },
+  "ball_rush": {
+    "subtitle": "subtitles.jjk.ball_rush",
+    "sounds": [
+      {
+        "name": "jjk:gamble/ball_rush"
+      }
+    ]
+  },
+  "reel_spin": {
+    "subtitle": "subtitles.jjk.reel_spin",
+    "sounds": [
+      {
+        "name": "jjk:gamble/reel_spin"
+      }
+    ]
+  },
+  "reel_stop": {
+    "subtitle": "subtitles.jjk.reel_stop",
+    "sounds": [
+      {
+        "name": "jjk:gamble/reel_stop_1"
+      },
+      {
+        "name": "jjk:gamble/reel_stop_2"
+      },
+      {
+        "name": "jjk:gamble/reel_stop_3"
+      }
+    ]
+  },
+  "reach": {
+    "subtitle": "subtitles.jjk.reach",
+    "sounds": [
+      {
+        "name": "jjk:gamble/reach"
+      }
+    ]
+  },
+  "jackpot": {
+    "subtitle": "subtitles.jjk.jackpot",
+    "sounds": [
+      {
+        "name": "jjk:gamble/jackpot"
+      }
+    ]
+  },
+  "gamble_miss": {
+    "subtitle": "subtitles.jjk.gamble_miss",
+    "sounds": [
+      {
+        "name": "jjk:gamble/gamble_miss"
+      }
+    ]
+  },
+  "jackpot_pulse": {
+    "subtitle": "subtitles.jjk.jackpot_pulse",
+    "sounds": [
+      {
+        "name": "jjk:gamble/jackpot_pulse"
+      }
+    ]
+  },
+  "rika_voice": {
+    "subtitle": "subtitles.jjk.rika_voice",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_voice_1"
+      },
+      {
+        "name": "jjk:curse/rika_voice_2"
+      },
+      {
+        "name": "jjk:curse/rika_voice_3"
+      }
+    ]
+  },
+  "rika_scream": {
+    "subtitle": "subtitles.jjk.rika_scream",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_scream"
+      }
+    ]
+  },
+  "rika_sweep": {
+    "subtitle": "subtitles.jjk.rika_sweep",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_sweep"
+      }
+    ]
+  },
+  "rika_grab": {
+    "subtitle": "subtitles.jjk.rika_grab",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_grab"
+      }
+    ]
+  },
+  "rika_crush": {
+    "subtitle": "subtitles.jjk.rika_crush",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_crush_1"
+      },
+      {
+        "name": "jjk:curse/rika_crush_2"
+      },
+      {
+        "name": "jjk:curse/rika_crush_3"
+      }
+    ]
+  },
+  "rika_lunge": {
+    "subtitle": "subtitles.jjk.rika_lunge",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_lunge"
+      }
+    ]
+  },
+  "rika_copy": {
+    "subtitle": "subtitles.jjk.rika_copy",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_copy"
+      }
+    ]
+  },
+  "rika_manifest": {
+    "subtitle": "subtitles.jjk.rika_manifest",
+    "sounds": [
+      {
+        "name": "jjk:curse/rika_manifest"
+      }
+    ]
+  },
+  "swing_light": {
+    "subtitle": "subtitles.jjk.swing_light",
+    "sounds": [
+      {
+        "name": "jjk:polish/swing_light_1"
+      },
+      {
+        "name": "jjk:polish/swing_light_2"
+      },
+      {
+        "name": "jjk:polish/swing_light_3"
+      }
+    ]
+  },
+  "swing_heavy": {
+    "subtitle": "subtitles.jjk.swing_heavy",
+    "sounds": [
+      {
+        "name": "jjk:polish/swing_heavy_1"
+      },
+      {
+        "name": "jjk:polish/swing_heavy_2"
+      },
+      {
+        "name": "jjk:polish/swing_heavy_3"
+      }
+    ]
+  },
+  "impact_heavy": {
+    "subtitle": "subtitles.jjk.impact_heavy",
+    "sounds": [
+      {
+        "name": "jjk:polish/impact_heavy_1"
+      },
+      {
+        "name": "jjk:polish/impact_heavy_2"
+      }
+    ]
+  },
+  "impact_massive": {
+    "subtitle": "subtitles.jjk.impact_massive",
+    "sounds": [
+      {
+        "name": "jjk:polish/impact_massive"
+      }
+    ]
+  },
+  "terrain_heal": {
+    "subtitle": "subtitles.jjk.terrain_heal",
+    "sounds": [
+      {
+        "name": "jjk:polish/terrain_heal"
+      }
+    ]
+  },
+  "corruption_whisper": {
+    "subtitle": "subtitles.jjk.corruption_whisper",
+    "sounds": [
+      {
+        "name": "jjk:polish/corruption_whisper_1"
+      },
+      {
+        "name": "jjk:polish/corruption_whisper_2"
+      },
+      {
+        "name": "jjk:polish/corruption_whisper_3"
+      }
+    ]
+  },
+  "reel_rattle": {
+    "subtitle": "subtitles.jjk.reel_rattle",
+    "sounds": [
+      {
+        "name": "jjk:polish/reel_rattle"
+      }
+    ]
+  },
+  "confiscate": {
+    "subtitle": "subtitles.jjk.confiscate",
+    "sounds": [
+      {
+        "name": "jjk:batch4/confiscate"
+      }
+    ]
+  },
+  "rika_arm": {
+    "subtitle": "subtitles.jjk.rika_arm",
+    "sounds": [
+      {
+        "name": "jjk:batch4/rika_arm"
+      }
+    ]
+  },
+  "blood_arrow": {
+    "subtitle": "subtitles.jjk.blood_arrow",
+    "sounds": [
+      {
+        "name": "jjk:batch4/blood_arrow"
+      }
+    ]
+  },
+  "blood_arrow_hit": {
+    "subtitle": "subtitles.jjk.blood_arrow_hit",
+    "sounds": [
+      {
+        "name": "jjk:batch4/blood_arrow_hit_1"
+      },
+      {
+        "name": "jjk:batch4/blood_arrow_hit_2"
+      }
+    ]
+  },
+  "revolver_shot": {
+    "subtitle": "subtitles.jjk.revolver_shot",
+    "sounds": [
+      {
+        "name": "jjk:batch4/revolver_shot_1"
+      },
+      {
+        "name": "jjk:batch4/revolver_shot_2"
+      },
+      {
+        "name": "jjk:batch4/revolver_shot_3"
+      }
+    ]
+  },
+  "revolver_construct": {
+    "subtitle": "subtitles.jjk.revolver_construct",
+    "sounds": [
+      {
+        "name": "jjk:batch4/revolver_construct"
+      }
+    ]
+  },
+  "revolver_reload": {
+    "subtitle": "subtitles.jjk.revolver_reload",
+    "sounds": [
+      {
+        "name": "jjk:batch4/revolver_reload"
+      }
+    ]
+  },
+  "vibraslap": {
+    "subtitle": "subtitles.jjk.vibraslap",
+    "sounds": [
+      {
+        "name": "jjk:batch4/vibraslap_1"
+      },
+      {
+        "name": "jjk:batch4/vibraslap_2"
+      },
+      {
+        "name": "jjk:batch4/vibraslap_3"
+      }
+    ]
+  },
+  "rot": {
+    "subtitle": "subtitles.jjk.rot",
+    "sounds": [
+      {
+        "name": "jjk:batch4/rot"
+      }
+    ]
+  },
+  "dodge": {
+    "subtitle": "subtitles.jjk.dodge",
+    "sounds": [
+      {
+        "name": "jjk:batch4/dodge_1"
+      },
+      {
+        "name": "jjk:batch4/dodge_2"
+      },
+      {
+        "name": "jjk:batch4/dodge_3"
+      }
+    ]
+  },
+  "dodge_perfect": {
+    "subtitle": "subtitles.jjk.dodge_perfect",
+    "sounds": [
+      {
+        "name": "jjk:batch4/dodge_perfect"
+      }
+    ]
+  },
+  "domain_swarm": {
+    "subtitle": "subtitles.jjk.domain_swarm",
+    "sounds": [
+      {
+        "name": "jjk:batch4/domain_swarm_1"
+      },
+      {
+        "name": "jjk:batch4/domain_swarm_2"
+      }
+    ]
+  },
+  "domain_roots": {
+    "subtitle": "subtitles.jjk.domain_roots",
+    "sounds": [
+      {
+        "name": "jjk:batch4/domain_roots_1"
+      },
+      {
+        "name": "jjk:batch4/domain_roots_2"
+      }
+    ]
+  },
+  "domain_maw": {
+    "subtitle": "subtitles.jjk.domain_maw",
+    "sounds": [
+      {
+        "name": "jjk:batch4/domain_maw_1"
+      },
+      {
+        "name": "jjk:batch4/domain_maw_2"
+      }
+    ]
+  },
+  "domain_embrace": {
+    "subtitle": "subtitles.jjk.domain_embrace",
+    "sounds": [
+      {
+        "name": "jjk:batch4/domain_embrace"
+      }
+    ]
+  },
+  "shrine_cleave": {
+    "subtitle": "subtitles.jjk.shrine_cleave",
+    "sounds": [
+      {
+        "name": "jjk:batch4/shrine_cleave_1"
+      },
+      {
+        "name": "jjk:batch4/shrine_cleave_2"
+      }
+    ]
+  },
+  "fuga_charge": {
+    "subtitle": "subtitles.jjk.fuga_charge",
+    "sounds": [
+      {
+        "name": "jjk:batch4/fuga_charge"
+      }
+    ]
+  },
+  "fuga_release": {
+    "subtitle": "subtitles.jjk.fuga_release",
+    "sounds": [
+      {
+        "name": "jjk:batch4/fuga_release"
+      }
+    ]
+  },
+  "fuga_burst": {
+    "subtitle": "subtitles.jjk.fuga_burst",
+    "sounds": [
+      {
+        "name": "jjk:batch4/fuga_burst"
+      }
+    ]
+  },
+  "shrine_open": {
+    "subtitle": "subtitles.jjk.shrine_open",
+    "sounds": [
+      {
+        "name": "jjk:batch4/shrine_open"
+      }
+    ]
+  },
+  "shrine_rain": {
+    "subtitle": "subtitles.jjk.shrine_rain",
+    "sounds": [
+      {
+        "name": "jjk:batch4/shrine_rain_1"
+      },
+      {
+        "name": "jjk:batch4/shrine_rain_2"
+      },
+      {
+        "name": "jjk:batch4/shrine_rain_3"
+      }
+    ]
+  },
+  "sukuna_laugh": {
+    "subtitle": "subtitles.jjk.sukuna_laugh",
+    "sounds": [
+      {
+        "name": "jjk:batch4/sukuna_laugh"
+      }
+    ]
+  },
+  "sukuna_emerge": {
+    "subtitle": "subtitles.jjk.sukuna_emerge",
+    "sounds": [
+      {
+        "name": "jjk:batch4/sukuna_emerge"
+      }
+    ]
+  },
+  "altar_offer": {
+    "subtitle": "subtitles.jjk.altar_offer",
+    "sounds": [
+      {
+        "name": "jjk:batch4/altar_offer"
+      }
+    ]
+  },
+  "altar_ritual": {
+    "subtitle": "subtitles.jjk.altar_ritual",
+    "sounds": [
+      {
+        "name": "jjk:batch4/altar_ritual"
+      }
+    ]
+  },
+  "infinity_on": {
+    "subtitle": "subtitles.jjk.infinity_on",
+    "sounds": [
+      {
+        "name": "jjk:gojo/infinity_on"
+      }
+    ]
+  },
+  "infinity_off": {
+    "subtitle": "subtitles.jjk.infinity_off",
+    "sounds": [
+      {
+        "name": "jjk:gojo/infinity_off"
+      }
+    ]
+  },
+  "infinity_block": {
+    "subtitle": "subtitles.jjk.infinity_block",
+    "sounds": [
+      {
+        "name": "jjk:gojo/infinity_block_1"
+      },
+      {
+        "name": "jjk:gojo/infinity_block_2"
+      },
+      {
+        "name": "jjk:gojo/infinity_block_3"
+      }
+    ]
+  },
+  "infinity_break": {
+    "subtitle": "subtitles.jjk.infinity_break",
+    "sounds": [
+      {
+        "name": "jjk:gojo/infinity_break"
+      }
+    ]
+  }
+}

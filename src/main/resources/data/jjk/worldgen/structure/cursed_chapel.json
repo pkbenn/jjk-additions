@@ -1,0 +1,8 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "chapel",
+  "biomes": "#jjk:has_structure/cursed_chapel",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

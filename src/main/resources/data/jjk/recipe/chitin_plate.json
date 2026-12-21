@@ -1,0 +1,21 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "CIC",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "jjk:curse_chitin"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:chitin_plate",
+    "count": 1
+  }
+}

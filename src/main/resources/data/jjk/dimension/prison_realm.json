@@ -1,0 +1,13 @@
+{
+  "type": "jjk:prison_realm",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "jjk:prison_realm",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_grade_2"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "jjk:curse_bone"
+	}
+	id: "57D78F02559AA345"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"53CD96A83B6C7280"
+			]
+			description: [
+				"Grade 2 and Grade 1 curses drop &eCurse Bone&r."
+			]
+			icon: {
+				id: "jjk:curse_bone"
+			}
+			id: "5886F1DA9E44D97C"
+			rewards: [
+				{
+					id: "58DF678EC222EE29"
+					item: {
+						count: 3
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "The Glutton, Teke Teke and Rokurokubi"
+			tasks: [
+				{
+					entity: "jjk:glutton"
+					id: "5CB2F2FAF5428726"
+					type: "kill"
+					value: 1L
+				}
+				{
+					entity: "jjk:teke_teke"
+					id: "5F3BA419E13C585E"
+					type: "kill"
+					value: 1L
+				}
+				{
+					entity: "jjk:rokurokubi"
+					id: "5F1DE73B385E08A4"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Grade 2 Curses"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5886F1DA9E44D97C"
+			]
+			description: [
+				"If your technique has no domain of its own, &eX&r raises a Simple Domain instead. It blunts sure-hit attacks while you stand in it."
+			]
+			icon: {
+				id: "minecraft:white_carpet"
+			}
+			id: "58906E23D3DC586B"
+			optional: true
+			rewards: [
+				{
+					id: "5FFCC16314837281"
+					type: "jjk:sorcerer_xp"
+					xp: 15
+				}
+			]
+			subtitle: "A small circle no sure-hit can cross"
+			tasks: [
+				{
+					advancement: "jjk:quest/simple_domain"
+					criterion: ""
+					icon: {
+						id: "minecraft:white_carpet"
+					}
+					id: "5EFD9D82FB302936"
+					title: "Raise a Simple Domain"
+					type: "advancement"
+				}
+			]
+			title: "Simple Domain"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5886F1DA9E44D97C"
+			]
+			icon: {
+				id: "jjk:ossuary_chestplate"
+			}
+			id: "5E3FC8DAB16CEA96"
+			optional: true
+			rewards: [
+				{
+					id: "5A21C7BD52D3F0B7"
+					item: {
+						count: 4
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "589DEB1F0DD8313C"
+					item: {
+						count: 1
+						id: "jjk:ossuary_helmet"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "50BB1B6C8612F2A0"
+					item: {
+						count: 1
+						id: "jjk:ossuary_chestplate"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "54C22E099BCD85F0"
+					item: {
+						count: 1
+						id: "jjk:ossuary_leggings"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "53AC1045A4355690"
+					item: {
+						count: 1
+						id: "jjk:ossuary_boots"
+					}
+					type: "item"
+				}
+			]
+			title: "Ossuary Armor"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5886F1DA9E44D97C"
+			]
+			description: [
+				"Strong curses sometimes carry one of &cRyomen Sukuna's&r fingers. Eating one makes you stronger... and gives him a chance to take your body."
+				""
+				"See the &cSukuna&r chapter before you eat too many."
+			]
+			icon: {
+				id: "jjk:sukuna_finger"
+			}
+			id: "5E97F27CEEFF8FEF"
+			rewards: [
+				{
+					id: "50A1FD82DAA29ED2"
+					item: {
+						count: 2
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Something sealed inside"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5B543E7E3E2A51C8"
+					item: {
+						count: 1
+						id: "jjk:sukuna_finger"
+					}
+					title: "Find a Sukuna finger"
+					type: "item"
+				}
+			]
+			title: "A Rotten Finger"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"5886F1DA9E44D97C"
+			]
+			description: [
+				"Grade 1 unlocks &eDomain Expansion&r, and Reverse Cursed Technique can awaken."
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			id: "5E99F3449C8656AD"
+			rewards: [
+				{
+					id: "5FBD4EBAB1D8CE2D"
+					item: {
+						count: 4
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+				{
+					id: "506222FF40414BDD"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "jjk:quest/grade_1"
+					criterion: ""
+					icon: {
+						id: "minecraft:nether_star"
+					}
+					id: "539F8E3AC5806D18"
+					title: "Reach Grade 1"
+					type: "advancement"
+				}
+			]
+			title: "Grade 1 Sorcerer"
+			x: 7.5d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Simple Domain, curses that fight back, and the first finger."
+	]
+	title: "Grade 2: Sharpening"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    " FF",
+    " ZF",
+    "G  "
+  ],
+  "key": {
+    "F": {
+      "item": "jjk:tempered_bone_frame"
+    },
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "Z": {
+      "item": "jjk:sealed_calamity_core"
+    }
+  },
+  "result": {
+    "id": "jjk:dragon_bone",
+    "count": 1
+  }
+}

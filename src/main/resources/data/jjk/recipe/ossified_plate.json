@@ -1,0 +1,23 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "BXB",
+    "BaB"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    },
+    "a": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "jjk:ossified_plate",
+    "count": 1
+  }
+}

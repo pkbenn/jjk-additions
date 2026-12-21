@@ -1,0 +1,26 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "nOn",
+    "tqt"
+  ],
+  "key": {
+    "O": {
+      "item": "jjk:sinew_cord"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "t": {
+      "item": "minecraft:tinted_glass"
+    }
+  },
+  "result": {
+    "id": "jjk:maki_glasses",
+    "count": 1
+  }
+}

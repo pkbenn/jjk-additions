@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "SIS",
+    " g "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "jjk:chitin_plate"
+    },
+    "S": {
+      "item": "jjk:cursed_sinew"
+    },
+    "g": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:raw_cursed_steel",
+    "count": 1
+  }
+}

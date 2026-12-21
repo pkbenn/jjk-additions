@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#jjk:cinder_disaster_spawns",
+  "spawners": {
+    "type": "jjk:cinder_disaster",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

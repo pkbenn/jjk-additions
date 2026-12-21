@@ -1,0 +1,19 @@
+{
+  "type": "jjk:cursed_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jjk:cursed_sinew"
+    },
+    {
+      "item": "jjk:cursed_sinew"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ],
+  "result": {
+    "id": "jjk:sinew_cord",
+    "count": 1
+  }
+}

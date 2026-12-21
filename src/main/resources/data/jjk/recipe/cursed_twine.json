@@ -1,0 +1,22 @@
+{
+  "type": "jjk:cursed_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "minecraft:string"
+    },
+    {
+      "item": "jjk:curse_chitin"
+    }
+  ],
+  "result": {
+    "id": "jjk:cursed_twine",
+    "count": 2
+  }
+}

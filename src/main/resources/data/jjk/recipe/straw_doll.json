@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HTH",
+    "TPT",
+    " n "
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "P": {
+      "item": "jjk:chitin_plate"
+    },
+    "T": {
+      "item": "jjk:cursed_twine"
+    },
+    "n": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "jjk:straw_doll",
+    "count": 1
+  }
+}

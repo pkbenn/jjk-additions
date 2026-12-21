@@ -1,0 +1,99 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:straw_doll",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:veil_talisman",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:throat_medicine",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:black_rope",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:maki_glasses",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:vibraslap",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:cursed_spirit_orb",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 3,
+                "max": 6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:sukuna_finger",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 19
+        }
+      ]
+    }
+  ]
+}

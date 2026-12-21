@@ -1,0 +1,114 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:nobara_hammer",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:nanami_blunt_blade",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:slaughter_demon",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:playful_cloud",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:chain_of_a_thousand_miles",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:black_rope",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:meimei_axe",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:kusakabe_katana",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:cursed_corpse",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:kamo_bow",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:sukuna_finger",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 9
+        }
+      ]
+    }
+  ]
+}

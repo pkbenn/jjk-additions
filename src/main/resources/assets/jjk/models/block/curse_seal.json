@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jjk:block/curse_seal"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,19 @@
+{
+  "type": "jjk:cursed_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "jjk:ossuary_leggings"
+    },
+    {
+      "item": "jjk:sealed_calamity_core"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    }
+  ],
+  "result": {
+    "id": "jjk:calamity_leggings",
+    "count": 1
+  }
+}

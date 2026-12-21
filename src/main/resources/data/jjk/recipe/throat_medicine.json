@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    " g ",
+    "ShS",
+    " m "
+  ],
+  "key": {
+    "S": {
+      "item": "jjk:cursed_sinew"
+    },
+    "g": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "h": {
+      "item": "minecraft:honey_bottle"
+    },
+    "m": {
+      "item": "minecraft:glistering_melon_slice"
+    }
+  },
+  "result": {
+    "id": "jjk:throat_medicine",
+    "count": 1
+  }
+}

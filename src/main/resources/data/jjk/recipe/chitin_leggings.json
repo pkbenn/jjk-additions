@@ -1,0 +1,21 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PPP",
+    "C C",
+    "C C"
+  ],
+  "key": {
+    "C": {
+      "item": "jjk:curse_chitin"
+    },
+    "P": {
+      "item": "jjk:chitin_plate"
+    }
+  },
+  "result": {
+    "id": "jjk:chitin_leggings",
+    "count": 1
+  }
+}

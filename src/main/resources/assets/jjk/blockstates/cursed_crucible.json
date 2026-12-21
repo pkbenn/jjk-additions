@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "jjk:block/cursed_crucible"
+    },
+    "lit=true": {
+      "model": "jjk:block/cursed_crucible_lit"
+    }
+  }
+}

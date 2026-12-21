@@ -1,0 +1,80 @@
+package com.jacob.jjk.curse;
+
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+
+import java.util.function.Supplier;
+
+/**
+ * Every kind of curse, and everything the registries, renderers and spawn rules need to know about it.
+ * Grade uses the sorcerer scale (0 = Grade 4 ... 4 = Special Grade).
+ * absorbable marks curses Geto's Cursed Spirit Manipulation will be able to take in later.
+ */
+public enum CurseType {
+    //            id                 name                grade  xp  absorb  w     h    scale shadow egg colours            factory                        attributes
+    FLY_HEAD("fly_head", "Fly Head", 0, 3, true, 0.7f, 1.0f, 1.0f, 0.3f, 0x6B5A7A, 0xD02020, FlyHeadEntity::new, FlyHeadEntity::createAttributes),
+    GNAWING_GRUB("gnawing_grub", "Gnawing Grub", 0, 4, true, 0.8f, 0.55f, 1.0f, 0.4f, 0xD6C6A8, 0x6A1020, GnawingGrubEntity::new, GnawingGrubEntity::createAttributes),
+    LURKER("lurker", "Lurker", 1, 8, true, 0.8f, 2.3f, 1.0f, 0.5f, 0x4A3F5C, 0xE0C030, LurkerEntity::new, LurkerEntity::createAttributes),
+    WEEPING_DOLL("weeping_doll", "Weeping Doll", 1, 10, true, 0.6f, 1.6f, 1.0f, 0.35f, 0xEAE4DA, 0x5C2E24, WeepingDollEntity::new, WeepingDollEntity::createAttributes),
+    HUNDRED_EYE("hundred_eye", "Hundred-Eye", 1, 12, true, 1.0f, 1.75f, 1.0f, 0.5f, 0x9E707A, 0xB450FF, HundredEyeEntity::new, HundredEyeEntity::createAttributes),
+    GLUTTON("glutton", "Glutton", 2, 20, true, 1.9f, 2.0f, 1.0f, 1.2f, 0x98808A, 0xF0F0E0, GluttonEntity::new, GluttonEntity::createAttributes),
+    TEKE_TEKE("teke_teke", "Teke Teke", 2, 22, true, 0.9f, 0.9f, 1.0f, 0.5f, 0x282E4A, 0xD0D0D0, TekeTekeEntity::new, TekeTekeEntity::createAttributes),
+    ROKUROKUBI("rokurokubi", "Rokurokubi", 2, 25, true, 0.6f, 2.6f, 1.0f, 0.4f, 0x2C2A4E, 0xA82428, RokurokubiEntity::new, RokurokubiEntity::createAttributes),
+    KUCHISAKE_ONNA("kuchisake_onna", "Kuchisake-onna", 3, 45, true, 0.6f, 2.3f, 1.0f, 0.4f, 0x8B1A1A, 0xE8E8E8, KuchisakeOnnaEntity::new, KuchisakeOnnaEntity::createAttributes),
+    TSUCHIGUMO("tsuchigumo", "Tsuchigumo", 3, 50, true, 1.8f, 1.1f, 1.0f, 1.0f, 0x3E322A, 0xE0D4BE, TsuchigumoEntity::new, TsuchigumoEntity::createAttributes),
+    FINGER_BEARER("finger_bearer", "Finger Bearer", 4, 150, false, 1.6f, 3.8f, 1.45f, 1.4f, 0x1E1A24, 0x9B1B30, FingerBearerEntity::new, FingerBearerEntity::createAttributes),
+    CINDER_DISASTER("cinder_disaster", "Cinder Disaster", 4, 220, true, 1.6f, 3.0f, 1.25f, 1.4f, 0x2E2826, 0xFF8A20, CinderDisasterEntity::new, CinderDisasterEntity::createAttributes),
+    GROVE_DISASTER("grove_disaster", "Grove Disaster", 4, 220, true, 1.0f, 3.1f, 1.0f, 0.8f, 0x5A4430, 0xF0E080, GroveDisasterEntity::new, GroveDisasterEntity::createAttributes),
+    TIDE_DISASTER("tide_disaster", "Tide Disaster", 4, 220, true, 1.8f, 2.8f, 1.0f, 1.3f, 0x30565E, 0x96FFEC, TideDisasterEntity::new, TideDisasterEntity::createAttributes),
+    FLESH_DISASTER("flesh_disaster", "Flesh Disaster", 4, 250, true, 0.8f, 2.4f, 1.0f, 0.5f, 0xB0AABA, 0x3CF0DC, FleshDisasterEntity::new, FleshDisasterEntity::createAttributes),
+    // only ever at her own site (no natural spawning, never absorbed)
+    RIKA("rika", "Rika", 4, 400, false, 1.6f, 4.4f, 1.0f, 1.4f, 0xE8E2EE, 0xFF5FB4, RikaEntity::new, RikaEntity::createAttributes),
+    // the King of Curses: only ever called up at a Finger Altar or out of a twenty-finger vessel
+    SUKUNA("sukuna", "Ryomen Sukuna", 4, 1000, false, 1.1f, 3.0f, 1.0f, 1.0f, 0x1E1418, 0xC8102E,
+            com.jacob.jjk.sukuna.SukunaEntity::new, com.jacob.jjk.sukuna.SukunaEntity::createAttributes);
+
+    public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
+
+    public final String id;
+    public final String displayName;
+    public final int grade;
+    /** Sorcerer XP for exorcising one. */
+    public final int xp;
+    public final boolean absorbable;
+    public final float width, height;
+    /** Model scale in the renderer (hitbox already accounts for it). */
+    public final float renderScale, shadow;
+    public final int eggPrimary, eggSecondary;
+    public final EntityType.EntityFactory<? extends CurseEntity> factory;
+    public final Supplier<AttributeSupplier.Builder> attributes;
+
+    CurseType(String id, String displayName, int grade, int xp, boolean absorbable, float width, float height, float renderScale, float shadow,
+              int eggPrimary, int eggSecondary, EntityType.EntityFactory<? extends CurseEntity> factory, Supplier<AttributeSupplier.Builder> attributes) {
+        this.id = id;
+        this.displayName = displayName;
+        this.grade = grade;
+        this.xp = xp;
+        this.absorbable = absorbable;
+        this.width = width;
+        this.height = height;
+        this.renderScale = renderScale;
+        this.shadow = shadow;
+        this.eggPrimary = eggPrimary;
+        this.eggSecondary = eggSecondary;
+        this.factory = factory;
+        this.attributes = attributes;
+    }
+
+    public String gradeName() {
+        return GRADE_NAMES[grade];
+    }
+
+    public boolean isSpecial() {
+        return grade == 4;
+    }
+
+    public static CurseType byId(String id) {
+        for (CurseType t : values()) if (t.id.equals(id)) return t;
+        return null;
+    }
+}

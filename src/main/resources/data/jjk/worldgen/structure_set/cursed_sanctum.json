@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:cursed_sanctum",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 256,
+    "separation": 96,
+    "salt": 734104,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 4
+    }
+  }
+}

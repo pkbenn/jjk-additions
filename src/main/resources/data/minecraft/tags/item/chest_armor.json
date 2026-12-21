@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "jjk:chitin_chestplate",
+    "jjk:sinew_chestplate",
+    "jjk:ossuary_chestplate",
+    "jjk:calamity_chestplate"
+  ]
+}

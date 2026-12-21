@@ -1,0 +1,30 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "ErE",
+    "QZQ",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "Z": {
+      "item": "jjk:sealed_calamity_core"
+    },
+    "r": {
+      "item": "minecraft:red_candle"
+    }
+  },
+  "result": {
+    "id": "jjk:finger_altar",
+    "count": 1
+  }
+}

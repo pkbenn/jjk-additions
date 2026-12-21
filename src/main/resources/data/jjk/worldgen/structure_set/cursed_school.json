@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:cursed_school",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 144,
+    "separation": 54,
+    "salt": 734102,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 4
+    }
+  }
+}

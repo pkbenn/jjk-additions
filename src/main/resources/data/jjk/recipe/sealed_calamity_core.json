@@ -1,0 +1,12 @@
+{
+  "type": "jjk:infusion",
+  "ingredient": {
+    "item": "jjk:unsealed_core"
+  },
+  "energy": 1200,
+  "min_grade": 4,
+  "result": {
+    "id": "jjk:sealed_calamity_core",
+    "count": 1
+  }
+}

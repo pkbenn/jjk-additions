@@ -1,0 +1,109 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:sukuna_finger",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:sukuna_finger",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 13
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:dragon_bone",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:kashimo_staff",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:meimei_axe",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:chain_of_a_thousand_miles",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:playful_cloud",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:death_painting_womb",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:kamo_bow",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 8,
+                "max": 16
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

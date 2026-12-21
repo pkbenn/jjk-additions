@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  Q",
+    " k ",
+    "hmh"
+  ],
+  "key": {
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "h": {
+      "item": "minecraft:hay_block"
+    },
+    "k": {
+      "item": "minecraft:stick"
+    },
+    "m": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "result": {
+    "id": "jjk:momo_broom",
+    "count": 1
+  }
+}

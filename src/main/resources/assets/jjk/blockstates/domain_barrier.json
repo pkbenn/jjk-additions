@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "type=0": {
+      "model": "jjk:block/domain_barrier_0"
+    },
+    "type=1": {
+      "model": "jjk:block/domain_barrier_1"
+    },
+    "type=2": {
+      "model": "jjk:block/domain_barrier_2"
+    },
+    "type=3": {
+      "model": "jjk:block/domain_barrier_3"
+    },
+    "type=4": {
+      "model": "jjk:block/domain_barrier_4"
+    },
+    "type=5": {
+      "model": "jjk:block/domain_barrier_5"
+    },
+    "type=6": {
+      "model": "jjk:block/domain_barrier_6"
+    },
+    "type=7": {
+      "model": "jjk:block/domain_barrier_7"
+    },
+    "type=8": {
+      "model": "jjk:block/domain_barrier_8"
+    },
+    "type=9": {
+      "model": "jjk:block/domain_barrier_9"
+    }
+  }
+}

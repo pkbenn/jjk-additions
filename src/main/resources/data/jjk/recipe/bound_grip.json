@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "O",
+    "k",
+    "L"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "O": {
+      "item": "jjk:sinew_cord"
+    },
+    "k": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "jjk:bound_grip",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.jacob.jjk.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftGlowMixin",
+    "EntityTeamColorMixin",
+    "CameraCinematicMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

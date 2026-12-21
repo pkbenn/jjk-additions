@@ -1,0 +1,13 @@
+{
+  "type": "jjk:domain",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "jjk:domain",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

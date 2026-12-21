@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXQ",
+    "XG ",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "jjk:meimei_axe",
+    "count": 1
+  }
+}

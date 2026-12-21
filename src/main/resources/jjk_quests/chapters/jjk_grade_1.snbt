@@ -1,0 +1,370 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_grade_1"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "minecraft:nether_star"
+	}
+	id: "57D8BC18E02EC6A2"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: [
+				"5E99F3449C8656AD"
+			]
+			icon: {
+				id: "jjk:curse_bone"
+			}
+			id: "50A1813AD5BA8ADA"
+			rewards: [
+				{
+					id: "5C3BDA1F526D2186"
+					item: {
+						count: 4
+						id: "jjk:curse_bone"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Kuchisake-onna and Tsuchigumo"
+			tasks: [
+				{
+					entity: "jjk:kuchisake_onna"
+					id: "58999450011C3CB4"
+					type: "kill"
+					value: 1L
+				}
+				{
+					entity: "jjk:tsuchigumo"
+					id: "53D3B699730088CF"
+					type: "kill"
+					value: 1L
+				}
+			]
+			title: "Grade 1 Curses"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"50A1813AD5BA8ADA"
+			]
+			description: [
+				"Press &eX&r and hold the hand sign. If nobody breaks it with a solid hit, your domain closes around everyone nearby and its sure-hit can't miss."
+				""
+				"&7Techniques without a domain use Simple Domain instead."
+			]
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+			id: "59DB4D5D7ADCF6F0"
+			optional: true
+			rewards: [
+				{
+					id: "514793148B1BED81"
+					type: "jjk:sorcerer_xp"
+					xp: 30
+				}
+			]
+			subtitle: "Your innate domain, made real"
+			tasks: [
+				{
+					advancement: "jjk:quest/domain_expansion"
+					criterion: ""
+					icon: {
+						id: "minecraft:ender_eye"
+					}
+					id: "55E1B757369749CE"
+					title: "Open your Domain Expansion"
+					type: "advancement"
+				}
+			]
+			title: "Domain Expansion"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"59DB4D5D7ADCF6F0"
+			]
+			description: [
+				"Open your domain inside someone else's. The more refined domain wins: grade, the cursed energy you bring, how desperate you are, your domain's mastery and a little luck all count."
+			]
+			icon: {
+				id: "minecraft:end_crystal"
+			}
+			id: "5A3AD20497A47227"
+			optional: true
+			rewards: [
+				{
+					id: "5946C31D6B5045D0"
+					type: "jjk:sorcerer_xp"
+					xp: 30
+				}
+			]
+			subtitle: "Two domains, one space"
+			tasks: [
+				{
+					advancement: "jjk:quest/domain_clash"
+					criterion: ""
+					icon: {
+						id: "minecraft:end_crystal"
+					}
+					id: "57B5E28D247B150A"
+					title: "Win a domain clash"
+					type: "advancement"
+				}
+			]
+			title: "Domain Clash"
+			x: 5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"59DB4D5D7ADCF6F0"
+			]
+			description: [
+				"Every domain you open, every second an enemy spends under its sure-hit and every clash you fight perfects it. Each level makes it more refined in a clash, tougher, cheaper, quicker to recover and longer-lasting."
+				""
+				"The HUD shows its level next to your domain."
+			]
+			icon: {
+				id: "minecraft:amethyst_shard"
+			}
+			id: "58A26610549A087C"
+			optional: true
+			rewards: [
+				{
+					id: "59EE0B69EAEE2878"
+					type: "jjk:sorcerer_xp"
+					xp: 20
+				}
+			]
+			subtitle: "Domains grow by being used"
+			tasks: [
+				{
+					advancement: "jjk:quest/domain_refined"
+					criterion: ""
+					icon: {
+						id: "minecraft:amethyst_shard"
+					}
+					id: "5579674EB306E460"
+					title: "Reach Refined domain mastery"
+					type: "advancement"
+				}
+			]
+			title: "A Refined Domain"
+			x: 5.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"58A26610549A087C"
+			]
+			icon: {
+				id: "minecraft:amethyst_cluster"
+			}
+			id: "534DA88DF2B456BB"
+			optional: true
+			rewards: [
+				{
+					id: "515B0F6B2C537E2C"
+					type: "jjk:sorcerer_xp"
+					xp: 30
+				}
+				{
+					id: "511CCA0EE939F8E8"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Unrefined, Steady, Refined, Honed, Masterful... Perfected"
+			tasks: [
+				{
+					advancement: "jjk:quest/domain_perfected"
+					criterion: ""
+					icon: {
+						id: "minecraft:amethyst_cluster"
+					}
+					id: "5DA81C74E0A8DDF5"
+					title: "Perfect your domain"
+					type: "advancement"
+				}
+			]
+			title: "Perfected Domain"
+			x: 7.5d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"534DA88DF2B456BB"
+			]
+			description: [
+				"With a Perfected domain, &esneak while you press X&r. It opens without a barrier: no walls to break or to escape through, and its sure-hit reaches twice as far, but it costs half again as much and lasts half as long."
+				""
+				"&7Idle Death Gamble can't be opened this way."
+			]
+			icon: {
+				id: "minecraft:echo_shard"
+			}
+			id: "50EA73A8FF5EA6EB"
+			optional: true
+			rewards: [
+				{
+					id: "5EEF406EF13F205E"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			subtitle: "A domain without walls"
+			tasks: [
+				{
+					advancement: "jjk:quest/open_domain"
+					criterion: ""
+					icon: {
+						id: "minecraft:echo_shard"
+					}
+					id: "51F039ED7D014312"
+					title: "Open your domain without a barrier"
+					type: "advancement"
+				}
+			]
+			title: "No Barrier Needed"
+			x: 10.0d
+			y: -3.5d
+		}
+		{
+			dependencies: [
+				"50A1813AD5BA8ADA"
+			]
+			description: [
+				"It can't be taught. At Grade 1 or above, drop below a fifth of your health in a real fight while you still have a third of your cursed energy, and it clicks."
+				""
+				"After that, hold &eH&r to heal."
+				""
+				"&7Not available to a Heavenly Restriction (Body)."
+			]
+			icon: {
+				id: "minecraft:glistering_melon_slice"
+			}
+			id: "59BE57BFFA15A1EE"
+			optional: true
+			rewards: [
+				{
+					id: "579BEE50FE894495"
+					type: "jjk:sorcerer_xp"
+					xp: 25
+				}
+			]
+			subtitle: "Turn cursed energy into healing"
+			tasks: [
+				{
+					advancement: "jjk:quest/rct"
+					criterion: ""
+					icon: {
+						id: "minecraft:glistering_melon_slice"
+					}
+					id: "5D65E4772D00BB2E"
+					title: "Awaken Reverse Cursed Technique"
+					type: "advancement"
+				}
+			]
+			title: "Reverse Cursed Technique"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"50A1813AD5BA8ADA"
+			]
+			icon: {
+				id: "minecraft:wither_skeleton_skull"
+			}
+			id: "5F6D6E140533C599"
+			rewards: [
+				{
+					id: "515266127E9C6520"
+					type: "jjk:sorcerer_xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					advancement: "jjk:quest/exorcise_150"
+					criterion: ""
+					icon: {
+						id: "minecraft:wither_skeleton_skull"
+					}
+					id: "542540FE9E312D56"
+					title: "Exorcise 150 curses"
+					type: "advancement"
+				}
+			]
+			title: "150 Exorcised"
+			x: 5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5F6D6E140533C599"
+			]
+			description: [
+				"Special Grade brings your strongest moves. A sorcerer with the right blood may even awaken the &bSix Eyes&r."
+			]
+			icon: {
+				id: "jjk:calamity_core"
+			}
+			id: "5C4AF93CC8B7B078"
+			rewards: [
+				{
+					id: "58F1A0E4C94E2488"
+					item: {
+						count: 1
+						id: "jjk:calamity_core"
+					}
+					type: "item"
+				}
+				{
+					id: "5EE608F818A86B5F"
+					item: {
+						count: 2
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			subtitle: "The strongest there are"
+			tasks: [
+				{
+					advancement: "jjk:quest/special_grade"
+					criterion: ""
+					icon: {
+						id: "jjk:calamity_core"
+					}
+					id: "5D136024DA437FAB"
+					title: "Reach Special Grade"
+					type: "advancement"
+				}
+			]
+			title: "Special Grade"
+			x: 7.5d
+			y: 0.0d
+		}
+	]
+	subtitle: [
+		"Domain Expansion, Reverse Cursed Technique, and the road to Special Grade."
+	]
+	title: "Grade 1: Domains"
+}

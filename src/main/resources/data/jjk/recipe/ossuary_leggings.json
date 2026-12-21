@@ -1,0 +1,21 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "QQQ",
+    "B B",
+    "B B"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    }
+  },
+  "result": {
+    "id": "jjk:ossuary_leggings",
+    "count": 1
+  }
+}

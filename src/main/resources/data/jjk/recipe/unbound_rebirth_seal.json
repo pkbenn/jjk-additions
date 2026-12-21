@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "misc",
+  "pattern": [
+    "WZW",
+    "FfF",
+    "WZW"
+  ],
+  "key": {
+    "F": {
+      "item": "jjk:tempered_bone_frame"
+    },
+    "W": {
+      "item": "jjk:ward_paper"
+    },
+    "Z": {
+      "item": "jjk:sealed_calamity_core"
+    },
+    "f": {
+      "item": "jjk:sukuna_finger"
+    }
+  },
+  "result": {
+    "id": "jjk:unbound_rebirth_seal",
+    "count": 1
+  }
+}

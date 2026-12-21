@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:cursed_chapel",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 320,
+    "separation": 120,
+    "salt": 518822,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

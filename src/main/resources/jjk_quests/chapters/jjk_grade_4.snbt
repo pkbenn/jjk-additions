@@ -1,0 +1,406 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "jjk_grade_4"
+	group: "4A4A4B0000000001"
+	icon: {
+		id: "jjk:curse_chitin"
+	}
+	id: "5138BBF6F6DCE6A4"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Jujutsu sorcerers fight curses with cursed energy. You rise through the grades by exorcising them: &eGrade 4&r up to &dSpecial Grade&r."
+				""
+				"Each chapter of this book covers one grade. Quests finish on their own when you do the thing they ask; claim the rewards here."
+				""
+				"&7Sorcerer XP&r rewards count toward your next grade, the same as XP from exorcisms."
+			]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "5DDCB6AA760636CA"
+			rewards: [
+				{
+					id: "5333E0255DC532D3"
+					item: {
+						count: 16
+						id: "minecraft:torch"
+					}
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 1.5d
+			subtitle: "How this book works"
+			tasks: [
+				{
+					id: "56154EA695829D40"
+					title: "Got it"
+					type: "checkmark"
+				}
+			]
+			title: "Welcome, Sorcerer"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"5DDCB6AA760636CA"
+			]
+			description: [
+				"You were given an innate technique (or a Heavenly Restriction) when you first joined. Your HUD shows which."
+				""
+				"&eR, G, V, B&r use your technique's moves, &eX&r opens your domain later on, &eH&r is Reverse Cursed Technique and &eLeft Alt&r dodges. All of them can be rebound in Controls."
+			]
+			icon: {
+				id: "jjk:cursed_spirit_orb"
+			}
+			id: "52235A3E09766A40"
+			rewards: [
+				{
+					id: "5C89CEF44B1394FD"
+					item: {
+						count: 2
+						id: "jjk:curse_chitin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Every sorcerer is born with one"
+			tasks: [
+				{
+					advancement: "jjk:quest/awakened"
+					criterion: ""
+					icon: {
+						id: "jjk:cursed_spirit_orb"
+					}
+					id: "5AC424A71A69C337"
+					title: "Have an innate technique or restriction"
+					type: "advancement"
+				}
+			]
+			title: "Your Technique"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"52235A3E09766A40"
+			]
+			description: [
+				"Curses spawn in the dark and around cursed sites."
+				""
+				"You only earn XP for a kill made mostly with jujutsu: your technique or a cursed tool. Finish a curse with a plain sword and it still counts as exorcised, but pays nothing."
+			]
+			icon: {
+				id: "minecraft:iron_sword"
+			}
+			id: "540A9C68C6F4F875"
+			rewards: [
+				{
+					id: "5A570CEDD766C488"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+				{
+					id: "5A6C61E4063ED088"
+					item: {
+						count: 8
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Exorcise your first curse"
+			tasks: [
+				{
+					advancement: "jjk:quest/exorcise_1"
+					criterion: ""
+					icon: {
+						id: "minecraft:iron_sword"
+					}
+					id: "56FC3DEBAC3C437B"
+					title: "Exorcise a curse"
+					type: "advancement"
+				}
+			]
+			title: "First Exorcism"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"540A9C68C6F4F875"
+			]
+			description: [
+				"Fly Heads and Gnawing Grubs are Grade 4 curses. They drop &eCurse Chitin&r, the first crafting material."
+			]
+			icon: {
+				id: "jjk:curse_chitin"
+			}
+			id: "557A6AB03057C761"
+			rewards: [
+				{
+					id: "5611EF0DD56BF647"
+					item: {
+						count: 4
+						id: "jjk:curse_chitin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "The weakest curses"
+			tasks: [
+				{
+					entity: "jjk:fly_head"
+					id: "517F9A20133E4B7E"
+					type: "kill"
+					value: 3L
+				}
+				{
+					entity: "jjk:gnawing_grub"
+					id: "5B6CA2BF2E5CA090"
+					type: "kill"
+					value: 3L
+				}
+			]
+			title: "Small Fry"
+			x: 7.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"540A9C68C6F4F875"
+			]
+			description: [
+				"Press &eLeft Alt&r to dodge. Dodge just as an attack lands and it's a &dperfect dodge&r: your dodge comes back almost at once."
+				""
+				"Sure-hit attacks inside a domain can't be dodged."
+			]
+			icon: {
+				id: "minecraft:feather"
+			}
+			id: "568FA119F1B25728"
+			rewards: [
+				{
+					id: "550B6BF82022BED0"
+					type: "jjk:sorcerer_xp"
+					xp: 5
+				}
+			]
+			subtitle: "Dodge at the last moment"
+			tasks: [
+				{
+					advancement: "jjk:quest/perfect_dodge"
+					criterion: ""
+					icon: {
+						id: "minecraft:feather"
+					}
+					id: "58B82A8F835739D6"
+					title: "Land a perfect dodge"
+					type: "advancement"
+				}
+			]
+			title: "Hit and Gone"
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"557A6AB03057C761"
+			]
+			description: [
+				"Cursed tools, armor and talismans are crafted at the &eCursed Workbench&r, not a crafting table. With JEI installed you can look up every recipe."
+			]
+			icon: {
+				id: "jjk:cursed_workbench"
+			}
+			id: "583DE32A4C09B37F"
+			rewards: [
+				{
+					id: "5231D153DB2AEE80"
+					item: {
+						count: 6
+						id: "jjk:curse_chitin"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "Where cursed tools are made"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "52A0DCF84FBD47D8"
+					item: {
+						count: 1
+						id: "jjk:cursed_workbench"
+					}
+					type: "item"
+				}
+			]
+			title: "The Cursed Workbench"
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"583DE32A4C09B37F"
+			]
+			description: [
+				"Armor made from curses. Every cursed set has a drawback alongside its strength, so read the tooltip before you commit."
+			]
+			icon: {
+				id: "jjk:chitin_chestplate"
+			}
+			id: "5254195653B42442"
+			optional: true
+			rewards: [
+				{
+					id: "5BC57CEAE2DC7082"
+					item: {
+						count: 2
+						id: "jjk:cursed_sinew"
+					}
+					type: "item"
+				}
+			]
+			subtitle: "The first cursed armor set"
+			tasks: [
+				{
+					consume_items: false
+					count: 1L
+					id: "5914ACF2EF447557"
+					item: {
+						count: 1
+						id: "jjk:chitin_helmet"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5A3790D655F89E8D"
+					item: {
+						count: 1
+						id: "jjk:chitin_chestplate"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5C161210221A98C1"
+					item: {
+						count: 1
+						id: "jjk:chitin_leggings"
+					}
+					type: "item"
+				}
+				{
+					consume_items: false
+					count: 1L
+					id: "5C628976E651FC5B"
+					item: {
+						count: 1
+						id: "jjk:chitin_boots"
+					}
+					type: "item"
+				}
+			]
+			title: "Chitin Armor"
+			x: 12.5d
+			y: -1.5d
+		}
+		{
+			dependencies: [
+				"568FA119F1B25728"
+			]
+			description: [
+				"Keep exorcising. Stronger curses give more XP."
+			]
+			icon: {
+				id: "minecraft:skeleton_skull"
+			}
+			id: "5867EB264A1796F5"
+			rewards: [
+				{
+					id: "545FD026D51ED364"
+					type: "jjk:sorcerer_xp"
+					xp: 10
+				}
+			]
+			tasks: [
+				{
+					advancement: "jjk:quest/exorcise_10"
+					criterion: ""
+					icon: {
+						id: "minecraft:skeleton_skull"
+					}
+					id: "58FBAC4F47D1AC30"
+					title: "Exorcise 10 curses"
+					type: "advancement"
+				}
+			]
+			title: "Ten Down"
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5867EB264A1796F5"
+				"583DE32A4C09B37F"
+			]
+			description: [
+				"Each grade adds health, cursed energy and power, and unlocks more of your technique."
+			]
+			icon: {
+				id: "jjk:cursed_sinew"
+			}
+			id: "5EA0E825375F6440"
+			rewards: [
+				{
+					id: "5662FBECE951AF19"
+					item: {
+						count: 2
+						id: "jjk:cursed_spirit_orb"
+					}
+					type: "item"
+				}
+				{
+					id: "57AB69E1C9D68185"
+					item: {
+						count: 2
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Your cursed energy grows"
+			tasks: [
+				{
+					advancement: "jjk:quest/grade_3"
+					criterion: ""
+					icon: {
+						id: "jjk:cursed_sinew"
+					}
+					id: "5E544C3F59A1476A"
+					title: "Reach Grade 3"
+					type: "advancement"
+				}
+			]
+			title: "Grade 3 Sorcerer"
+			x: 12.5d
+			y: 1.5d
+		}
+	]
+	subtitle: [
+		"Learn your technique and exorcise your first curses."
+	]
+	title: "Grade 4: First Steps"
+}

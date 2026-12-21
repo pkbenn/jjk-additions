@@ -1,0 +1,51 @@
+plugins { id 'java-library'; id 'net.neoforged.moddev' version '2.0.148' }
+version = '0.59.0'
+group = 'com.jacob.jjk'
+base { archivesName = 'jjk-sorcery' }
+repositories {
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.ftb.dev/releases'; content { includeGroup 'dev.ftb.mods' } }
+    maven { url = 'https://maven.architectury.dev'; content { includeGroup 'dev.architectury' } }
+}
+dependencies {
+    // Lodestone 1.8.2 for NeoForge 1.21.1 (same file as the Modrinth/CurseForge release)
+    implementation 'maven.modrinth:lodestonelib:CohX6yP1'
+    implementation "maven.modrinth:geckolib:Grwn5rUB"
+    // Player Animation Library 1.1.6 for NeoForge 1.21.1 (keyframe animations on the player model)
+    implementation 'maven.modrinth:player-animation-library:yjxtkvnD'
+    // JEI 19.76.1 (optional at runtime: the plugin only loads when JEI is installed; here for the API and dev testing)
+    implementation 'maven.modrinth:jei:lDv3cHMp'
+    runtimeOnly 'maven.modrinth:mezzconfig:V6oWFnxW'   // MezzConfig 0.7.1, which this JEI needs
+    // FTB Quests 2101.1.39 (optional: the mod adds a Sorcerer XP reward type and installs its quest book when it's present).
+    // Compiled against only; add -Pftb to a run to load it (and its FTB Library, FTB Teams and Architectury) in dev.
+    compileOnly 'dev.ftb.mods:ftb-quests-neoforge:2101.1.39'
+    compileOnly 'dev.ftb.mods:ftb-library-neoforge:2101.1.40'
+    compileOnly 'dev.architectury:architectury-neoforge:13.0.11'
+    if (project.hasProperty('ftb')) {
+        runtimeOnly 'dev.ftb.mods:ftb-quests-neoforge:2101.1.39'
+        runtimeOnly 'dev.ftb.mods:ftb-library-neoforge:2101.1.40'
+        runtimeOnly 'dev.ftb.mods:ftb-teams-neoforge:2101.1.12'
+        runtimeOnly 'dev.architectury:architectury-neoforge:13.0.11'
+    }
+    compileOnly files('libs/mochafloats-4.1.0.jar') // bundled inside PAL; needed only to compile against its API
+    // Building blocks for the cursed sites (all required at runtime: the site templates use their blocks)
+    runtimeOnly 'maven.modrinth:macaws-roofs:jiXRXiSt'              // 2.3.2
+    runtimeOnly 'maven.modrinth:macaws-windows:rQUE4LCz'            // 2.4.2
+    runtimeOnly 'maven.modrinth:macaws-fences-and-walls:jVdb0r4W'   // 1.2.1
+    runtimeOnly 'maven.modrinth:macaws-paths-and-pavings:tlymsxUG'  // 1.1.1
+    runtimeOnly 'maven.modrinth:macaws-bridges:aQ7rY7ng'            // 3.1.2
+    runtimeOnly 'maven.modrinth:handcrafted:JfqnpP2Z'               // 4.0.3
+    runtimeOnly 'maven.modrinth:chipped:eqVowbGc'                   // 4.0.2
+    runtimeOnly 'maven.modrinth:resourceful-lib:x99nCLTm'           // 3.0.12 (Handcrafted, Chipped)
+    runtimeOnly 'maven.modrinth:athena-ctm:dJgL278E'                // 4.0.6 (Chipped's connected textures)
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = '21.1.266'
+    runs {
+        client { client(); jvmArgument '-Xmx4G'; programArguments.addAll '--quickPlaySingleplayer', 'test', '--width', '1280', '--height', '720'; systemProperty 'jjk.qtelog', 'true' }
+        server { server(); programArgument '--nogui'; systemProperty 'jjk.selftest', 'true' }
+    }
+    mods { jjk { sourceSet(sourceSets.main) } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

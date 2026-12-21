@@ -1,0 +1,157 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:inverted_spear_of_heaven",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:split_soul_katana",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:kamutoke",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:yuta_katana",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:prison_realm",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:chain_of_a_thousand_miles",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:inventory_curse",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:momo_broom",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:concealment_barrier",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:executioner_sword",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:rika_ring",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:kusakabe_katana",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "jjk:death_painting_womb",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:sukuna_finger",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_ingot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 7
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_golden_apple",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 4,
+                "max": 8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:experience_bottle",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 16,
+                "max": 32
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

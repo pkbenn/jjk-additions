@@ -1,0 +1,24 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "B B",
+    "QdQ",
+    "QQQ"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "d": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "jjk:ossuary_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,52 @@
+NEW numbers.  Each cell: casts to kill a same-grade curse | dmg per 100 CE | % of a same-grade player's health
+move                                          G4                    G3                    G2                    G1                    Sp
+Divergent Fist (sword)       0.7 |  73 |  55%   2.1 |  97 |  48%   3.5 | 142 |  44%   4.4 | 197 |  41%  11.2 | 310 |  40%
+Blue (full duration)                           -   2.6 |  39 |  33%   3.3 |  76 |  35%   3.6 | 120 |  37%   8.3 | 210 |  38%
+Red                                            -                     -   2.8 |  59 |  41%   3.2 |  91 |  41%   7.4 | 156 |  42%
+Hollow Purple (instant)                        -                     -                     -                     -   3.7 |  93 |  83%
+Ice: Frost Calm              2.3 |  22 |  18%   5.1 |  37 |  17%   7.2 |  65 |  16%   8.3 |  98 |  16%  19.8 | 164 |  16%
+Ice: Spikes                  1.4 |  28 |  28%   3.2 |  47 |  27%   4.5 |  84 |  26%   5.2 | 125 |  25%  12.4 | 210 |  25%
+Ice: Encase                                    -                     -                     -  10.4 |  42 |  13%  24.8 |  70 |  12%
+Flames: Ember Insects        1.0 |  60 |  42%   2.1 | 100 |  40%   3.0 | 179 |  39%   3.5 | 267 |  38%   8.3 | 450 |  38%
+Flames: Eruption             1.0 |  38 |  42%   2.1 |  64 |  40%   3.0 | 114 |  39%   3.5 | 170 |  38%   8.3 | 286 |  38%
+Flames: Flame Wave           1.6 |  22 |  24%   3.7 |  37 |  23%   5.1 |  66 |  23%   6.0 |  99 |  22%  14.1 | 167 |  22%
+Flames: Meteor                                 -                     -                     -                     -   3.1 | 210 | 100%
+Blood: Piercing Blood        1.0 |  56 |  42%   2.1 |  94 |  40%   3.0 | 167 |  39%   3.5 | 250 |  38%   8.3 | 420 |  38%
+Blood: Supernova             1.6 |  24 |  24%   3.7 |  41 |  23%   5.1 |  73 |  23%   6.0 | 109 |  22%  14.1 | 184 |  22%
+Speech: Blast Away           3.8 |  17 |  10%   8.5 |  29 |  10%  12.0 |  52 |  10%  13.9 |  78 |  10%  33.0 | 131 |   9%
+Speech: Plummet                                -                     -   9.0 |  46 |  13%  10.4 |  69 |  13%  24.8 | 117 |  12%
+Speech: Crush                                  -                     -   3.3 | 105 |  36%   3.8 | 156 |  35%   9.0 | 262 |  34%
+Speech: Get Twisted                            -                     -   2.6 | 117 |  45%   3.0 | 175 |  44%   7.1 | 294 |  44%
+Speech: Explode                                -                     -                     -   5.2 |  71 |  25%  12.4 | 120 |  25%
+Speech: Die                                    -                     -                     -                     -   4.1 | 210 |  75%
+Projection: Frame Touch      3.8 |  21 |  10%   8.5 |  35 |  10%  12.0 |  63 |  10%  13.9 |  94 |  10%  33.0 | 158 |   9%
+Projection: dash x3          0.8 |  26 |  47%   1.9 |  44 |  45%   2.7 |  78 |  44%   3.1 | 117 |  43%   7.3 | 197 |  42%
+Transfig: Soul Touch         1.3 |  50 |  30%   3.3 |  76 |  26%   4.9 | 127 |  24%   6.0 | 180 |  22%  14.9 | 292 |  21%
+Transfig: Body Repel         1.4 |  22 |  28%   3.2 |  37 |  27%   4.5 |  67 |  26%   5.2 | 100 |  25%  12.4 | 168 |  25%
+Hakari: Rough Energy         1.6 |  50 |  25%   3.8 |  78 |  22%   5.6 | 133 |  21%   6.8 | 192 |  20%  16.5 | 315 |  19%
+Hakari: Shutter Slam                           -   2.2 |  68 |  39%   3.3 | 114 |  35%   4.0 | 162 |  33%   9.9 | 262 |  31%
+Hakari: Ball Rush (5)        0.9 |  50 |  45%   2.1 |  78 |  40%   3.2 | 132 |  37%   3.8 | 190 |  35%   9.3 | 311 |  33%
+Puppet: Cannon                                 -                     -   2.4 |  90 |  49%   2.8 | 134 |  48%   6.6 | 225 |  47%
+Restriction: Leap Strike                       -                     -   3.3 | free |  35%   3.9 | free |  34%   9.3 | free |  33%
+Restriction: Flash Step      2.0 | free |  20%   3.8 | free |  22%   4.9 | free |  24%   5.4 | free |  24%  12.4 | free |  25%
+
+CURSES vs a same-grade player (Normal difficulty, no armour): hits to kill;  and a same-grade sorcerer's main move: casts to kill it
+curse              grade    hp  melee  hits to kill player     its ability
+Fly Head              G4     6      2                 10.0                           -
+Gnawing Grub          G4    10      3                  6.7               emerge bite 5
+Lurker                G3    30      6                  4.5                           -
+Weeping Doll          G3    28      5                  5.4                           -
+Hundred-Eye           G3    34      4                  6.8                gaze beam 5*
+Glutton               G2    80     10                  3.4                      slam 8
+Teke Teke             G2    70      9                  3.8                      dash 8
+Rokurokubi            G2    75      9                  3.8                           -
+Kuchisake-onna        G1   120     14                  2.9                           -
+Tsuchigumo            G1   140     12                  3.4                       web 3
+Finger Bearer         Sp   600     18                  2.7                    beam 14*
+Cinder Disaster       Sp   525     16                  3.0                 eruption 12
+Grove Disaster        Sp   480     12                  4.0                     roots 8
+Tide Disaster         Sp   570     15                  3.2                      wave 8
+Flesh Disaster        Sp   450     14                  3.4                     aura 4*
+Rika                  Sp   900     20                  2.4                           -
+Mahoraga              Sp   300     16                  3.0                     slam 14
+  (* bypasses armour.  Hard difficulty multiplies mob melee by 1.5.)

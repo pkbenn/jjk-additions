@@ -1,0 +1,12 @@
+{
+  "type": "jjk:infusion",
+  "ingredient": {
+    "item": "jjk:bone_frame"
+  },
+  "energy": 450,
+  "min_grade": 2,
+  "result": {
+    "id": "jjk:tempered_bone_frame",
+    "count": 1
+  }
+}

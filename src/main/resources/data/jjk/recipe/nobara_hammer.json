@@ -1,0 +1,27 @@
+{
+  "type": "jjk:cursed_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XQX",
+    " G ",
+    " k "
+  ],
+  "key": {
+    "G": {
+      "item": "jjk:bound_grip"
+    },
+    "Q": {
+      "item": "jjk:ossified_plate"
+    },
+    "X": {
+      "item": "jjk:cursed_steel_ingot"
+    },
+    "k": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "jjk:nobara_hammer",
+    "count": 1
+  }
+}

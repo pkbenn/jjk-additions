@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jjk:block/prison_eye"
+    },
+    "facing=south": {
+      "model": "jjk:block/prison_eye",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "jjk:block/prison_eye",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "jjk:block/prison_eye",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "jjk:block/prison_eye_vertical"
+    },
+    "facing=down": {
+      "model": "jjk:block/prison_eye_vertical",
+      "x": 180
+    }
+  }
+}
