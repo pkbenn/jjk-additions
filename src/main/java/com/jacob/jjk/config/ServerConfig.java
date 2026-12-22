@@ -17,7 +17,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE,
             FINGER_HEALTH, FINGER_DAMAGE, FINGER_ENERGY, FINGER_XP;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
-    public static final ModConfigSpec.ConfigValue<java.util.List<? extends Double>> Q_VANILLA, Q_JJK, Q_BOSS, Q_MIN, Q_MAX;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends Double>> Q_VANILLA, Q_JJK, Q_BOSS, Q_CRAFT, Q_MIN, Q_MAX;
     public static final java.util.List<ModConfigSpec.ConfigValue<java.util.List<? extends Double>>> Q_CURSE = new java.util.ArrayList<>();
 
     static {
@@ -82,10 +82,11 @@ public final class ServerConfig {
         for (int i = 0; i < 5; i++)
             Q_CURSE.add(weights(b, "curseDropGradeWeights_" + names[i], "Grade weights for a cursed weapon dropped by a " + names[i] + " curse.", drops[i]));
         Q_BOSS = weights(b, "bossGradeWeights", "Grade weights for a relic from a Special Grade boss.", 0, 0, 40, 40, 20);
+        Q_CRAFT = weights(b, "craftedGradeWeights", "Grade weights for a cursed weapon that turns up in a player's inventory with no grade (crafted, or given by a command).", 25, 25, 25, 25, 0);
         BOSS_MIN_GRADE = b.comment("Lowest grade a boss relic can roll: 0 = Grade 4 ... 4 = Special Grade.")
                 .defineInRange("bossMinGrade", 2, 0, 4);
-        Q_MIN = weights(b, "gradeDamageMin", "Lowest attack damage multiplier (on the weapon's listed damage) at each grade.", 0.60, 0.75, 0.90, 1.05, 1.20);
-        Q_MAX = weights(b, "gradeDamageMax", "Highest attack damage multiplier at each grade. The item's quality roll picks a point between min and max.", 0.75, 0.90, 1.05, 1.20, 1.40);
+        Q_MIN = weights(b, "gradeDamageMin", "Lowest attack damage multiplier (on the weapon's listed damage) at each grade.", 0.60, 0.75, 0.90, 1.05, 1.50);
+        Q_MAX = weights(b, "gradeDamageMax", "Highest attack damage multiplier at each grade. The item's quality roll picks a point between min and max.", 0.75, 0.90, 1.05, 1.20, 1.80);
         b.pop();
         SPEC = b.build();
     }

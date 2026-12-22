@@ -103,6 +103,24 @@ public final class Quality {
         s.set(QUALITY.get(), new Roll(g, roll));
     }
 
+    /** Crafted (or /give) cursed weapons have no grade: they roll one from craftedGradeWeights the moment they sit in an inventory. */
+    public static void gradeInventory(net.minecraft.world.entity.player.Player p) {
+        double[] w = null;
+        for (ItemStack s : p.getInventory().items) {
+            if (s.isEmpty() || s.has(QUALITY.get()) || !gradeable(s)) continue;
+            if (w == null) w = ServerConfig.grades(ServerConfig.Q_CRAFT);
+            grade(s, w, 0, p.getRandom());
+        }
+    }
+
+    @EventBusSubscriber(modid = JJKMod.MODID)
+    public static final class Crafted {
+        @SubscribeEvent
+        public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p && p.tickCount % 20 == 0) gradeInventory(p);
+        }
+    }
+
     public static boolean keepCursed(RandomSource r) {
         return r.nextDouble() < ServerConfig.get(ServerConfig.CURSED_ITEM_RATE, 0.5);
     }

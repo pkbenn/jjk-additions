@@ -219,6 +219,24 @@ public final class AdditionsChecks {
         double dmg = spear.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).modifiers().get(0).modifier().amount() + 1;
         check("a Grade 4 roll lands in 0.60-0.75 of the listed damage", dmg >= base * 0.6 - 0.001 && dmg <= base * 0.75 + 0.001,
                 "listed " + base + " -> " + String.format("%.2f", dmg) + " (roll " + spear.get(com.jacob.jjk.tool.Quality.QUALITY.get()).roll() + ")");
+        // crafted weapons: Grade 4 to Grade 1 at random, never Special
+        int[] craft = new int[5];
+        for (int i = 0; i < 2000; i++) {
+            var s = new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.INVERTED_SPEAR.get());
+            com.jacob.jjk.tool.Quality.grade(s, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_CRAFT), 0, r);
+            craft[s.get(com.jacob.jjk.tool.Quality.QUALITY.get()).grade()]++;
+        }
+        check("crafted weapons roll Grade 4-1, never Special", craft[4] == 0 && craft[0] > 400 && craft[3] > 400, Arrays.toString(craft));
+        var fake = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        var held = new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.INVERTED_SPEAR.get());
+        fake.getInventory().items.set(0, held);
+        com.jacob.jjk.tool.Quality.gradeInventory(fake);
+        check("an ungraded weapon in an inventory gets a crafted grade", held.has(com.jacob.jjk.tool.Quality.QUALITY.get()) && held.get(com.jacob.jjk.tool.Quality.QUALITY.get()).grade() < 4, String.valueOf(held.get(com.jacob.jjk.tool.Quality.QUALITY.get())));
+        fake.getInventory().items.set(0, net.minecraft.world.item.ItemStack.EMPTY);
+        var sp = new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.INVERTED_SPEAR.get());
+        com.jacob.jjk.tool.Quality.grade(sp, new double[]{0, 0, 0, 0, 1}, 0, r);
+        double sd = sp.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).modifiers().get(0).modifier().amount() + 1;
+        check("a Special Grade roll lands in 1.50-1.80 of the listed damage", sd >= base * 1.5 - 0.001 && sd <= base * 1.8 + 0.001, "listed " + base + " -> " + String.format("%.2f", sd));
         java.util.List<String> graded = new java.util.ArrayList<>();
         for (var h : net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(com.jacob.jjk.tool.Quality.CURSED_OBJECTS))
             if (com.jacob.jjk.tool.Quality.gradeable(new net.minecraft.world.item.ItemStack(h))) graded.add(h.unwrapKey().get().location().getPath());
