@@ -17,7 +17,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY, DOMAIN_EXTRA;
     public static final ModConfigSpec.DoubleValue BOSS_COMBAT_ARENA, BOSS_COMBAT_NATURAL, BOSS_REGEN_PERCENT, BOSS_LEASH, BOSS_RETARGET_SECONDS, BOSS_KNOCKBACK_RESISTANCE, BOSS_SUMMON_OWNER_RANGE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_FRAGMENTS, TOP_BOSS_RESPAWN_FRAGMENTS;
-    public static final ModConfigSpec.DoubleValue LURE_XP_MULT;
+    public static final ModConfigSpec.DoubleValue LURE_XP_MULT, RESPAWNED_BEARER_FINGER;
     public static final ModConfigSpec.DoubleValue KENJAKU_REVEAL_RANGE, KENJAKU_RELEASE_SECONDS, KENJAKU_COPY_HEALTH, KENJAKU_TAKEOVER_MINUTES, KENJAKU_TAKEOVER_CHANCE, KENJAKU_HUNT_CHANCE, KENJAKU_HUNT_LEAVE_MINUTES,
             KENJAKU_GRAVITY_RANGE, KENJAKU_GRAVITY_SECONDS, KENJAKU_GRAVITY_COOLDOWN, KENJAKU_GRAVITY_DAMAGE,
             KENJAKU_UZUMAKI_HEALTH, KENJAKU_UZUMAKI_BASE, KENJAKU_UZUMAKI_PER_COPY, KENJAKU_UZUMAKI_COOLDOWN;
@@ -74,7 +74,7 @@ public final class ServerConfig {
         FINGER_OTHER_CHEST_RATE = b.comment("Chance a Sukuna Finger in a chest that isn't one of this mod's own structure chests actually stays.")
                 .defineInRange("fingerOtherChestRate", 0.1, 0.0, 1.0);
         FINGER_KILL_RATE = b.comment("Multiplier on every finger chance from a kill: curses, Special Grade bosses and ordinary mobs (Wither, Dragon, Warden...).",
-                "The Finger Bearer's own guaranteed finger is not affected.")
+                "The Finger Bearer's own finger is not affected (see respawnedBearerFingerChance).")
                 .defineInRange("fingerKillRate", 0.1, 0.0, 1.0);
         FINGER_HEALTH = b.comment("Max health each eaten Sukuna Finger gives (2 = one heart). Original JJK: 1.")
                 .defineInRange("fingerHealth", 2.0, 0.0, 100.0);
@@ -136,6 +136,8 @@ public final class ServerConfig {
                 .defineInRange("topBossRespawnFragments", 4, 0, 1024);
         LURE_XP_MULT = b.comment("XP multiplier for curses brought back by a Curse Lure.")
                 .defineInRange("luredCurseXpMultiplier", 0.5, 0.0, 1.0);
+        RESPAWNED_BEARER_FINGER = b.comment("Chance a Finger Bearer called back with a Cursed Remnant drops a Sukuna Finger. One woken from its own seal always does.")
+                .defineInRange("respawnedBearerFingerChance", 0.1, 0.0, 1.0);
         b.pop();
         b.comment("JJK Additions: Kenjaku, the secondary final boss.").push("kenjaku");
         KENJAKU_REVEAL_RANGE = b.comment("A player this close (in blocks) to the disguised Kenjaku makes him reveal himself. Hitting him does too.")

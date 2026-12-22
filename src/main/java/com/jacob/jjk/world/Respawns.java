@@ -65,7 +65,7 @@ public final class Respawns {
             () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final DeferredItem<Item> CURSE_LURE = ModItems.ITEMS.register("curse_lure",
             () -> new Lure(new Item.Properties().stacksTo(16)));
-    static final String LURED = "jjk_lured";
+    static final String LURED = "jjk_lured", CALLED_BACK = "jjk_called_back";
 
     /** Touch the class so the items and component are added to their registers in time. */
     public static void init() {}
@@ -97,7 +97,7 @@ public final class Respawns {
         return null;
     }
 
-    static CurseType bossOf(SiteKind kind, int variant) {
+    public static CurseType bossOf(SiteKind kind, int variant) {
         return switch (kind) {
             case WOMB -> CurseType.FINGER_BEARER;
             case CHAPEL -> CurseType.RIKA;
@@ -181,6 +181,7 @@ public final class Respawns {
         if (!t.box.contains(at)) at = p.position();
         Entity e = CurseSealBlockEntity.spawn(sl, t.type, at);
         if (e == null || sl.getEntity(e.getUUID()) == null) return name + " didn't answer (it couldn't be placed here). Nothing was used up.";
+        e.getPersistentData().putBoolean(CALLED_BACK, true);
         if (e instanceof CurseEntity c && t.site) BossArena.setArena(c, t.box, c.position());
         if (!admin) {   // only once it's really back
             remnant.shrink(1);
@@ -238,6 +239,11 @@ public final class Respawns {
     /** Kill XP for a curse: half for a lured one. */
     public static int xp(Entity curse, int xp) {
         return curse.getPersistentData().getBoolean(LURED) ? (int) Math.round(xp * ServerConfig.get(ServerConfig.LURE_XP_MULT, 0.5)) : xp;
+    }
+
+    /** Whether a dead Finger Bearer drops its finger: always for one out of its own seal, rarely for one called back. */
+    public static boolean bearerFinger(Entity bearer, net.minecraft.util.RandomSource r) {
+        return !bearer.getPersistentData().getBoolean(CALLED_BACK) || r.nextDouble() < ServerConfig.get(ServerConfig.RESPAWNED_BEARER_FINGER, 0.1);
     }
 
     // ---------------------------------------------------------------- items

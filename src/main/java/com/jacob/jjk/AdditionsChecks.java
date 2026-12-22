@@ -531,6 +531,15 @@ public final class AdditionsChecks {
         var back = level.getEntitiesOfClass(CurseEntity.class, arena, c -> c.curseType() == CurseType.FINGER_BEARER && c.isAlive());
         int first = 10 - frags(p);
         check("the boss comes back, with its arena", why == null && back.size() == 1 && !com.jacob.jjk.curse.BossArena.natural(back.get(0)), why + ", found " + back.size());
+        CurseEntity sealed = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 18.5);
+        int fromSeal = 0, fromRemnant = 0;
+        for (int i = 0; i < 2000; i++) {
+            if (com.jacob.jjk.world.Respawns.bearerFinger(sealed, level.random)) fromSeal++;
+            if (!back.isEmpty() && com.jacob.jjk.world.Respawns.bearerFinger(back.get(0), level.random)) fromRemnant++;
+        }
+        check("a called-back Finger Bearer drops a finger about 10% of the time, a sealed one always", fromSeal == 2000 && fromRemnant > 130 && fromRemnant < 270,
+                "sealed " + fromSeal + "/2000, called back " + fromRemnant + "/2000");
+        sealed.discard();
         var fighter = fake(level, "respawn_fighter");
         for (CurseEntity b : back) {
             com.jacob.jjk.curse.BossRewards.reward(CurseType.FINGER_BEARER, b, fighter);
@@ -552,6 +561,12 @@ public final class AdditionsChecks {
         check("a repeat kill of a called-back boss gives no second signature reward", trophies == 1 && remnants == 2, "trophies " + trophies + ", remnants " + remnants);
         check("Sukuna costs the most (4, then 8...)",
                 com.jacob.jjk.world.Respawns.cost(level.getServer(), new com.jacob.jjk.world.Respawns.Target(CurseType.SUKUNA, arena, "check:sk" + UUID.randomUUID(), false)) == 4, "");
+
+        var home = new java.util.HashSet<CurseType>();
+        for (var k : com.jacob.jjk.world.SiteKind.values()) for (int v = 0; v < 4; v++) home.add(com.jacob.jjk.world.Respawns.bossOf(k, v));
+        home.add(CurseType.SUKUNA);   // (where he last fell)
+        var lost = java.util.Arrays.stream(CurseType.values()).filter(c -> c.isSpecial() && !home.contains(c)).toList();
+        check("every Special Grade has a place it can be called back", lost.isEmpty(), "missing: " + lost);
 
         CurseEntity lured = spawn(level, ModEntities.type(CurseType.GLUTTON), 20.5);
         lured.getPersistentData().putBoolean("jjk_lured", true);

@@ -194,9 +194,9 @@ public final class ServerEvents {
                 com.jacob.jjk.armor.CursedArmor.curseDrops(ct, victim);
             } else if (ct != CurseType.FINGER_BEARER) chance = 0;
             if (ct == CurseType.FINGER_BEARER) {
-                victim.level().addFreshEntity(new ItemEntity(victim.level(), victim.getX(), victim.getY() + 1, victim.getZ(),
+                if (com.jacob.jjk.world.Respawns.bearerFinger(victim, p.getRandom())) victim.level().addFreshEntity(new ItemEntity(victim.level(), victim.getX(), victim.getY() + 1, victim.getZ(),
                         new ItemStack(ModItems.SUKUNA_FINGER.get())));
-                chance = 0; // already dropped its finger
+                chance = 0; // that was its finger
             }
         } else {
             // Not curses, so not much: 1 XP for most mobs, up to 5 for tough ones; the great vanilla bosses are worth more.
