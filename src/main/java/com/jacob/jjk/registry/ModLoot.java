@@ -45,7 +45,19 @@ public final class ModLoot {
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
-            loot.add(new ItemStack(item, count));
+            // JJK Additions: these only ever target other mods' (vanilla) chests, so the cuts and grading happen here,
+            // where the item is made; global loot modifiers have no reliable order, so a later pass can't be counted on.
+            ItemStack stack = new ItemStack(item, count);
+            net.minecraft.util.RandomSource r = context.getRandom();
+            net.minecraft.resources.ResourceLocation table = context.getQueriedLootTableId();
+            boolean ours = table != null && table.getNamespace().equals(JJKMod.MODID);
+            if (stack.is(ModItems.SUKUNA_FINGER.get())) {
+                if (!ours && r.nextDouble() >= com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_OTHER_CHEST_RATE, 0.1)) return loot;
+            } else if (com.jacob.jjk.tool.Quality.cursedItem(stack)) {
+                if (!com.jacob.jjk.tool.Quality.keepCursed(r)) return loot;
+                com.jacob.jjk.tool.Quality.grade(stack, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_VANILLA), 0, r);
+            }
+            loot.add(stack);
             return loot;
         }
 

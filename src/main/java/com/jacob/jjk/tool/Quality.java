@@ -43,7 +43,7 @@ import java.util.List;
  * JJK Additions loot: cursed tools are rarer (server config "loot"), and a cursed weapon rolls a grade and a quality
  * within that grade's damage range when it first enters the world. Both live on the item as the jjk:quality component;
  * the rolled damage is written into the item's own attribute modifiers, so it shows in the vanilla tooltip.
- * Fingers outside this mod's own structure chests are cut to fingerOtherChestRate (by loot table id).
+ * Fingers outside this mod's own structure chests are cut to fingerOtherChestRate in ModLoot.AddItemModifier (by loot table id).
  */
 public final class Quality {
     public record Roll(int grade, float roll) {
@@ -117,14 +117,12 @@ public final class Quality {
 
         @Override
         protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext ctx) {
+            // Only this mod's own structure chests: cursed tools in other chests come from jjk:add_item, which cuts and grades them itself.
             ResourceLocation id = ctx.getQueriedLootTableId();
-            if (id == null || !id.getPath().startsWith("chests/")) return loot;
-            boolean ours = id.getNamespace().equals(JJKMod.MODID);
+            if (id == null || !id.getNamespace().equals(JJKMod.MODID) || !id.getPath().startsWith("chests/")) return loot;
             RandomSource r = ctx.getRandom();
-            double[] weights = ServerConfig.grades(ours ? ServerConfig.Q_JJK : ServerConfig.Q_VANILLA);
-            loot.removeIf(s -> s.is(ModItems.SUKUNA_FINGER.get()) ? !ours && r.nextDouble() >= ServerConfig.get(ServerConfig.FINGER_OTHER_CHEST_RATE, 0.1)
-                    : cursedItem(s) && !keepCursed(r));
-            for (ItemStack s : loot) grade(s, weights, 0, r);
+            loot.removeIf(s -> cursedItem(s) && !keepCursed(r));
+            for (ItemStack s : loot) grade(s, ServerConfig.grades(ServerConfig.Q_JJK), 0, r);
             return loot;
         }
 
