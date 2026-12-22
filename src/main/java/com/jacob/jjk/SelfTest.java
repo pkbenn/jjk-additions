@@ -2747,11 +2747,11 @@ public final class SelfTest {
                 BlockPos altar = new BlockPos(40, 200, 210);
                 level.setBlock(altar, com.jacob.jjk.sukuna.AltarEvents.ALTAR.get().defaultBlockState(), 3);
                 for (int i = 0; i < com.jacob.jjk.sukuna.AltarEvents.OFFERING; i++) {
-                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(ModItems.SUKUNA_FINGER.get()));
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, com.jacob.jjk.sukuna.FingerAltarBlock.offering(i));
                     level.getBlockState(altar).useItemOn(player.getMainHandItem(), level, player, net.minecraft.world.InteractionHand.MAIN_HAND,
                             new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(altar), net.minecraft.core.Direction.UP, altar, false));
                 }
-                check("five fingers on the altar start the ritual", level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING), "");
+                check("five offerings on the altar start the ritual", level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING), "");
             }
             case 2940 -> {
                 var list = level.getEntitiesOfClass(com.jacob.jjk.sukuna.SukunaEntity.class, new net.minecraft.world.phys.AABB(15, 180, 190, 65, 230, 240));

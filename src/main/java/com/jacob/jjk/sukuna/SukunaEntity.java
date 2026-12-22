@@ -343,7 +343,8 @@ public class SukunaEntity extends CurseEntity {
         if (!(level() instanceof ServerLevel sl)) return;
         shrineLeft = 0;
         com.jacob.jjk.quest.Milestones.grantNear(sl, position(), 48, com.jacob.jjk.quest.Milestones.SUKUNA_DEFEATED);
-        int fingers = ritual ? AltarEvents.OFFERING + random.nextInt(3) : 1 + random.nextInt(2);
+        // JJK Additions: called up (altar or remnant) he rarely leaves one; torn out of a vessel he leaves 1-2.
+        int fingers = !ritual && !com.jacob.jjk.world.Respawns.calledBack(this) ? 1 + random.nextInt(2) : com.jacob.jjk.world.Respawns.calledFinger(random) ? 1 : 0;
         for (int i = 0; i < fingers; i++)
             sl.addFreshEntity(new ItemEntity(sl, getX(), getY() + 1, getZ(), new ItemStack(ModItems.SUKUNA_FINGER.get())));
         if (vessel != null && sl.getServer().getPlayerList().getPlayer(vessel) instanceof ServerPlayer p)

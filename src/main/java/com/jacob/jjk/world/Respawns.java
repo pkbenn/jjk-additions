@@ -243,7 +243,16 @@ public final class Respawns {
 
     /** Whether a dead Finger Bearer drops its finger: always for one out of its own seal, rarely for one called back. */
     public static boolean bearerFinger(Entity bearer, net.minecraft.util.RandomSource r) {
-        return !bearer.getPersistentData().getBoolean(CALLED_BACK) || r.nextDouble() < ServerConfig.get(ServerConfig.RESPAWNED_BEARER_FINGER, 0.1);
+        return !calledBack(bearer) || calledFinger(r);
+    }
+
+    public static boolean calledBack(Entity boss) {
+        return boss.getPersistentData().getBoolean(CALLED_BACK);
+    }
+
+    /** One roll for the finger of a boss a player called up. */
+    public static boolean calledFinger(net.minecraft.util.RandomSource r) {
+        return r.nextDouble() < ServerConfig.get(ServerConfig.CALLED_FINGER, 0.1);
     }
 
     // ---------------------------------------------------------------- items

@@ -568,6 +568,29 @@ public final class AdditionsChecks {
         var lost = java.util.Arrays.stream(CurseType.values()).filter(c -> c.isSpecial() && !home.contains(c)).toList();
         check("every Special Grade has a place it can be called back", lost.isEmpty(), "missing: " + lost);
 
+        var altar = new net.minecraft.core.BlockPos(22, 201, 5);
+        var was = level.getBlockState(altar);
+        level.setBlock(altar, com.jacob.jjk.sukuna.AltarEvents.ALTAR.get().defaultBlockState(), 3);
+        var priest = fake(level, "altar");
+        java.util.function.ToIntFunction<net.minecraft.world.item.ItemStack> offer = s -> {
+            priest.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, s);
+            level.getBlockState(altar).useItemOn(s, level, priest, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(altar), net.minecraft.core.Direction.UP, altar, false));
+            return level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.FINGERS);
+        };
+        int fingerStep = offer.applyAsInt(new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.SUKUNA_FINGER.get(), 5));
+        var few = com.jacob.jjk.sukuna.FingerAltarBlock.offering(0);
+        few.shrink(1);
+        int fewStep = offer.applyAsInt(few);
+        for (int i = 0; i < 4; i++) offer.applyAsInt(com.jacob.jjk.sukuna.FingerAltarBlock.offering(i));
+        int ownStep = offer.applyAsInt(com.jacob.jjk.world.Respawns.remnant(CurseType.SUKUNA));
+        check("Sukuna's altar refuses fingers, too few materials and his own remnant", fingerStep == 0 && fewStep == 0 && few.getCount() == 15 && ownStep == 4,
+                "after fingers " + fingerStep + ", after 15 chitin " + fewStep + ", after his own remnant " + ownStep);
+        offer.applyAsInt(com.jacob.jjk.world.Respawns.remnant(CurseType.CINDER_DISASTER));
+        check("the altar's offerings (chitin, sinew, bone, cores, another boss's remnant) start the ritual",
+                level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING) && priest.getMainHandItem().isEmpty(), "");
+        level.setBlock(altar, was, 3);   // (broken mid-ritual: nothing comes)
+
         CurseEntity lured = spawn(level, ModEntities.type(CurseType.GLUTTON), 20.5);
         lured.getPersistentData().putBoolean("jjk_lured", true);
         check("curses brought back by a Curse Lure give 50% XP", com.jacob.jjk.world.Respawns.xp(lured, 20) == 10 && com.jacob.jjk.world.Respawns.xp(p, 20) == 20, "");

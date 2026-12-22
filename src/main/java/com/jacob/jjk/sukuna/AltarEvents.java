@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 /** The Finger Altar's registration, and what happens when a vessel dies with Sukuna loose. */
 @EventBusSubscriber(modid = JJKMod.MODID)
 public final class AltarEvents {
-    /** Fingers it takes to call him. */
+    /** Offerings it takes to call him (FingerAltarBlock.offering). */
     public static final int OFFERING = 5;
 
     public static final DeferredBlock<FingerAltarBlock> ALTAR = com.jacob.jjk.registry.ModBlocks.BLOCKS.register("finger_altar",
