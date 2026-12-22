@@ -384,7 +384,7 @@ public final class AdditionsChecks {
         b2.invulnerableTime = 0;
         b2.hurt(level.damageSources().mobAttack(golem), 6);
         float g0 = hp(b2);
-        com.jacob.jjk.curse.BossArena.tick(b2, level.getGameTime(), players);
+        com.jacob.jjk.curse.BossArena.tick(b2, level.getGameTime(), List.of());   // nobody inside: only the golem
         check("an iron golem fighting the boss does not stop regen", !com.jacob.jjk.curse.BossArena.inCombat(b2, level.getGameTime()) && hp(b2) > g0,
                 g0 + " -> " + hp(b2));
         golem.discard();
