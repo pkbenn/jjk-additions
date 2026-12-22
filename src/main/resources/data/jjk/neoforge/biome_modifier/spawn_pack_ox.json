@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#jjk:open_ground",
+  "spawners": {
+    "type": "jjk:pack_ox",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}
