@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BTB",
+    "TCT",
+    "BTB"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "C": {
+      "item": "jjk:calamity_core"
+    },
+    "T": {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  },
+  "result": {
+    "id": "jjk:talisman_pox_mother",
+    "count": 1
+  }
+}
