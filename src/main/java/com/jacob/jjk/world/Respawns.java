@@ -166,17 +166,20 @@ public final class Respawns {
             }
             int have = count(p, SEAL_FRAGMENT.get());
             if (have < need) return "Calling back " + name + " takes " + need + " Seal Fragment" + (need == 1 ? "" : "s") + " (you have " + have + ").";
+        }
+        Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize().scale(6);
+        Vec3 at = p.position().add(look);
+        if (!t.box.contains(at)) at = p.position();
+        Entity e = CurseSealBlockEntity.spawn(sl, t.type, at);
+        if (e == null || sl.getEntity(e.getUUID()) == null) return name + " didn't answer (it couldn't be placed here). Nothing was used up.";
+        if (e instanceof CurseEntity c && t.site) BossArena.setArena(c, t.box, c.position());
+        if (!admin) {   // only once it's really back
             remnant.shrink(1);
             take(p, SEAL_FRAGMENT.get(), need);
             Data d = data(sl.getServer());
             d.respawns.merge(t.key, 1, Integer::sum);
             d.setDirty();
         }
-        Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize().scale(6);
-        Vec3 at = p.position().add(look);
-        if (!t.box.contains(at)) at = p.position();
-        Entity e = CurseSealBlockEntity.spawn(sl, t.type, at);
-        if (e instanceof CurseEntity c && t.site) BossArena.setArena(c, t.box, c.position());
         sl.playSound(null, at.x, at.y, at.z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2f, 0.6f);
         for (ServerPlayer o : sl.getEntitiesOfClass(ServerPlayer.class, t.box.inflate(16)))
             com.jacob.jjk.sorcery.Sorcery.title(o, Component.literal("CALLED BACK").withStyle(ChatFormatting.DARK_RED),
