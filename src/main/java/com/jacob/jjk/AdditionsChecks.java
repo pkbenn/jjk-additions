@@ -360,16 +360,20 @@ public final class AdditionsChecks {
         q.moveTo(30.5, 201, 8.5, 0, 0);
         List<net.minecraft.server.level.ServerPlayer> players = List.of(p, q);
 
-        // regen only once nobody has fought it for 12 s
+        // regen: never while a player is inside, nor for 30 s after the last hit or the last player inside; then 1% a second
         boss.setHealth(boss.getMaxHealth() / 2);
         boss.invulnerableTime = 0;
         boss.hurt(level.damageSources().playerAttack(p), 4);
         float h0 = hp(boss);
-        com.jacob.jjk.curse.BossArena.tick(boss, now + 11 * 20, players);
-        float h11 = hp(boss);
-        com.jacob.jjk.curse.BossArena.tick(boss, now + 12 * 20, players);
-        float h12 = hp(boss);
-        check("boss health rises only once nobody has fought it for 12 s", h11 == h0 && h12 > h11, h0 + " -> 11 s: " + h11 + " -> 12 s: " + h12);
+        com.jacob.jjk.curse.BossArena.tick(boss, now + 40 * 20, players);            // p still inside, long after the hit
+        float hIn = hp(boss);
+        com.jacob.jjk.curse.BossArena.tick(boss, now + 69 * 20, List.of(q));         // p left at 40 s: 29 s later
+        float h29 = hp(boss);
+        com.jacob.jjk.curse.BossArena.tick(boss, now + 70 * 20, List.of(q));         // 30 s later
+        float h30 = hp(boss);
+        check("no regen while a player is inside the arena, or for 30 s after; then 1% a second", hIn == h0 && h29 == h0
+                        && Math.abs(h30 - h0 - boss.getMaxHealth() * 0.01f) < 0.01f,
+                h0 + " -> inside at 40 s: " + hIn + " -> 29 s after leaving: " + h29 + " -> 30 s: " + h30);
 
         // an iron golem's hits don't hold it in combat
         CurseEntity b2 = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 18.5);
@@ -436,6 +440,30 @@ public final class AdditionsChecks {
         check("a 3-block pillar gives no free damage: after 6 s the boss pulls its target in", !early && v.x < 0 && v.y > 0, "pull " + v);
         for (int y = 201; y <= 203; y++) level.setBlock(new BlockPos(26, y, 8), Blocks.AIR.defaultBlockState(), 3);
         boss.discard();
+
+        // two players fight a curse: both get its XP, and both get a trophy from a boss
+        var a = fake(level, "share_a");
+        var b = fake(level, "share_b");
+        var old = com.jacob.jjk.curse.BossRewards.testPlayers;
+        com.jacob.jjk.curse.BossRewards.testPlayers = id -> id.equals(a.getUUID()) ? a : id.equals(b.getUUID()) ? b : null;
+        for (CurseType t : new CurseType[]{CurseType.TSUCHIGUMO, CurseType.FINGER_BEARER}) {
+            CurseEntity c = spawn(level, ModEntities.type(t), 22.5);
+            int xa = com.jacob.jjk.sorcery.Sorcery.data(a).xp, xb = com.jacob.jjk.sorcery.Sorcery.data(b).xp;
+            c.invulnerableTime = 0;
+            c.hurt(JjkDamage.tag(JjkDamage.technique(a, a)), c.getMaxHealth() * 0.4f);
+            for (int i = 0; i < 20 && c.isAlive(); i++) {
+                c.invulnerableTime = 0;
+                c.hurt(JjkDamage.tag(JjkDamage.technique(b, b)), c.getMaxHealth());
+            }
+            int ga = com.jacob.jjk.sorcery.Sorcery.data(a).xp - xa, gb = com.jacob.jjk.sorcery.Sorcery.data(b).xp - xb;
+            check("two players exorcise a " + t.displayName + ": both get its XP", !c.isAlive() && ga > 0 && ga == gb, "helper +" + ga + ", killer +" + gb);
+            c.discard();
+        }
+        int ta = 0, tb = 0;
+        for (var stack : a.getInventory().items) if (stack.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) ta++;
+        for (var stack : b.getInventory().items) if (stack.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) tb++;
+        check("...and each of them gets their own boss trophy", ta == 1 && tb == 1, "helper " + ta + ", killer " + tb);
+        com.jacob.jjk.curse.BossRewards.testPlayers = old;
 
         // each Special Grade gives its signature reward once per participant
         java.util.List<String> got = new java.util.ArrayList<>();

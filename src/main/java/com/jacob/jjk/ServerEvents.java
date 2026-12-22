@@ -166,6 +166,7 @@ public final class ServerEvents {
         boolean boss = victim instanceof CurseEntity bc && com.jacob.jjk.curse.BossRewards.isBoss(bc.curseType());
         if (boss)   // everyone who fought it gets their own reward, however it died
             com.jacob.jjk.curse.BossRewards.reward(((CurseEntity) victim).curseType(), victim, killer instanceof ServerPlayer kp ? kp : null);
+        if (victim instanceof CurseEntity sc) shareXp(sc, killer instanceof ServerPlayer kp ? kp : null);   // JJK Additions
         if (!(killer instanceof ServerPlayer p)) return;
         // XP only for a kill made mostly with jujutsu; drops and the exorcism tally happen either way.
         boolean earned = com.jacob.jjk.sorcery.JjkDamage.earned(victim, p);
@@ -217,6 +218,21 @@ public final class ServerEvents {
             p.displayClientMessage(Component.literal("You sense a cursed object...").withStyle(ChatFormatting.DARK_RED), true);
         }
         Sorcery.sync(p);
+    }
+
+    /** JJK Additions: everyone else who really fought the curse (the boss-reward share of its health, mostly with jujutsu) gets its full XP too. */
+    static void shareXp(CurseEntity victim, ServerPlayer killer) {
+        if (!(victim.level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
+        int gained = com.jacob.jjk.sorcery.Grades.killXp(victim.curseType().xp);
+        for (var e : com.jacob.jjk.sorcery.JjkDamage.dealt(victim).entrySet()) {
+            if (e.getValue() < victim.getMaxHealth() * com.jacob.jjk.curse.BossRewards.SHARE) continue;
+            ServerPlayer p = sl.getServer().getPlayerList().getPlayer(e.getKey());
+            if (p == null) p = com.jacob.jjk.curse.BossRewards.testPlayers.apply(e.getKey());
+            if (p == null || p == killer || !com.jacob.jjk.sorcery.JjkDamage.earned(victim, p)) continue;
+            Sorcery.addXp(p, Sorcery.data(p), gained);
+            p.displayClientMessage(Component.literal("Helped exorcise " + victim.curseType().displayName + "  +" + gained + " XP").withStyle(ChatFormatting.AQUA), true);
+            Sorcery.sync(p);
+        }
     }
 
     @SubscribeEvent

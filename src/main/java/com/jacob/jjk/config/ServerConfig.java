@@ -107,10 +107,10 @@ public final class ServerConfig {
                 .defineInRange("domainExtraSeconds", 5.0, 0.0, 60.0);
         b.pop();
         b.comment("JJK Additions Special Grade arenas, leashes and regen.").push("bosses");
-        BOSS_COMBAT_ARENA = b.comment("An arena boss is in combat for this many seconds after trading a hit with a player (or a player's nearby summon).")
-                .defineInRange("arenaCombatSeconds", 12.0, 1.0, 600.0);
+        BOSS_COMBAT_ARENA = b.comment("An arena boss starts healing this many seconds after its last hit traded with a player (or a player's nearby summon) and the last player inside its arena.")
+                .defineInRange("arenaCombatSeconds", 30.0, 1.0, 600.0);
         BOSS_COMBAT_NATURAL = b.comment("The same for a Special Grade that spawned on its own (no arena).")
-                .defineInRange("naturalCombatSeconds", 25.0, 1.0, 600.0);
+                .defineInRange("naturalCombatSeconds", 30.0, 1.0, 600.0);
         BOSS_REGEN_PERCENT = b.comment("Out of combat, a Special Grade heals this percent of its max health every second.")
                 .defineInRange("regenPercentPerSecond", 1.0, 0.0, 100.0);
         BOSS_LEASH = b.comment("A naturally spawned Special Grade stays within this many blocks of where it appeared.")

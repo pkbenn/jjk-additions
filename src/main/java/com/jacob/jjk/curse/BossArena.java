@@ -47,7 +47,8 @@ import java.util.UUID;
  * A seal boss keeps its site's box (saved on the boss); any other Special Grade gets a leash round where it first
  * appeared. Players only hurt it from inside (projectiles and summons traced to their owner); outside hits are
  * negated with an "immune" cue. It returns if dragged out, retargets or pulls a stuck target in after 6 s, and goes
- * home with nobody inside. Out of combat (no hits traded with a player or a player's nearby summon) it heals 1%/s.
+ * home with nobody inside. 30 s after the last hit traded with a player (or a player's nearby summon) and the last
+ * player inside its arena or leash, it heals 1% a second.
  * Nothing here runs while it is inside a domain.
  */
 @EventBusSubscriber(modid = JJKMod.MODID)
@@ -57,7 +58,7 @@ public final class BossArena {
 
     /** Transient per-boss state: last hit traded with a player, last time it reached its target, who that was. */
     static final class State {
-        long combat = Long.MIN_VALUE / 2, reach, none;
+        long combat = Long.MIN_VALUE / 2, present = Long.MIN_VALUE / 2, reach, none;
         UUID target;
     }
 
@@ -160,12 +161,13 @@ public final class BossArena {
             goHome(boss, home);
             return;
         }
-        if (!inCombat(boss, now) && boss.getHealth() < boss.getMaxHealth())
-            boss.heal(boss.getMaxHealth() * (float) ServerConfig.get(ServerConfig.BOSS_REGEN_PERCENT, 1) / 100f);
-
-        int patience = (int) Math.round(ServerConfig.get(ServerConfig.BOSS_RETARGET_SECONDS, 6) * 20);
         List<ServerPlayer> here = new ArrayList<>();
         for (ServerPlayer p : players) if (present(boss, p)) here.add(p);
+        if (!here.isEmpty()) s.present = now;   // anyone inside the arena (the whole site) holds its healing off
+        if (!inCombat(boss, now) && now - s.present >= combatTicks(boss) && boss.getHealth() < boss.getMaxHealth())
+            boss.heal(boss.getMaxHealth() * (float) ServerConfig.get(ServerConfig.BOSS_REGEN_PERCENT, 1) / 100f);   // a little each second, never all at once
+
+        int patience = (int) Math.round(ServerConfig.get(ServerConfig.BOSS_RETARGET_SECONDS, 6) * 20);
         if (here.isEmpty()) {
             if (s.none == 0) s.none = now;
             if (now - s.none >= patience) {
