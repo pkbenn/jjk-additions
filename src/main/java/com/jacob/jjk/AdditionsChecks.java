@@ -502,7 +502,9 @@ public final class AdditionsChecks {
 
         CurseEntity alive = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 22.5);
         String why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
-        check("the key is not used up while the boss is alive", why != null && key.getCount() == 3 && frags(p) == 10, why);
+        check("the key is not used up while the boss is alive", why != null && key.getCount() == 3 && frags(p) == 10,
+                why + " [alive=" + alive.isAlive() + " removed=" + alive.getRemovalReason() + " at " + alive.blockPosition() + " found="
+                        + level.getEntitiesOfClass(CurseEntity.class, arena, c -> true).size() + " byId=" + (level.getEntity(alive.getUUID()) != null) + "]");
         alive.discard();
 
         var own = com.jacob.jjk.world.Respawns.remnant(CurseType.FINGER_BEARER);
