@@ -304,8 +304,10 @@ public abstract class SkilledCurse extends CurseEntity {
 
     protected void windUp(String anim, LivingEntity t, int left) {}
 
-    /** Test hook: land a skill on someone right now. */
+    /** Test hook: land a skill on someone right now, and start no other for ten seconds. */
     public void use(String anim, LivingEntity t) {
+        winding = null;
+        gap = 200;
         for (Skill s : list()) if (s.anim.equals(anim)) {
             started(anim, t);
             s.land.accept(t);

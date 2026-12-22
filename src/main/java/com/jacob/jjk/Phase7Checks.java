@@ -371,11 +371,13 @@ final class Phase7Checks {
             skills.removeAll(List.of("emerge", "land"));
             for (String skill : skills) {
                 boolean count = type == CurseType.OKIKU;
+                boolean close = type == CurseType.TENOME || type == CurseType.NURE_ONNA || skill.equals("swallow");   // these only reach two or three blocks
+                boolean leap = type == CurseType.GAKI;   // its lunge hurts by carrying its bite to you, so the bite stays on
                 at(t, () -> {
                     home(level);
                     foe = (CurseEntity) ModEntities.CURSES.get(type).get().create(level);
-                    foe.moveTo(16.5, type == CurseType.SKY_RAY || type == CurseType.ROC_WINGED_CURSE ? 203 : 201, 8.5, 90, 0);
-                    foe.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0);   // only the move itself counts here
+                    foe.moveTo(close ? 14.5 : 16.5, type == CurseType.SKY_RAY || type == CurseType.ROC_WINGED_CURSE ? 203 : 201, 8.5, 90, 0);
+                    if (!leap) foe.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0);   // only the move itself counts here
                     foe.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
                     level.addFreshEntity(foe);
                     foe.setTarget(me);
@@ -477,6 +479,16 @@ final class Phase7Checks {
         }
     }
 
+    private static Object field(Object of, String name) {
+        try {
+            var f = of.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            return f.get(of);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     /** Each mount: master up first, a friend on the free seat, steered by the client's own movement packets, and off again. */
     private static void mounts(ServerLevel level, int t) {
         List<String> bad = new ArrayList<>(), good = new ArrayList<>();
@@ -497,6 +509,9 @@ final class Phase7Checks {
                 // steering: the rider's client sends where the mount went; the server must accept it as sent
                 me.connection.resetPosition();
                 me.connection.tick();
+                String why = "root " + (me.getRootVehicle() == m) + " driver " + (m.getControllingPassenger() == me) + " tracked " + (field(me.connection, "lastVehicle") == m)
+                        + " teleport pending " + (field(me.connection, "awaitingPositionFromClient") != null) + " room " + level.noCollision(m, m.getBoundingBox().deflate(0.0625))
+                        + " room ahead " + level.noCollision(m, m.getBoundingBox().move(0.5, 0, 0).deflate(0.0625)) + " alive " + me.isAlive();
                 CurseEntity ghost = (CurseEntity) ModEntities.CURSES.get(type).get().create(level);
                 double x = m.getX(), y = m.getY();
                 for (int k = 1; k <= 6; k++) {
@@ -507,7 +522,7 @@ final class Phase7Checks {
                 me.stopRiding();
                 boolean off = m.getPassengers().isEmpty();   // the driver's gone: nobody else keeps the curse
                 boolean ok = !stranger && !notFirst && up && two == m.seats() > 1 && Math.abs(moved - 3) < 0.1 && off;
-                (ok ? good : bad).add(type.id + " (seats " + m.seats() + ", moved " + String.format("%.2f", moved) + (ok ? "" : ", stranger " + stranger + " first " + notFirst + " up " + up + " two " + two + " off " + off) + ")");
+                (ok ? good : bad).add(type.id + " (seats " + m.seats() + ", moved " + String.format("%.2f", moved) + (ok ? "" : ", stranger " + stranger + " first " + notFirst + " up " + up + " two " + two + " off " + off + " " + why) + ")");
                 m.discard();
             });
         }
