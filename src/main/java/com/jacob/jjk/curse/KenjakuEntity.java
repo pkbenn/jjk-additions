@@ -220,11 +220,12 @@ public class KenjakuEntity extends CurseEntity {
     }
 
     /** Gravity: every player near him is slammed to the ground and held there; anyone flying drops. */
-    public int gravity(ServerLevel sl) {
+    public int gravity(ServerLevel sl, List<? extends Player> players) {
         double r = ServerConfig.get(ServerConfig.KENJAKU_GRAVITY_RANGE, 10);
         int ticks = (int) Math.round(ServerConfig.get(ServerConfig.KENJAKU_GRAVITY_SECONDS, 2) * 20);
         int hit = 0;
-        for (Player p : sl.getEntitiesOfClass(Player.class, getBoundingBox().inflate(r), p -> Kenjaku.atRisk(p) && p.distanceToSqr(this) <= r * r)) {
+        for (Player p : players) {
+            if (!Kenjaku.atRisk(p) || p.distanceToSqr(this) > r * r) continue;
             float dmg = (float) ServerConfig.get(ServerConfig.KENJAKU_GRAVITY_DAMAGE, 3);
             if (dmg > 0) p.hurt(damageSources().mobAttack(this), dmg);   // (first, so its knockback doesn't undo the slam)
             p.stopFallFlying();
@@ -352,7 +353,7 @@ public class KenjakuEntity extends CurseEntity {
             return;
         }
         if (emptySince == 0 && getTarget() != null && now >= gravityReady && getTarget().distanceToSqr(this) <= sq(ServerConfig.get(ServerConfig.KENJAKU_GRAVITY_RANGE, 10))) {
-            gravity(sl);
+            gravity(sl, players);
             gravityReady = now + Math.round(ServerConfig.get(ServerConfig.KENJAKU_GRAVITY_COOLDOWN, 30) * 20);
         }
         if (emptySince == 0 && getTarget() != null && now >= uzumakiReady && getHealth() < getMaxHealth() * ServerConfig.get(ServerConfig.KENJAKU_UZUMAKI_HEALTH, 0.3)

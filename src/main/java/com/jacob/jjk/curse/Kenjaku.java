@@ -212,7 +212,8 @@ public final class Kenjaku {
 
     @SubscribeEvent
     public static void onTarget(LivingChangeTargetEvent event) {
-        if (!(event.getEntity() instanceof CurseEntity c) || c.isServant() || !(event.getNewAboutToBeSetTarget() instanceof ServerPlayer p)) return;
+        if (!(event.getEntity() instanceof CurseEntity c) || c.isServant() || c instanceof KenjakuEntity ||   // (he is no curse: he knows exactly where you are)
+                !(event.getNewAboutToBeSetTarget() instanceof ServerPlayer p)) return;
         if (!BossRewards.carrying(p, BossRewards.KENJAKUS_STITCH) || c.getLastHurtByMob() == p) return;
         double r = ServerConfig.get(ServerConfig.KENJAKU_STITCH_RANGE, 8);
         if (c.distanceToSqr(p) > r * r) event.setCanceled(true);

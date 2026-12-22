@@ -657,7 +657,7 @@ public final class AdditionsChecks {
 
         // Gravity and Maximum: Uzumaki
         p.moveTo(4.5, 201, 0.5, 0, 0);
-        int pinned = k.gravity(level);
+        int pinned = k.gravity(level, players);
         check("Gravity pins a player in range to the ground", pinned >= 1 && p.getDeltaMovement().y < -1 && p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "pinned " + pinned + ", dy " + p.getDeltaMovement().y);
         p.setHealth(p.getMaxHealth());
         for (long t = t1 + 90 * 20; copiesOf(level, k).size() < 2 && t < t1 + 200 * 20; t++) k.tickFight(level, t, players);
@@ -697,7 +697,9 @@ public final class AdditionsChecks {
         var low = fake(level, "kenjaku_grade4");
         check("Grade 3 and 4 players are never hunted", com.jacob.jjk.curse.Kenjaku.hunt(level, List.of(low), level.random, 1.0) == null, "");
         var hunter = com.jacob.jjk.curse.Kenjaku.hunt(level, players, level.random, 1.0);
-        check("a Grade 2+ player can be hunted at night: he comes revealed, after them", hunter != null && !hunter.disguised() && hunter.hunter && hunter.getTarget() == p, "");
+        check("a Grade 2+ player can be hunted at night: he comes revealed, after them", hunter != null && !hunter.disguised() && hunter.hunter && hunter.getTarget() == p,
+                "spawned " + (hunter != null) + ", alive count " + com.jacob.jjk.curse.Kenjaku.aliveCount(level.getServer()) + ", grade " + com.jacob.jjk.sorcery.Sorcery.data(p).grade()
+                        + (hunter == null ? "" : ", disguised " + hunter.disguised() + ", target " + hunter.getTarget()));
         if (hunter != null) {
             long day = level.getDayTime();
             level.setDayTime(1000);
