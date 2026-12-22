@@ -14,7 +14,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.BooleanValue DOMAIN_CUTSCENES;
     public static final ModConfigSpec.DoubleValue CURSE_HEALTH_MULT, CURSE_DAMAGE_MULT, SPECIAL_MIN_HEALTH, GRADE_XP_MULT, KILL_XP_MULT;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
-    public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE;
+    public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends Double>> Q_VANILLA, Q_JJK, Q_BOSS, Q_MIN, Q_MAX;
     public static final java.util.List<ModConfigSpec.ConfigValue<java.util.List<? extends Double>>> Q_CURSE = new java.util.ArrayList<>();
@@ -63,6 +63,9 @@ public final class ServerConfig {
                 .defineInRange("cursedItemRate", 0.5, 0.0, 1.0);
         FINGER_OTHER_CHEST_RATE = b.comment("Chance a Sukuna Finger in a chest that isn't one of this mod's own structure chests actually stays.")
                 .defineInRange("fingerOtherChestRate", 0.1, 0.0, 1.0);
+        FINGER_KILL_RATE = b.comment("Multiplier on every finger chance from a kill: curses, Special Grade bosses and ordinary mobs (Wither, Dragon, Warden...).",
+                "The Finger Bearer's own guaranteed finger is not affected.")
+                .defineInRange("fingerKillRate", 0.1, 0.0, 1.0);
         Q_VANILLA = weights(b, "vanillaChestGradeWeights", "Grade weights for cursed weapons found in any chest that isn't this mod's own.", 40, 30, 18, 9, 3);
         Q_JJK = weights(b, "jjkChestGradeWeights", "Grade weights for cursed weapons in this mod's structure chests.", 20, 30, 28, 16, 6);
         String[] names = {"grade4", "grade3", "grade2", "grade1", "special"};

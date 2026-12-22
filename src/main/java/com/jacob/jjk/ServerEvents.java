@@ -209,7 +209,7 @@ public final class ServerEvents {
         else if (type == EntityType.ELDER_GUARDIAN) chance = 0.5f;
         else chance = Math.min(0.05f, 0.005f + victim.getMaxHealth() * 0.0005f);
 
-        if (p.getRandom().nextFloat() < chance) {
+        if (p.getRandom().nextFloat() < chance * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_KILL_RATE, 0.1)) {   // JJK Additions
             // The dragon dies mid-air over the void, so drop its finger at the player instead.
             Entity at = type == EntityType.ENDER_DRAGON ? p : victim;
             victim.level().addFreshEntity(new ItemEntity(victim.level(), at.getX(), at.getY() + 0.5, at.getZ(),

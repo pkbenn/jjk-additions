@@ -156,7 +156,7 @@ public final class BossRewards {
                     com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.BOSS_MIN_GRADE, 2), r);   // JJK Additions
             loot.add(relic);
         }
-        if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE)   // (those two drop fingers of their own)
+        if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_KILL_RATE, 0.1))   // (those two drop fingers of their own)
             loot.add(new ItemStack(ModItems.SUKUNA_FINGER.get()));
         if (first) {
             loot.add(new ItemStack(boon.trophy().get()));
