@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BTB",
+    "TCT",
+    "BTB"
+  ],
+  "key": {
+    "B": {
+      "item": "jjk:curse_bone"
+    },
+    "C": {
+      "item": "jjk:calamity_core"
+    },
+    "T": {
+      "item": "minecraft:cod"
+    }
+  },
+  "result": {
+    "id": "jjk:talisman_quake_catfish",
+    "count": 1
+  }
+}
