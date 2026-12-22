@@ -3,6 +3,7 @@ package com.jacob.jjk;
 import com.jacob.jjk.curse.CurseEntity;
 import com.jacob.jjk.curse.CurseScaling;
 import com.jacob.jjk.curse.CurseType;
+import com.jacob.jjk.protect.JoinProtection;
 import com.jacob.jjk.registry.ModEntities;
 import com.jacob.jjk.sorcery.Grades;
 import com.jacob.jjk.sorcery.JjkDamage;
@@ -43,6 +44,7 @@ public final class AdditionsChecks {
         try {
             phase1(server.overworld());
             phase2(server.overworld());
+            phase3(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);
             fail++;
@@ -241,6 +243,92 @@ public final class AdditionsChecks {
         for (var h : net.minecraft.core.registries.BuiltInRegistries.ITEM.getTagOrEmpty(com.jacob.jjk.tool.Quality.CURSED_OBJECTS))
             if (com.jacob.jjk.tool.Quality.gradeable(new net.minecraft.world.item.ItemStack(h))) graded.add(h.unwrapKey().get().location().getPath());
         LOG.info("TABLE weapons that get a grade: {}", graded);
+    }
+
+    static net.neoforged.neoforge.common.util.FakePlayer fake(ServerLevel level, String name) {
+        var p = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), name));
+        p.moveTo(10.5, 201, 8.5, 0, 0);
+        return p;
+    }
+
+    static void phase3(ServerLevel level) {
+        long now = level.getServer().getTickCount();
+        var p = fake(level, "jp_loader");
+
+        JoinProtection.login(p, now);
+        check("protected right after login", JoinProtection.isProtected(p, now), "");
+        JoinProtection.tick(p, now + 299);
+        boolean at299 = JoinProtection.isProtected(p, now + 299);
+        JoinProtection.tick(p, now + 300);
+        check("a client that never says it loaded loses protection at 15 s", at299 && !JoinProtection.isProtected(p, now + 300),
+                "14.95 s: " + at299 + ", 15 s: " + JoinProtection.isProtected(p, now + 300));
+        JoinProtection.login(p, now);
+        JoinProtection.loaded(p, now + 40);
+        check("loaded at 2 s: protection ends 1 s later", JoinProtection.isProtected(p, now + 59) && !JoinProtection.isProtected(p, now + 60), "");
+        JoinProtection.login(p, now);
+        p.moveTo(12.0, 201, 8.5, 0, 0);
+        JoinProtection.tick(p, now + 1);
+        check("moving more than a block sideways ends it", !JoinProtection.isProtected(p, now + 1), "");
+        p.moveTo(10.5, 201, 8.5, 0, 0);
+
+        // A protected player deals nothing, directly or through a summon, and curses won't target them
+        JoinProtection.login(p, now);
+        Pig pig = spawn(level, EntityType.PIG, 12.5);
+        pig.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+        pig.setHealth(1000);
+        CurseEntity servant = spawn(level, ModEntities.type(CurseType.GLUTTON), 14.5);
+        servant.serve(p);
+        CurseEntity wild = spawn(level, ModEntities.type(CurseType.LURKER), 16.5);
+        pig.hurt(level.damageSources().playerAttack(p), 5);
+        pig.invulnerableTime = 0;
+        pig.hurt(level.damageSources().mobAttack(servant), 5);
+        pig.invulnerableTime = 0;
+        float dealt = 1000 - pig.getHealth();
+        wild.setTarget(p);
+        boolean aggro = wild.getTarget() == p;
+        check("a protected player deals 0 damage (hand and summon)", dealt == 0, "dealt " + dealt);
+        check("a protected player draws no aggro", !aggro, "target " + wild.getTarget());
+        check("a protected player takes no damage, but the void still hurts",
+                JoinProtection.blocks(p, level.damageSources().mobAttack(wild)) && !JoinProtection.blocks(p, level.damageSources().fellOutOfWorld()), "");
+        JoinProtection.end(p);
+        pig.hurt(level.damageSources().playerAttack(p), 5);
+        pig.invulnerableTime = 0;
+        pig.hurt(level.damageSources().mobAttack(servant), 5);
+        wild.setTarget(p);
+        check("...and once it ends they deal damage and draw aggro again", pig.getHealth() < 1000 && wild.getTarget() == p,
+                "dealt " + (1000 - pig.getHealth()) + ", target " + wild.getTarget());
+        pig.discard();
+        servant.discard();
+        wild.discard();
+
+        // Logging out mid-boss-fight: no protection on the rejoin
+        var q = fake(level, "jp_relog");
+        CurseEntity boss = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 18.5);
+        boss.invulnerableTime = 0;
+        boss.hurt(level.damageSources().playerAttack(q), 4);
+        check("hitting a Special Grade combat-tags the player", JoinProtection.isTagged(q), "boss hp " + boss.getHealth() + "/" + boss.getMaxHealth());
+        JoinProtection.logout(q);
+        JoinProtection.login(q, now);
+        check("logging out mid-boss-fight and rejoining gives no protection", !JoinProtection.isProtected(q, now), "");
+        boss.discard();
+        var r = fake(level, "jp_calm");
+        JoinProtection.logout(r);
+        JoinProtection.login(r, now);
+        check("...while an untagged rejoin is protected", JoinProtection.isProtected(r, now), "");
+        JoinProtection.end(r);
+
+        // Sure-hit: on at 5 s and not before; skipped for a player still under join protection
+        Pig victim = spawn(level, EntityType.PIG, 20.5);
+        int delay = com.jacob.jjk.domain.Domains.sureHitTicks();
+        check("domain sure-hit starts at 5 s and not before", delay == 100
+                        && !com.jacob.jjk.domain.Domains.sureHitOn(delay - 1, victim) && com.jacob.jjk.domain.Domains.sureHitOn(delay, victim),
+                "delay " + delay + " ticks");
+        victim.discard();
+        JoinProtection.login(p, level.getServer().getTickCount());
+        boolean skipped = !com.jacob.jjk.domain.Domains.sureHitOn(400, p);
+        JoinProtection.end(p);
+        check("a player who joins inside an active domain isn't hit until their protection ends",
+                skipped && com.jacob.jjk.domain.Domains.sureHitOn(400, p), "");
     }
 
     private AdditionsChecks() {}

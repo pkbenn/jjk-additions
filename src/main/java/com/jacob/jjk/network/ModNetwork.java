@@ -14,6 +14,7 @@ public final class ModNetwork {
         registrar.playToClient(QteControlPayload.TYPE, QteControlPayload.STREAM_CODEC, QteControlPayload::handle);
         registrar.playToServer(QtePayload.TYPE, QtePayload.STREAM_CODEC, QtePayload::handle);
         registrar.playToServer(ToolPayload.TYPE, ToolPayload.STREAM_CODEC, ToolPayload::handle);
+        registrar.playToServer(com.jacob.jjk.protect.JoinProtection.LoadedPayload.TYPE, com.jacob.jjk.protect.JoinProtection.LoadedPayload.STREAM_CODEC, com.jacob.jjk.protect.JoinProtection.LoadedPayload::handle);
         registrar.playToServer(TechniquePayload.TYPE, TechniquePayload.STREAM_CODEC, TechniquePayload::handle);
     }
 

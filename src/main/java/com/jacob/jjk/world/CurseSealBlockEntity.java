@@ -69,7 +69,7 @@ public class CurseSealBlockEntity extends BlockEntity {
                 sl.sendParticles(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 1, 0.2, 0.3, 0.2, 0.01);
             be.ambience(sl, pos);
             AABB near = new AABB(pos).inflate(be.kind.wakeRadius);
-            for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, near, p -> !p.isSpectator() && !p.isCreative())) {
+            for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, near, p -> !p.isSpectator() && !p.isCreative() && !com.jacob.jjk.protect.JoinProtection.isProtected(p))) {
                 be.wake(sl, p);
                 return;
             }

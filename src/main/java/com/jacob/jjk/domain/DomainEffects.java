@@ -60,7 +60,7 @@ public final class DomainEffects {
     }
 
     static void apply(Domains.Active a, LivingEntity owner, LivingEntity v) {
-        int t = a.age() - Domains.LANDING;
+        int t = a.age() - Domains.sureHitTicks();   // JJK Additions: timed from when the sure-hit starts
         if (ally(owner, v) || immune(v)) return;
         long now = v.level().getGameTime();
         STRUCK.put(v.getUUID(), now + 5);

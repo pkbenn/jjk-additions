@@ -14,6 +14,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.BooleanValue DOMAIN_CUTSCENES;
     public static final ModConfigSpec.DoubleValue CURSE_HEALTH_MULT, CURSE_DAMAGE_MULT, SPECIAL_MIN_HEALTH, GRADE_XP_MULT, KILL_XP_MULT;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
+    public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY;
     public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE,
             FINGER_HEALTH, FINGER_DAMAGE, FINGER_ENERGY, FINGER_XP;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
@@ -87,6 +88,20 @@ public final class ServerConfig {
                 .defineInRange("bossMinGrade", 2, 0, 4);
         Q_MIN = weights(b, "gradeDamageMin", "Lowest attack damage multiplier (on the weapon's listed damage) at each grade.", 0.60, 0.75, 0.90, 1.05, 1.50);
         Q_MAX = weights(b, "gradeDamageMax", "Highest attack damage multiplier at each grade. The item's quality roll picks a point between min and max.", 0.75, 0.90, 1.05, 1.20, 1.80);
+        b.pop();
+        b.comment("JJK Additions join protection and the domain sure-hit delay.").push("protection");
+        JOIN_PROTECTION_CAP = b.comment("Longest a player is protected after logging in, in seconds, even if their client never reports it has loaded.")
+                .defineInRange("joinProtectionCapSeconds", 15.0, 0.0, 120.0);
+        JOIN_LOADED_GRACE = b.comment("Protection lasts this many seconds after the client reports it has finished loading.")
+                .defineInRange("loadedGraceSeconds", 1.0, 0.0, 30.0);
+        JOIN_MOVE_BLOCKS = b.comment("Moving more than this many blocks sideways ends protection.")
+                .defineInRange("joinMoveBlocks", 1.0, 0.0, 16.0);
+        COMBAT_TAG_SECONDS = b.comment("Trading damage with a Special Grade tags a player for this many seconds.")
+                .defineInRange("combatTagSeconds", 30.0, 0.0, 600.0);
+        RELOG_NO_PROTECT_MINUTES = b.comment("Logging out while tagged: no join protection on a rejoin within this many minutes.")
+                .defineInRange("relogNoProtectMinutes", 5.0, 0.0, 120.0);
+        SURE_HIT_DELAY = b.comment("Seconds after a domain closes before its sure-hit starts (canon: 0). Applies to every domain: curse, boss and player.")
+                .defineInRange("sureHitDelaySeconds", 5.0, 0.0, 30.0);
         b.pop();
         SPEC = b.build();
     }

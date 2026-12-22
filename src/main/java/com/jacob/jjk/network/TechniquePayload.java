@@ -22,7 +22,10 @@ public record TechniquePayload(int technique) implements CustomPacketPayload {
 
     public static void handle(TechniquePayload payload, IPayloadContext context) {
         context.enqueueWork(() -> {
-            if (context.player() instanceof ServerPlayer p) Sorcery.tryUse(p, payload.technique());
+            if (context.player() instanceof ServerPlayer p) {
+                com.jacob.jjk.protect.JoinProtection.end(p);   // using a technique ends join protection
+                Sorcery.tryUse(p, payload.technique());
+            }
         });
     }
 }

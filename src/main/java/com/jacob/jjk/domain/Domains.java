@@ -159,13 +159,37 @@ public final class Domains {
         return null;
     }
 
+    /** JJK Additions: ticks after the barrier closes before the sure-hit starts (server config, 5 s by default). */
+    public static int sureHitTicks() {
+        return (int) Math.round(com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.SURE_HIT_DELAY, 5) * 20);
+    }
+
+    /** Is the sure-hit on for this victim yet? Not before the delay, and never on a player still under join protection. */
+    public static boolean sureHitOn(int age, Entity victim) {
+        return age >= sureHitTicks() && !com.jacob.jjk.protect.JoinProtection.isProtected(victim);
+    }
+
+    /** The sure-hit countdown, once a second: on the action bar, with a rising chime. */
+    static void countdown(Active a, java.util.Collection<ServerPlayer> to) {
+        int age = a.age(), delay = sureHitTicks();
+        if (age > delay || (delay - age) % 20 != 0) return;
+        int left = (delay - age) / 20;
+        for (ServerPlayer sp : to) {
+            sp.displayClientMessage(left > 0
+                    ? Component.literal("Sure-hit in " + left).withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
+                    : Component.literal("Sure-hit!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
+            sp.playNotifySound(left > 0 ? net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value() : net.minecraft.sounds.SoundEvents.BELL_BLOCK,
+                    net.minecraft.sounds.SoundSource.HOSTILE, 1f, left > 0 ? 0.6f + 0.1f * (5 - Math.min(5, left)) : 0.5f);
+        }
+    }
+
     /** Is this an attack from the caster of a domain that has the victim under its sure-hit (caught inside it, or in reach of an open one)? */
     public static boolean sureHit(LivingEntity victim, Entity attacker) {
         if (attacker == null) return false;
         Active held = holding(victim);
-        if (held != null && held.owner.equals(attacker.getUUID())) return true;
+        if (held != null && held.owner.equals(attacker.getUUID())) return sureHitOn(held.age(), victim);
         Active o = owned(attacker);
-        return o != null && o.open && victim.level() == o.origin && victim.position().distanceTo(o.center) <= o.radius && o.age() >= LANDING;
+        return o != null && o.open && victim.level() == o.origin && victim.position().distanceTo(o.center) <= o.radius && sureHitOn(o.age(), victim);
     }
 
     public static boolean casting(Entity e) {
@@ -608,12 +632,16 @@ public final class Domains {
                 return;
             }
         }
+        List<ServerPlayer> inDomain = new ArrayList<>();
+        for (Captured r : a.captured.values()) if (r.player && arena.getEntity(r.id) instanceof ServerPlayer sp) inDomain.add(sp);
+        if (owner instanceof ServerPlayer osp && !inDomain.contains(osp)) inDomain.add(osp);
+        countdown(a, inDomain);
         boolean pressing = false;
         for (Captured r : a.captured.values()) {
             Entity e = arena.getEntity(r.id);
             if (!(e instanceof LivingEntity l) || !l.isAlive() || e == owner) continue;
             if (l.position().distanceTo(ac) > LEASH) l.teleportTo(ac.x, ac.y, ac.z);
-            if (a.age() >= LANDING) DomainEffects.apply(a, owner, l);
+            if (sureHitOn(a.age(), l)) DomainEffects.apply(a, owner, l);
             pressing |= pressed(owner, l);
         }
         press(a, owner, pressing);
@@ -676,12 +704,13 @@ public final class Domains {
             if (owner instanceof ServerPlayer osp) DomainEffects.caster(a, osp, Sorcery.data(osp));
             else DomainEffects.curseCaster(a, owner);
         }
+        countdown(a, a.origin.getPlayers(o -> o.position().distanceTo(a.center) <= a.radius));
         boolean pressing = false;
         for (LivingEntity l : a.origin.getEntitiesOfClass(LivingEntity.class, new AABB(a.center, a.center).inflate(a.radius),
                 e -> e != owner && e.isAlive() && e.position().distanceTo(a.center) <= a.radius)) {
             if (l instanceof Player pl && (pl.isSpectator() || pl.isCreative())) continue;
             if (holding(l) != null) continue;
-            if (a.age() >= LANDING) DomainEffects.apply(a, owner, l);
+            if (sureHitOn(a.age(), l)) DomainEffects.apply(a, owner, l);
             pressing |= pressed(owner, l);
         }
         press(a, owner, pressing);
