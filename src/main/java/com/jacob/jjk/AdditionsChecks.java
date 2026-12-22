@@ -169,6 +169,11 @@ public final class AdditionsChecks {
     }
 
     static void phase2(ServerLevel level) {
+        float ce = com.jacob.jjk.sorcery.Grades.maxEnergy(0, 1) - com.jacob.jjk.sorcery.Grades.maxEnergy(0, 0);
+        check("each finger doubled: +2 HP, +1 melee, +40 CE, 40 XP",
+                com.jacob.jjk.sorcery.Sorcery.fingerHealth() == 2 && com.jacob.jjk.sorcery.Sorcery.fingerDamage() == 1 && ce == 40
+                        && com.jacob.jjk.config.ServerConfig.FINGER_XP.get() == 40,
+                "hp " + com.jacob.jjk.sorcery.Sorcery.fingerHealth() + ", melee " + com.jacob.jjk.sorcery.Sorcery.fingerDamage() + ", ce " + ce);
         var cfg = com.jacob.jjk.config.ServerConfig.class;
         var rate = com.jacob.jjk.config.ServerConfig.CURSED_ITEM_RATE;
         var finger = com.jacob.jjk.config.ServerConfig.FINGER_OTHER_CHEST_RATE;

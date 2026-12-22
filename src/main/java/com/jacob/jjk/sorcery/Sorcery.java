@@ -121,12 +121,12 @@ public final class Sorcery {
         AttributeInstance dmg = p.getAttribute(Attributes.ATTACK_DAMAGE);
         if (dmg != null) {
             dmg.removeModifier(DAMAGE_MOD);
-            dmg.addPermanentModifier(new AttributeModifier(DAMAGE_MOD, d.fingers * 0.5 + d.grade() * 0.5 + HeavenlyBody.bonusDamage(d), AttributeModifier.Operation.ADD_VALUE));
+            dmg.addPermanentModifier(new AttributeModifier(DAMAGE_MOD, d.fingers * fingerDamage() + d.grade() * 0.5 + HeavenlyBody.bonusDamage(d), AttributeModifier.Operation.ADD_VALUE));
         }
         AttributeInstance hp = p.getAttribute(Attributes.MAX_HEALTH);
         if (hp != null) {
             hp.removeModifier(HEALTH_MOD);
-            hp.addPermanentModifier(new AttributeModifier(HEALTH_MOD, d.fingers + d.grade() * (double) Grades.HEALTH_PER_GRADE + HeavenlyBody.bonusHealth(d) + com.jacob.jjk.curse.BossRewards.bonusHealth(d), AttributeModifier.Operation.ADD_VALUE));
+            hp.addPermanentModifier(new AttributeModifier(HEALTH_MOD, d.fingers * fingerHealth() + d.grade() * (double) Grades.HEALTH_PER_GRADE + HeavenlyBody.bonusHealth(d) + com.jacob.jjk.curse.BossRewards.bonusHealth(d), AttributeModifier.Operation.ADD_VALUE));
             if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
         }
         HeavenlyBody.applyAttributes(p, d);
@@ -135,13 +135,16 @@ public final class Sorcery {
 
     /** A finger is power (CE, health, damage), not a shortcut through the grades: 20 of them are worth about 400 XP. */
     public static final int FINGER_XP = 20;
+    // JJK Additions: per-finger bonuses come from the server config (doubled by default).
+    public static double fingerHealth() { return com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_HEALTH, 2); }
+    public static double fingerDamage() { return com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_DAMAGE, 1); }
     /** One charged Divergent Fist in ten becomes a Black Flash. */
     public static final float BLACK_FLASH_CHANCE = 0.10f;
 
     public static void eatFinger(ServerPlayer p, SorcererData d) {
         d.fingers++;
         applyAttributes(p, d);
-        addXp(p, d, FINGER_XP);
+        addXp(p, d, (int) Math.round(com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_XP, 40)));
         d.energy = d.maxEnergy();
         playSound(p, com.jacob.jjk.registry.ModSounds.FINGER_EAT.get(), 1f, 1f);
         Fx.on(p, FxType.FINGER_EAT);

@@ -2307,7 +2307,7 @@ public final class SelfTest {
             case 2498 -> {   // ============================================================ health per grade, cursed armour
                 var pd = Sorcery.data(player);
                 Sorcery.applyAttributes(player, pd);
-                float expect = 20 + Grades.HEALTH_PER_GRADE * pd.grade() + pd.fingers + (float) com.jacob.jjk.sorcery.HeavenlyBody.bonusHealth(pd);
+                float expect = 20 + Grades.HEALTH_PER_GRADE * pd.grade() + pd.fingers * (float) com.jacob.jjk.sorcery.Sorcery.fingerHealth() + (float) com.jacob.jjk.sorcery.HeavenlyBody.bonusHealth(pd);
                 check("max health: 20 + 3.5 hearts per grade (+ fingers)", Math.abs(player.getMaxHealth() - expect) < 0.01f, player.getMaxHealth() + " vs " + expect);
                 var A = com.jacob.jjk.armor.CursedArmor.class;
                 var EQ = new net.minecraft.world.entity.EquipmentSlot[]{net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,

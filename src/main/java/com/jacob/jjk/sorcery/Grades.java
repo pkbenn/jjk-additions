@@ -43,7 +43,7 @@ public final class Grades {
     public static final int HEALTH_PER_GRADE = 7;
 
     public static float maxEnergy(int grade, int fingers) {
-        return 100 + grade * 50 + fingers * 20;
+        return 100 + grade * 50 + fingers * (float) com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_ENERGY, 40);
     }
 
     /** Cursed energy regenerated per second. */
