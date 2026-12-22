@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:end_sanctum",
+      "weight": 4
+    },
+    {
+      "structure": "jjk:end_womb",
+      "weight": 3
+    },
+    {
+      "structure": "jjk:end_chapel",
+      "weight": 1
+    },
+    {
+      "structure": "jjk:end_gate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 734152
+  }
+}

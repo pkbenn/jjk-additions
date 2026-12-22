@@ -1,0 +1,9 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "sanctum",
+  "place": "nether",
+  "biomes": "#jjk:has_structure/boss_arena_nether",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

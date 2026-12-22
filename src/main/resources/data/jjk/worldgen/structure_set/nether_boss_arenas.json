@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:nether_sanctum",
+      "weight": 4
+    },
+    {
+      "structure": "jjk:nether_womb",
+      "weight": 3
+    },
+    {
+      "structure": "jjk:nether_chapel",
+      "weight": 1
+    },
+    {
+      "structure": "jjk:nether_gate",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 734151
+  }
+}

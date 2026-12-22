@@ -1,0 +1,9 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "womb",
+  "place": "end",
+  "biomes": "#jjk:has_structure/boss_arena_end",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
