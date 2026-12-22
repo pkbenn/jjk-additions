@@ -16,8 +16,7 @@ public final class CurseClient {
             if (t == CurseType.KENJAKU) continue;   // JJK Additions: a player model, not a GeckoLib one
             event.registerEntityRenderer(ModEntities.type(t), ctx -> new CurseGeoRenderer<>(ctx, t));
         }
-        event.registerEntityRenderer(ModEntities.CURSES.get(CurseType.KENJAKU).get(),
-                ctx -> new KenjakuRenderer(ctx));
+        event.registerEntityRenderer(ModEntities.<com.jacob.jjk.curse.KenjakuEntity>type(CurseType.KENJAKU), KenjakuRenderer::new);
     }
 
     private CurseClient() {}
