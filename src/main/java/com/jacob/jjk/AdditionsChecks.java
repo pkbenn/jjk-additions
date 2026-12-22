@@ -13,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -45,6 +47,7 @@ public final class AdditionsChecks {
             phase1(server.overworld());
             phase2(server.overworld());
             phase3(server.overworld());
+            phase4(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);
             fail++;
@@ -339,6 +342,118 @@ public final class AdditionsChecks {
         JoinProtection.end(p);
         check("a player who joins inside an active domain isn't hit until their protection ends",
                 skipped && com.jacob.jjk.domain.Domains.sureHitOn(400, p), "");
+    }
+
+    static float hp(LivingEntity e) {
+        return e.getHealth();
+    }
+
+    static void phase4(ServerLevel level) {
+        long now = level.getGameTime();
+        var arena = new net.minecraft.world.phys.AABB(16, 190, 0, 28, 215, 16);
+        CurseEntity boss = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 22.5);
+        check("a Special Grade gets a leash where it appears", com.jacob.jjk.curse.BossArena.natural(boss), "");
+        com.jacob.jjk.curse.BossArena.setArena(boss, arena, boss.position());
+        var p = fake(level, "arena_in");
+        p.moveTo(24.5, 201, 8.5, 0, 0);
+        var q = fake(level, "arena_out");
+        q.moveTo(30.5, 201, 8.5, 0, 0);
+        List<net.minecraft.server.level.ServerPlayer> players = List.of(p, q);
+
+        // regen only once nobody has fought it for 12 s
+        boss.setHealth(boss.getMaxHealth() / 2);
+        boss.invulnerableTime = 0;
+        boss.hurt(level.damageSources().playerAttack(p), 4);
+        float h0 = hp(boss);
+        com.jacob.jjk.curse.BossArena.tick(boss, now + 11 * 20, players);
+        float h11 = hp(boss);
+        com.jacob.jjk.curse.BossArena.tick(boss, now + 12 * 20, players);
+        float h12 = hp(boss);
+        check("boss health rises only once nobody has fought it for 12 s", h11 == h0 && h12 > h11, h0 + " -> 11 s: " + h11 + " -> 12 s: " + h12);
+
+        // an iron golem's hits don't hold it in combat
+        CurseEntity b2 = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 18.5);
+        com.jacob.jjk.curse.BossArena.setArena(b2, arena, b2.position());
+        b2.setHealth(b2.getMaxHealth() / 2);
+        var golem = spawn(level, EntityType.IRON_GOLEM, 19.5);
+        b2.invulnerableTime = 0;
+        b2.hurt(level.damageSources().mobAttack(golem), 6);
+        float g0 = hp(b2);
+        com.jacob.jjk.curse.BossArena.tick(b2, level.getGameTime(), players);
+        check("an iron golem fighting the boss does not stop regen", !com.jacob.jjk.curse.BossArena.inCombat(b2, level.getGameTime()) && hp(b2) > g0,
+                g0 + " -> " + hp(b2));
+        golem.discard();
+        b2.discard();
+
+        // arrows from outside the box do nothing; from inside they land
+        var arrow = EntityType.ARROW.create(level);
+        arrow.setOwner(q);
+        boss.invulnerableTime = 0;
+        float a0 = hp(boss);
+        boss.hurt(level.damageSources().arrow(arrow, q), 8);
+        float outside = a0 - hp(boss);
+        arrow.setOwner(p);
+        boss.invulnerableTime = 0;
+        float a1 = hp(boss);
+        boss.hurt(level.damageSources().arrow(arrow, p), 8);
+        float inside = a1 - hp(boss);
+        check("arrows from outside the arena do 0 (from inside they hit)", outside == 0 && inside > 0, "outside " + outside + ", inside " + inside);
+        check("damage from outside doesn't make you a participant", !com.jacob.jjk.sorcery.JjkDamage.dealt(boss).containsKey(q.getUUID()), "");
+
+        // hazards
+        float z0 = hp(boss);
+        for (var src : List.of(level.damageSources().lava(), level.damageSources().inWall(), level.damageSources().fall(), level.damageSources().drown(),
+                level.damageSources().cactus(), level.damageSources().onFire())) {
+            boss.invulnerableTime = 0;
+            boss.hurt(src, 10);
+        }
+        check("lava, suffocation, fall, drowning, cactus and fire do nothing to a Special Grade", hp(boss) == z0, z0 + " -> " + hp(boss));
+        var boat = EntityType.BOAT.create(level);
+        boat.moveTo(22.5, 201, 12.5);
+        level.addFreshEntity(boat);
+        boss.startRiding(boat, true);
+        check("a Special Grade can't be put in a boat", boss.getVehicle() == null, "");
+        boat.discard();
+        check("Special Grades have high knockback resistance", boss.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE) >= 0.8,
+                "" + boss.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+
+        // knocked out of its arena: it comes back
+        boss.teleportTo(30.5, 201, 4.5);
+        com.jacob.jjk.curse.BossArena.tick(boss, level.getGameTime(), players);
+        check("a boss knocked out of its arena returns", com.jacob.jjk.curse.BossArena.inside(boss, boss.position()), "at " + boss.blockPosition());
+
+        // a player up a 3-block pillar it can't reach gets pulled down after 6 s
+        for (int y = 201; y <= 203; y++) level.setBlock(new BlockPos(26, y, 8), Blocks.STONE.defaultBlockState(), 3);
+        p.moveTo(26.5, 204, 8.5, 0, 0);
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        boss.setTarget(null);
+        long t0 = level.getGameTime() + 1000;
+        com.jacob.jjk.curse.BossArena.tick(boss, t0 - 20, players);   // picks its target (the player on the pillar)
+        com.jacob.jjk.curse.BossArena.tick(boss, t0, players);
+        boolean early = p.getDeltaMovement().lengthSqr() > 0;
+        com.jacob.jjk.curse.BossArena.tick(boss, t0 + 6 * 20, players);
+        var v = p.getDeltaMovement();
+        check("a 3-block pillar gives no free damage: after 6 s the boss pulls its target in", !early && v.x < 0 && v.y > 0, "pull " + v);
+        for (int y = 201; y <= 203; y++) level.setBlock(new BlockPos(26, y, 8), Blocks.AIR.defaultBlockState(), 3);
+        boss.discard();
+
+        // each Special Grade gives its signature reward once per participant
+        java.util.List<String> got = new java.util.ArrayList<>();
+        boolean once = true;
+        for (CurseType t : CurseType.values()) {
+            if (!com.jacob.jjk.curse.BossRewards.isBoss(t)) continue;
+            var fighter = fake(level, "reward_" + t.id);
+            CurseEntity b = spawn(level, ModEntities.type(t), 22.5);
+            com.jacob.jjk.curse.BossRewards.reward(t, b, fighter);
+            com.jacob.jjk.curse.BossRewards.reward(t, b, fighter);
+            int trophies = 0;
+            for (var stack : fighter.getInventory().items)
+                if (stack.getItem() instanceof com.jacob.jjk.curse.BossRewards.Trophy) trophies += stack.getCount();
+            once &= trophies == 1;
+            got.add(t.displayName + "=" + trophies);
+            b.discard();
+        }
+        check("each Special Grade's signature reward drops once per participant (two kills each)", once, got.toString());
     }
 
     private AdditionsChecks() {}

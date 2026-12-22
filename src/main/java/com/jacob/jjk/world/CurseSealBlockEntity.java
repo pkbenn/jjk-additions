@@ -157,6 +157,8 @@ public class CurseSealBlockEntity extends BlockEntity {
             Vec3 at = c.add(Math.cos(a) * rad, 0, Math.sin(a) * rad);
             Entity e = spawn(sl, t, at);
             if (e != null) held.add(e.getUUID());
+            if (boss && e instanceof CurseEntity ce)   // JJK Additions: the site is its arena
+                com.jacob.jjk.curse.BossArena.setArena(ce, arena(sl), e.position());
         }
         sl.playSound(null, c.x, c.y, c.z, ModSounds.SEAL_BREAK.get(), SoundSource.HOSTILE, 3f, 1f);
         sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.x, c.y + 0.6, c.z, 40, 0.4, 0.6, 0.4, 0.08);
@@ -172,6 +174,18 @@ public class CurseSealBlockEntity extends BlockEntity {
             Sorcery.title(p, Component.literal(kind == SiteKind.SANCTUM || kind == SiteKind.WOMB || kind == SiteKind.CHAPEL ? "SEAL BROKEN" : "").withStyle(ChatFormatting.DARK_RED),
                     Component.literal(what).withStyle(ChatFormatting.GRAY));
         setChanged();
+    }
+
+    /** JJK Additions: the site's own box (from the structure it's part of), a little wider; centred on the seal if it isn't in one. */
+    public AABB arena(ServerLevel sl) {
+        var sm = sl.structureManager();
+        for (var s : sm.getAllStructuresAt(worldPosition).keySet()) {
+            var start = sm.getStructureAt(worldPosition, s);
+            if (start.isValid() && start.getBoundingBox().isInside(worldPosition)) return AABB.of(start.getBoundingBox()).inflate(2, 0, 2).expandTowards(0, 6, 0);
+        }
+        int r = kind.half * 2;
+        return new AABB(worldPosition.getX() - r, worldPosition.getY() + kind.below, worldPosition.getZ() - r,
+                worldPosition.getX() + r + 1, worldPosition.getY() + kind.above + 6, worldPosition.getZ() + r + 1);
     }
 
     static Entity spawn(ServerLevel sl, CurseType t, Vec3 at) {

@@ -15,6 +15,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue CURSE_HEALTH_MULT, CURSE_DAMAGE_MULT, SPECIAL_MIN_HEALTH, GRADE_XP_MULT, KILL_XP_MULT;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
     public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY, DOMAIN_EXTRA;
+    public static final ModConfigSpec.DoubleValue BOSS_COMBAT_ARENA, BOSS_COMBAT_NATURAL, BOSS_REGEN_PERCENT, BOSS_LEASH, BOSS_RETARGET_SECONDS, BOSS_KNOCKBACK_RESISTANCE, BOSS_SUMMON_OWNER_RANGE;
     public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE,
             FINGER_HEALTH, FINGER_DAMAGE, FINGER_ENERGY, FINGER_XP;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
@@ -104,6 +105,22 @@ public final class ServerConfig {
                 .defineInRange("sureHitDelaySeconds", 5.0, 0.0, 30.0);
         DOMAIN_EXTRA = b.comment("Seconds added to every domain's length (JJK's base is 20 s, so 25 s by default; mastery still adds on top).")
                 .defineInRange("domainExtraSeconds", 5.0, 0.0, 60.0);
+        b.pop();
+        b.comment("JJK Additions Special Grade arenas, leashes and regen.").push("bosses");
+        BOSS_COMBAT_ARENA = b.comment("An arena boss is in combat for this many seconds after trading a hit with a player (or a player's nearby summon).")
+                .defineInRange("arenaCombatSeconds", 12.0, 1.0, 600.0);
+        BOSS_COMBAT_NATURAL = b.comment("The same for a Special Grade that spawned on its own (no arena).")
+                .defineInRange("naturalCombatSeconds", 25.0, 1.0, 600.0);
+        BOSS_REGEN_PERCENT = b.comment("Out of combat, a Special Grade heals this percent of its max health every second.")
+                .defineInRange("regenPercentPerSecond", 1.0, 0.0, 100.0);
+        BOSS_LEASH = b.comment("A naturally spawned Special Grade stays within this many blocks of where it appeared.")
+                .defineInRange("naturalLeashBlocks", 56.0, 8.0, 512.0);
+        BOSS_RETARGET_SECONDS = b.comment("Seconds a boss puts up with a target it can't reach before it switches or pulls them in.")
+                .defineInRange("retargetSeconds", 6.0, 1.0, 120.0);
+        BOSS_KNOCKBACK_RESISTANCE = b.comment("Knockback resistance added to every Special Grade (1 = none at all).")
+                .defineInRange("knockbackResistance", 0.8, 0.0, 1.0);
+        BOSS_SUMMON_OWNER_RANGE = b.comment("A summon's hits only count as its owner fighting the boss while the owner is within this many blocks.")
+                .defineInRange("summonOwnerRange", 48.0, 1.0, 512.0);
         b.pop();
         SPEC = b.build();
     }
