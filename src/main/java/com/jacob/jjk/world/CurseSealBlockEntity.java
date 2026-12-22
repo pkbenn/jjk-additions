@@ -113,8 +113,11 @@ public class CurseSealBlockEntity extends BlockEntity {
 
     /** What each kind of site holds, and the boss (if any) for the variant. */
     List<CurseType> roster(ServerLevel sl) {
+        return roster(kind, variant, sl.random);
+    }
+
+    static List<CurseType> roster(SiteKind kind, int variant, net.minecraft.util.RandomSource r) {
         List<CurseType> out = new ArrayList<>();
-        var r = sl.random;
         switch (kind) {
             case SHRINE -> {
                 CurseType[] pool = {CurseType.LURKER, CurseType.WEEPING_DOLL, CurseType.HUNDRED_EYE};

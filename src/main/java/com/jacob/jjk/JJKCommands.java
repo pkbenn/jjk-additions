@@ -32,6 +32,13 @@ public final class JJKCommands {
         dispatcher.register(Commands.literal("jjk")
                 .executes(JJKCommands::stats)
                 .then(Commands.literal("stats").executes(JJKCommands::stats))
+                .then(Commands.literal("respawnboss").requires(s -> s.hasPermission(2)).executes(ctx -> {   // JJK Additions: admin call-back, no cost or checks
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    var t = com.jacob.jjk.world.Respawns.target(p.serverLevel(), p.blockPosition());
+                    String why = com.jacob.jjk.world.Respawns.respawn(p.serverLevel(), p, net.minecraft.world.item.ItemStack.EMPTY, t, true);
+                    if (why != null) ctx.getSource().sendFailure(net.minecraft.network.chat.Component.literal(why));
+                    return why == null ? 1 : 0;
+                }))
                 .then(Commands.literal("refill").requires(s -> s.hasPermission(2)).executes(ctx -> {   // full CE, every cooldown reset
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     SorcererData d = Sorcery.data(p);

@@ -16,6 +16,8 @@ public final class ServerConfig {
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
     public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY, DOMAIN_EXTRA;
     public static final ModConfigSpec.DoubleValue BOSS_COMBAT_ARENA, BOSS_COMBAT_NATURAL, BOSS_REGEN_PERCENT, BOSS_LEASH, BOSS_RETARGET_SECONDS, BOSS_KNOCKBACK_RESISTANCE, BOSS_SUMMON_OWNER_RANGE;
+    public static final ModConfigSpec.IntValue BOSS_RESPAWN_FRAGMENTS, TOP_BOSS_RESPAWN_FRAGMENTS;
+    public static final ModConfigSpec.DoubleValue LURE_XP_MULT;
     public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE,
             FINGER_HEALTH, FINGER_DAMAGE, FINGER_ENERGY, FINGER_XP;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
@@ -121,6 +123,14 @@ public final class ServerConfig {
                 .defineInRange("knockbackResistance", 0.8, 0.0, 1.0);
         BOSS_SUMMON_OWNER_RANGE = b.comment("A summon's hits only count as its owner fighting the boss while the owner is within this many blocks.")
                 .defineInRange("summonOwnerRange", 48.0, 1.0, 512.0);
+        b.pop();
+        b.comment("JJK Additions respawns: Cursed Remnants call bosses back, Curse Lures bring a site's ordinary curses back.").push("respawn");
+        BOSS_RESPAWN_FRAGMENTS = b.comment("Seal Fragments the first call-back of a site boss costs. It doubles every time that boss is called back in a world.")
+                .defineInRange("bossRespawnFragments", 1, 0, 1024);
+        TOP_BOSS_RESPAWN_FRAGMENTS = b.comment("The same for Sukuna (and Kenjaku): the highest cost.")
+                .defineInRange("topBossRespawnFragments", 4, 0, 1024);
+        LURE_XP_MULT = b.comment("XP multiplier for curses brought back by a Curse Lure.")
+                .defineInRange("luredCurseXpMultiplier", 0.5, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }

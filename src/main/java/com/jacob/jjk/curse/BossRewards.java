@@ -150,6 +150,7 @@ public final class BossRewards {
         boolean first = d.bossesBeaten.add(type.id);
         List<ItemStack> loot = new ArrayList<>();
         loot.add(new ItemStack(CursedArmor.CORE.get(), 2 + r.nextInt(2)));
+        loot.add(com.jacob.jjk.world.Respawns.remnant(type));   // JJK Additions: calls a different boss back
         if (first || r.nextFloat() < RELIC_CHANCE) {
             ItemStack relic = new ItemStack(relic(r));
             com.jacob.jjk.tool.Quality.grade(relic, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_BOSS),

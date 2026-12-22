@@ -435,5 +435,9 @@
   "item.jjk.promise_ribbon": "Promise Ribbon",
   "item.jjk.shrine_fang": "Shrine Fang",
   "item.jjk.unbound_rebirth_seal": "Unbound Rebirth Seal",
-  "item.jjk.rebirth_seal": "Rebirth Seal"
+  "item.jjk.rebirth_seal": "Rebirth Seal",
+  "item.jjk.cursed_remnant": "Cursed Remnant",
+  "item.jjk.cursed_remnant.of": "Remnant of %s",
+  "item.jjk.seal_fragment": "Seal Fragment",
+  "item.jjk.curse_lure": "Curse Lure"
 }

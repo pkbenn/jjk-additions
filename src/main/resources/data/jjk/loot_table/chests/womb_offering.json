@@ -104,6 +104,15 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jjk:seal_fragment"
+        }
+      ]
     }
   ]
 }

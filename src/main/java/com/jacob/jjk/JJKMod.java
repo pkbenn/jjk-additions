@@ -24,7 +24,8 @@ public class JJKMod {
         com.jacob.jjk.craft.ModCrafting.init();
         com.jacob.jjk.craft.Parts.init();
         com.jacob.jjk.craft.Crucible.init();
-        com.jacob.jjk.curse.BossRewards.init();   // adds the workbench block and item to their registers
+        com.jacob.jjk.curse.BossRewards.init();
+        com.jacob.jjk.world.Respawns.init();   // JJK Additions: remnants, seal fragments, curse lures   // adds the workbench block and item to their registers
         com.jacob.jjk.sukuna.AltarEvents.init();
         if (net.neoforged.fml.ModList.get().isLoaded("ftbquests")) com.jacob.jjk.compat.ftbquests.FtbQuestsCompat.init();   // quest book + Sorcerer XP reward
         com.jacob.jjk.registry.ModBlocks.BLOCKS.register(modBus);
@@ -82,6 +83,7 @@ public class JJKMod {
         list.add(ModItems.UNBOUND_SEAL.get());
         list.add(ModItems.REBIRTH_SEAL.get());
         list.addAll(com.jacob.jjk.curse.BossRewards.trophies());
+        list.addAll(java.util.List.of(com.jacob.jjk.world.Respawns.REMNANT.get(), com.jacob.jjk.world.Respawns.SEAL_FRAGMENT.get(), com.jacob.jjk.world.Respawns.CURSE_LURE.get()));
         ModItems.EGGS.values().forEach(e -> list.add(e.get()));
         return list;
     }

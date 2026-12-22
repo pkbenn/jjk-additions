@@ -48,6 +48,7 @@ public final class AdditionsChecks {
             phase2(server.overworld());
             phase3(server.overworld());
             phase4(server.overworld());
+            phase5(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);
             fail++;
@@ -442,26 +443,26 @@ public final class AdditionsChecks {
         boss.discard();
 
         // two players fight a curse: both get its XP, and both get a trophy from a boss
-        var a = fake(level, "share_a");
-        var b = fake(level, "share_b");
+        var sa = fake(level, "share_a");
+        var sb = fake(level, "share_b");
         var old = com.jacob.jjk.curse.BossRewards.testPlayers;
-        com.jacob.jjk.curse.BossRewards.testPlayers = id -> id.equals(a.getUUID()) ? a : id.equals(b.getUUID()) ? b : null;
+        com.jacob.jjk.curse.BossRewards.testPlayers = id -> id.equals(sa.getUUID()) ? sa : id.equals(sb.getUUID()) ? sb : null;
         for (CurseType t : new CurseType[]{CurseType.TSUCHIGUMO, CurseType.FINGER_BEARER}) {
             CurseEntity c = spawn(level, ModEntities.type(t), 22.5);
-            int xa = com.jacob.jjk.sorcery.Sorcery.data(a).xp, xb = com.jacob.jjk.sorcery.Sorcery.data(b).xp;
+            int xa = com.jacob.jjk.sorcery.Sorcery.data(sa).xp, xb = com.jacob.jjk.sorcery.Sorcery.data(sb).xp;
             c.invulnerableTime = 0;
-            c.hurt(JjkDamage.tag(JjkDamage.technique(a, a)), c.getMaxHealth() * 0.4f);
+            c.hurt(JjkDamage.tag(JjkDamage.technique(sa, sa)), c.getMaxHealth() * 0.4f);
             for (int i = 0; i < 20 && c.isAlive(); i++) {
                 c.invulnerableTime = 0;
-                c.hurt(JjkDamage.tag(JjkDamage.technique(b, b)), c.getMaxHealth());
+                c.hurt(JjkDamage.tag(JjkDamage.technique(sb, sb)), c.getMaxHealth());
             }
-            int ga = com.jacob.jjk.sorcery.Sorcery.data(a).xp - xa, gb = com.jacob.jjk.sorcery.Sorcery.data(b).xp - xb;
+            int ga = com.jacob.jjk.sorcery.Sorcery.data(sa).xp - xa, gb = com.jacob.jjk.sorcery.Sorcery.data(sb).xp - xb;
             check("two players exorcise a " + t.displayName + ": both get its XP", !c.isAlive() && ga > 0 && ga == gb, "helper +" + ga + ", killer +" + gb);
             c.discard();
         }
         int ta = 0, tb = 0;
-        for (var stack : a.getInventory().items) if (stack.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) ta++;
-        for (var stack : b.getInventory().items) if (stack.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) tb++;
+        for (var stack : sa.getInventory().items) if (stack.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) ta++;
+        for (var stack : sb.getInventory().items) if (stack.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) tb++;
         check("...and each of them gets their own boss trophy", ta == 1 && tb == 1, "helper " + ta + ", killer " + tb);
         com.jacob.jjk.curse.BossRewards.testPlayers = old;
 
@@ -482,6 +483,68 @@ public final class AdditionsChecks {
             b.discard();
         }
         check("each Special Grade's signature reward drops once per participant (two kills each)", once, got.toString());
+    }
+
+    static int frags(net.minecraft.world.entity.player.Player p) {
+        int n = 0;
+        for (var st : p.getInventory().items) if (st.is(com.jacob.jjk.world.Respawns.SEAL_FRAGMENT.get())) n += st.getCount();
+        return n;
+    }
+
+    static void phase5(ServerLevel level) {
+        var arena = new net.minecraft.world.phys.AABB(16, 190, 0, 28, 215, 16);
+        var t = new com.jacob.jjk.world.Respawns.Target(CurseType.FINGER_BEARER, arena, "check:" + UUID.randomUUID(), true);
+        var p = fake(level, "respawner");
+        p.moveTo(22.5, 201, 8.5, 0, 0);
+        var key = com.jacob.jjk.world.Respawns.remnant(CurseType.CINDER_DISASTER);
+        key.setCount(3);
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.SEAL_FRAGMENT.get(), 10));
+
+        CurseEntity alive = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 22.5);
+        String why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
+        check("the key is not used up while the boss is alive", why != null && key.getCount() == 3 && frags(p) == 10, why);
+        alive.discard();
+
+        var own = com.jacob.jjk.world.Respawns.remnant(CurseType.FINGER_BEARER);
+        why = com.jacob.jjk.world.Respawns.respawn(level, p, own, t, false);
+        check("a boss's own remnant can't call it back", why != null && own.getCount() == 1 && frags(p) == 10, why);
+
+        var diff = level.getDifficulty();
+        level.getServer().setDifficulty(net.minecraft.world.Difficulty.PEACEFUL, true);
+        why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
+        level.getServer().setDifficulty(diff, true);
+        check("refused on Peaceful, nothing used up", why != null && key.getCount() == 3 && frags(p) == 10, why);
+
+        why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
+        var back = level.getEntitiesOfClass(CurseEntity.class, arena, c -> c.curseType() == CurseType.FINGER_BEARER && c.isAlive());
+        int first = 10 - frags(p);
+        check("the boss comes back, with its arena", why == null && back.size() == 1 && !com.jacob.jjk.curse.BossArena.natural(back.get(0)), why + ", found " + back.size());
+        var fighter = fake(level, "respawn_fighter");
+        for (CurseEntity b : back) {
+            com.jacob.jjk.curse.BossRewards.reward(CurseType.FINGER_BEARER, b, fighter);
+            b.discard();
+        }
+        why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
+        int second = 10 - first - frags(p);
+        check("the second call-back costs double", why == null && first == 1 && second == 2 && key.getCount() == 1, "first " + first + ", second " + second + (why == null ? "" : " - " + why));
+        back = level.getEntitiesOfClass(CurseEntity.class, arena, c -> c.curseType() == CurseType.FINGER_BEARER && c.isAlive());
+        for (CurseEntity b : back) {
+            com.jacob.jjk.curse.BossRewards.reward(CurseType.FINGER_BEARER, b, fighter);
+            b.discard();
+        }
+        int trophies = 0, remnants = 0;
+        for (var st : fighter.getInventory().items) {
+            if (st.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) trophies += st.getCount();
+            if (st.is(com.jacob.jjk.world.Respawns.REMNANT.get())) remnants += st.getCount();
+        }
+        check("a repeat kill of a called-back boss gives no second signature reward", trophies == 1 && remnants == 2, "trophies " + trophies + ", remnants " + remnants);
+        check("Sukuna costs the most (4, then 8...)",
+                com.jacob.jjk.world.Respawns.cost(level.getServer(), new com.jacob.jjk.world.Respawns.Target(CurseType.SUKUNA, arena, "check:sk" + UUID.randomUUID(), false)) == 4, "");
+
+        CurseEntity lured = spawn(level, ModEntities.type(CurseType.GLUTTON), 20.5);
+        lured.getPersistentData().putBoolean("jjk_lured", true);
+        check("curses brought back by a Curse Lure give 50% XP", com.jacob.jjk.world.Respawns.xp(lured, 20) == 10 && com.jacob.jjk.world.Respawns.xp(p, 20) == 20, "");
+        lured.discard();
     }
 
     private AdditionsChecks() {}
