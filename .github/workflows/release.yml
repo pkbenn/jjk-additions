@@ -1,0 +1,26 @@
+name: Release
+# Pushing a notes file release/v<version>.md builds the jar and posts the release with it attached.
+on:
+  push:
+    branches: ['claude/**', main]
+    paths: ['release/v*.md']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build --no-daemon
+      - name: Post the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          v=$(sed -n "s/^version = '\(.*\)'/\1/p" build.gradle)
+          ls -l build/libs
+          sha256sum "build/libs/jjk-additions-$v.jar"
+          unzip -l "build/libs/jjk-additions-$v.jar" | tail -1
+          gh release create "v$v" "build/libs/jjk-additions-$v.jar" --target "$GITHUB_SHA" --title "JJK Additions $v" --notes-file "release/v$v.md"

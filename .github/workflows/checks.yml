@@ -2,6 +2,7 @@ name: Build and phase checks
 on:
   push:
     branches: ['claude/**']
+    paths-ignore: ['release/**', '.github/**']
   workflow_dispatch:
 jobs:
   build:
