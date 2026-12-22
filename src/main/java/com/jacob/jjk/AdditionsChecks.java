@@ -39,6 +39,11 @@ public final class AdditionsChecks {
     private static final Logger LOG = LoggerFactory.getLogger("JJK-Additions");
     private static int ticks, pass, fail;
 
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
+    public static void onJoinSeen(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent event) {
+        if (ENABLED && event.isCanceled() && event.getEntity() instanceof CurseEntity) LOG.info("TABLE join of {} was cancelled", event.getEntity());
+    }
+
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
         if (!ENABLED || ++ticks != 40) return;
@@ -66,7 +71,7 @@ public final class AdditionsChecks {
         T e = type.create(level);
         e.moveTo(x, 201, 0.5, 0, 0);
         if (e instanceof Mob m) m.setNoAi(true);
-        level.addFreshEntity(e);
+        if (!level.addFreshEntity(e)) LOG.info("TABLE spawn of {} refused (difficulty {}, uuid known {})", type.getDescriptionId(), level.getDifficulty(), level.getEntity(e.getUUID()) != null);
         return e;
     }
 

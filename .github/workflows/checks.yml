@@ -19,7 +19,7 @@ jobs:
           mkdir -p run && echo eula=true > run/eula.txt
           printf 'online-mode=false\nspawn-protection=0\n' > run/server.properties
           timeout 20m ./gradlew runChecks --no-daemon > checks.log 2>&1 || true
-          grep -E "TABLE|PASS|FAIL|ADDITIONS CHECKS DONE" checks.log | sed 's/^.*JJK-Additions\/\]: //' | tee results.txt
+          { grep -E "WARN\]|ERROR\]" checks.log | tail -40 || true; } && grep -E "TABLE|PASS|FAIL|ADDITIONS CHECKS DONE" checks.log | sed 's/^.*JJK-Additions\/\]: //' | tee results.txt
           { echo '```'; cat results.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           while IFS= read -r l; do echo "::notice title=check::$l"; done < results.txt
           grep -q "ADDITIONS CHECKS DONE: [0-9]* passed, 0 failed" results.txt || { tail -80 checks.log; exit 1; }
