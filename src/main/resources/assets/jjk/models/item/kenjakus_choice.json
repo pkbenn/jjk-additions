@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "jjk:item/kenjakus_stitch"
+    "layer0": "jjk:item/kenjakus_choice"
   }
 }

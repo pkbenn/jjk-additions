@@ -18,7 +18,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue BOSS_COMBAT_ARENA, BOSS_COMBAT_NATURAL, BOSS_REGEN_PERCENT, BOSS_LEASH, BOSS_RETARGET_SECONDS, BOSS_KNOCKBACK_RESISTANCE, BOSS_SUMMON_OWNER_RANGE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_FRAGMENTS, TOP_BOSS_RESPAWN_FRAGMENTS;
     public static final ModConfigSpec.DoubleValue LURE_XP_MULT;
-    public static final ModConfigSpec.DoubleValue KENJAKU_REVEAL_RANGE, KENJAKU_RELEASE_SECONDS, KENJAKU_COPY_HEALTH, KENJAKU_TAKEOVER_MINUTES, KENJAKU_TAKEOVER_CHANCE, KENJAKU_STITCH_RANGE, KENJAKU_HUNT_CHANCE, KENJAKU_HUNT_LEAVE_MINUTES,
+    public static final ModConfigSpec.DoubleValue KENJAKU_REVEAL_RANGE, KENJAKU_RELEASE_SECONDS, KENJAKU_COPY_HEALTH, KENJAKU_TAKEOVER_MINUTES, KENJAKU_TAKEOVER_CHANCE, KENJAKU_HUNT_CHANCE, KENJAKU_HUNT_LEAVE_MINUTES,
             KENJAKU_GRAVITY_RANGE, KENJAKU_GRAVITY_SECONDS, KENJAKU_GRAVITY_COOLDOWN, KENJAKU_GRAVITY_DAMAGE,
             KENJAKU_UZUMAKI_HEALTH, KENJAKU_UZUMAKI_BASE, KENJAKU_UZUMAKI_PER_COPY, KENJAKU_UZUMAKI_COOLDOWN;
     public static final ModConfigSpec.IntValue KENJAKU_HUNT_MIN_GRADE;
@@ -150,8 +150,6 @@ public final class ServerConfig {
                 .defineInRange("takeoverMinutes", 10.0, 1.0, 1440.0);
         KENJAKU_TAKEOVER_CHANCE = b.comment("Chance per roll, per player in a cleared boss site, that Kenjaku appears there in disguise (never while another Kenjaku is alive).")
                 .defineInRange("takeoverChance", 0.02, 0.0, 1.0);
-        KENJAKU_STITCH_RANGE = b.comment("Kenjaku's Stitch (trophy): curses don't notice the carrier beyond this many blocks.")
-                .defineInRange("stitchRange", 8.0, 0.0, 64.0);
         KENJAKU_HUNT_CHANCE = b.comment("Chance each nightfall, rolled for every player at or above huntMinGrade, that Kenjaku comes for them (never while another Kenjaku is alive).")
                 .defineInRange("huntChance", 0.005, 0.0, 1.0);
         KENJAKU_HUNT_MIN_GRADE = b.comment("Lowest grade he hunts: 0 = Grade 4, 1 = Grade 3, 2 = Grade 2, 3 = Grade 1, 4 = Special Grade.")

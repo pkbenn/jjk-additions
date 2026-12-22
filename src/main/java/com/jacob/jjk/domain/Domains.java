@@ -253,7 +253,7 @@ public final class Domains {
             Sorcery.bar(p, "You're stunned", ChatFormatting.YELLOW);
             return;
         }
-        DomainType type = DomainType.of(d.innate);
+        DomainType type = DomainType.of(d);
         if (type == null) {
             SimpleDomain.toggle(p, d);
             return;
@@ -913,12 +913,12 @@ public final class Domains {
     /** Test hook: open a domain right now, skipping the conditions and the sign. */
     /** Test hook: open this player's domain without a barrier, as a Perfected sorcerer sneaking would. */
     public static void forceOpen(ServerPlayer p) {
-        DomainType t = DomainType.of(Sorcery.data(p).innate);
+        DomainType t = DomainType.of(Sorcery.data(p));
         if (t != null) expand(p, t, true);
     }
 
     public static void forceExpand(ServerPlayer p) {
-        DomainType t = DomainType.of(Sorcery.data(p).innate);
+        DomainType t = DomainType.of(Sorcery.data(p));
         if (t != null) expand(p, t);
     }
 

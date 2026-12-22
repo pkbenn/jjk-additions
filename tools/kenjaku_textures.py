@@ -6,7 +6,7 @@ JJK Additions: Kenjaku's textures, painted pixel by pixel (original art).
 - entity/kenjaku/stitch.png  64x64 overlay on any skin: the scar on the skin layer, raised cross-stitched thread on the
                              outer layer, right round the head.
 - entity/kenjaku/brain.png   64x32 for the 9x2x9 brain box under the opened skull.
-- item/kenjakus_stitch.png   16x16 trophy: a curved needle trailing black thread through a scrap of skin.
+- item/kenjakus_choice.png   16x16: three domains in specimen jars over a scrap of stitched skin.
 Run: python3 tools/kenjaku_textures.py
 """
 import os
@@ -288,25 +288,29 @@ def brain():
 
 # ----------------------------------------------------------------- the trophy
 def trophy():
+    """Kenjaku's Choice: three domains held up like specimens, in jars over a scrap of his stitched skin."""
     T = Tex(16, 16)
-    STEEL, STEEL_HI, STEEL_SH = hexc('b8bcc8'), hexc('eef0f6'), hexc('6c7080')
-    for (x, y) in [(3, 2), (3, 3), (4, 4), (5, 5), (6, 6), (7, 7), (8, 8), (9, 9), (10, 10), (11, 10), (12, 9), (13, 8)]:   # curved needle
-        T.put(x, y, STEEL)
-    T.put(3, 2, STEEL_HI); T.put(4, 4, STEEL_HI); T.put(13, 8, STEEL_SH); T.put(12, 9, STEEL_SH)
-    T.put(2, 1, STEEL_SH); T.put(2, 2, (0, 0, 0, 0))   # the eye
-    # a scrap of skin with the scar sewn shut
-    for x in range(4, 13):
-        for y in range(11, 15):
-            if not ((x, y) in [(4, 11), (12, 11), (4, 14), (12, 14)]):
-                T.put(x, y, jitter(SKIN if y > 11 else SKIN_HI, 4))
-    for x in range(5, 12):
+    GLASS, GLASS_HI, LID = hexc('9fb4c8'), hexc('e8f2ff'), hexc('3a3036')
+    jars = [(1, hexc('bfd8ff'), hexc('0e1630')), (6, hexc('ff6a1a'), hexc('2c0e06')), (11, hexc('7a4bc8'), hexc('0e0818'))]
+    for (x0, glow, deep) in jars:
+        for x in range(x0, x0 + 4):
+            T.put(x, 2, LID)
+            for y in range(3, 9):
+                edge = x in (x0, x0 + 3) or y == 8
+                T.put(x, y, GLASS if edge else jitter(mix(glow, deep, (y - 3) / 6), 6))
+        T.put(x0 + 1, 4, GLASS_HI)
+        T.put(x0 + 2, 5, glow)   # the domain inside, glowing
+    for x in range(1, 15):   # the skin scrap with the stitched scar
+        for y in range(10, 15):
+            if (x, y) in [(1, 10), (14, 10), (1, 14), (14, 14)]:
+                continue
+            T.put(x, y, jitter(SKIN if y > 10 else SKIN_HI, 4))
+    for x in range(2, 14):
         T.put(x, 12, SCAR if x % 2 else SCAR_DARK)
         if x % 2 == 0:
-            T.put(x, 11, THREAD); T.put(x, 13, THREAD)
-    # thread from the needle's eye, looping down
-    for (x, y) in [(2, 3), (1, 4), (1, 5), (2, 6), (2, 7), (3, 8), (3, 9), (4, 10)]:
-        T.put(x, y, THREAD)
-    T.save('item', 'kenjakus_stitch.png')
+            T.put(x, 11, THREAD)
+            T.put(x, 13, THREAD)
+    T.save('item', 'kenjakus_choice.png')
 
 
 if __name__ == '__main__':

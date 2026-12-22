@@ -35,8 +35,7 @@ import java.util.UUID;
 
 /**
  * JJK Additions: what Kenjaku does outside his own body. His stored copies (marked with his UUID) vanish when he isn't
- * there to hold them; now and then he takes over a cleared boss site a player is standing in; and Kenjaku's Stitch
- * (his trophy) hides its carrier from curses beyond a few blocks.
+ * there to hold them; now and then he takes over a cleared boss site a player is standing in, or comes hunting at night.
  */
 @EventBusSubscriber(modid = JJKMod.MODID)
 public final class Kenjaku {
@@ -203,17 +202,6 @@ public final class Kenjaku {
             }
         }
         return p.position();
-    }
-
-    // ---------------------------------------------------------------- Kenjaku's Stitch
-
-    @SubscribeEvent
-    public static void onTarget(LivingChangeTargetEvent event) {
-        if (!(event.getEntity() instanceof CurseEntity c) || c.isServant() || c instanceof KenjakuEntity ||   // (he is no curse: he knows exactly where you are)
-                !(event.getNewAboutToBeSetTarget() instanceof ServerPlayer p)) return;
-        if (!BossRewards.carrying(p, BossRewards.KENJAKUS_STITCH) || c.getLastHurtByMob() == p) return;
-        double r = ServerConfig.get(ServerConfig.KENJAKU_STITCH_RANGE, 8);
-        if (c.distanceToSqr(p) > r * r) event.setCanceled(true);
     }
 
     private Kenjaku() {}

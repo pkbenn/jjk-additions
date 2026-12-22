@@ -63,8 +63,6 @@ public final class BossRewards {
             "Carried: once every 10 minutes, a blow that would kill you leaves you standing.");
     public static final DeferredItem<Item> SHRINE_FANG = trophy("shrine_fang",
             "Carried: your cursed techniques hit 15% harder.");
-    public static final DeferredItem<Item> KENJAKUS_STITCH = trophy("kenjakus_stitch",
-            "Carried: curses don't notice you beyond 8 blocks (unless you hit them).");
 
     static final Map<CurseType, Boon> BOSSES = new EnumMap<>(CurseType.class);
 
@@ -76,7 +74,7 @@ public final class BossRewards {
         BOSSES.put(CurseType.FINGER_BEARER, new Boon(BEARERS_SHACKLE, 2, 20, 0));
         BOSSES.put(CurseType.RIKA, new Boon(PROMISE_RIBBON, 2, 20, 20));
         BOSSES.put(CurseType.SUKUNA, new Boon(SHRINE_FANG, 4, 50, 40));
-        BOSSES.put(CurseType.KENJAKU, new Boon(KENJAKUS_STITCH, 3, 40, 30));   // JJK Additions: second only to Sukuna
+        BOSSES.put(CurseType.KENJAKU, new Boon(KenjakusChoice.ITEM, 3, 40, 30));   // JJK Additions: second only to Sukuna; his Choice comes with every kill
     }
 
     /** A fighter has to have dealt this share of the boss's max health (or killed it) to count. */
@@ -162,8 +160,9 @@ public final class BossRewards {
         }
         if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_KILL_RATE, 0.1))   // (those two drop fingers of their own)
             loot.add(new ItemStack(ModItems.SUKUNA_FINGER.get()));
+        if (type == CurseType.KENJAKU) loot.add(KenjakusChoice.forPlayer(p));   // JJK Additions: a new three every kill
         if (first) {
-            loot.add(new ItemStack(boon.trophy().get()));
+            if (type != CurseType.KENJAKU) loot.add(new ItemStack(boon.trophy().get()));
             if (boon.mastery() > 0) com.jacob.jjk.domain.DomainMastery.gain(p, boon.mastery());
             Sorcery.applyAttributes(p, d);
             Sorcery.title(p, Component.literal(type.displayName + " exorcised").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),

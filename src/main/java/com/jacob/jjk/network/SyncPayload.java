@@ -13,7 +13,7 @@ public record SyncPayload(float energy, float maxEnergy, int xp, int fingers, bo
                           boolean fistCharged, int takeoverTicks, int[] cooldowns, int restriction, boolean blowCharged, float dragonCharge,
                           int innate, int shikiTamed, int shikiLost, int shikiSelected, int shikiOut,
                           float throat, boolean voiceLost, int speechSelected, int[] innateCd, int redScale, boolean marked,
-                          int[] spirits, int spiritSel, int spiritOut, int uzumaki, float fever, int jackpot, int domainMastery, boolean infinity, int infinityCd) implements CustomPacketPayload {
+                          int[] spirits, int spiritSel, int spiritOut, int uzumaki, float fever, int jackpot, int domainMastery, boolean infinity, int infinityCd, int domain) implements CustomPacketPayload {
 
     public static final Type<SyncPayload> TYPE = new Type<>(JJKMod.id("sync"));
     public static final StreamCodec<FriendlyByteBuf, SyncPayload> STREAM_CODEC = StreamCodec.of(SyncPayload::write, SyncPayload::read);
@@ -27,7 +27,12 @@ public record SyncPayload(float energy, float maxEnergy, int xp, int fingers, bo
         return new SyncPayload(d.energy, d.maxEnergy(), d.xp, d.fingers, d.sixEyes, d.fistCharged, d.takeoverTicks, d.cooldowns.clone(), d.restriction.ordinal(), d.blowCharged, d.dragonCharge,
                 d.innate.ordinal(), d.shikiTamed, d.shikiLost, d.shikiSelected, d.shikiOut,
                 d.throat, d.voiceLost, d.speechSelected, d.innateCd.clone(), d.redScale, com.jacob.jjk.innate.BoogieWoogie.hasMark(d),
-                com.jacob.jjk.innate.SpiritManipulation.ordinals(d), d.spiritSel, com.jacob.jjk.innate.SpiritManipulation.outCount(d), d.uzumaki, d.fever, d.jackpotTicks, d.domainMastery, d.infinity, (int) Math.max(0, Math.min(Integer.MAX_VALUE, d.infinityReadyAt - now)));
+                com.jacob.jjk.innate.SpiritManipulation.ordinals(d), d.spiritSel, com.jacob.jjk.innate.SpiritManipulation.outCount(d), d.uzumaki, d.fever, d.jackpotTicks, d.domainMastery, d.infinity, (int) Math.max(0, Math.min(Integer.MAX_VALUE, d.infinityReadyAt - now)),
+                ordinalOr(com.jacob.jjk.domain.DomainType.of(d)));
+    }
+
+    static int ordinalOr(com.jacob.jjk.domain.DomainType t) {
+        return t == null ? -1 : t.ordinal();
     }
 
     private static void write(FriendlyByteBuf buf, SyncPayload p) {
@@ -62,6 +67,7 @@ public record SyncPayload(float energy, float maxEnergy, int xp, int fingers, bo
         buf.writeVarInt(p.domainMastery);
         buf.writeBoolean(p.infinity);
         buf.writeVarInt(p.infinityCd);
+        buf.writeVarInt(p.domain + 1);
     }
 
     private static SyncPayload read(FriendlyByteBuf buf) {
@@ -69,7 +75,7 @@ public record SyncPayload(float energy, float maxEnergy, int xp, int fingers, bo
                 buf.readBoolean(), buf.readBoolean(), buf.readVarInt(), buf.readVarIntArray(), buf.readVarInt(), buf.readBoolean(), buf.readFloat(),
                 buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
                 buf.readFloat(), buf.readBoolean(), buf.readVarInt(), buf.readVarIntArray(), buf.readVarInt(), buf.readBoolean(),
-                buf.readVarIntArray(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readVarInt());
+                buf.readVarIntArray(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readFloat(), buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readVarInt(), buf.readVarInt() - 1);
     }
 
     @Override

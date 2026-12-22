@@ -53,6 +53,17 @@ public enum DomainType {
         return null;
     }
 
+    /** JJK Additions: the domain this sorcerer casts: the one picked with Kenjaku's Choice, else their technique's own. */
+    public static DomainType of(com.jacob.jjk.sorcery.SorcererData d) {
+        DomainType picked = byName(d.domainChoice);
+        return picked != null ? picked : of(d.innate);
+    }
+
+    public static DomainType byName(String name) {
+        for (DomainType t : values()) if (t.name().equals(name)) return t;
+        return null;
+    }
+
     public static DomainType byId(int id) {
         DomainType[] all = values();
         return id >= 0 && id < all.length ? all[id] : null;

@@ -311,7 +311,7 @@ public final class ClientDomain {
         else { rs = "hold"; rc = 0xFFE8D8B0; }
         out.add(new Object[]{rk, "Reverse Cursed T.", rs, rc, "rct"});
         String key = ClientSetup.TECHNIQUE_KEYS[4].getTranslatedKeyMessage().getString();
-        DomainType t = DomainType.of(Innate.byId(ClientData.innate));
+        DomainType t = DomainType.byId(ClientData.domain);
         String label, status;
         int color;
         if (t == null) {
@@ -354,7 +354,7 @@ public final class ClientDomain {
         var mc = Minecraft.getInstance();
         if (ClientData.restriction == Restriction.PHYSICAL.ordinal()) return;
         String key = ClientSetup.TECHNIQUE_KEYS[4].getTranslatedKeyMessage().getString();
-        DomainType t = DomainType.of(Innate.byId(ClientData.innate));
+        DomainType t = DomainType.byId(ClientData.domain);
         int grade = ClientData.grade();
         String label, status;
         int color;

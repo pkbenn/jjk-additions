@@ -11,6 +11,8 @@ public class SorcererData implements INBTSerializable<CompoundTag> {
     public int xp;
     /** Domain mastery points (DomainMastery). */
     public int domainMastery;
+    /** JJK Additions: a domain picked with Kenjaku's Choice (DomainType name), in place of the technique's own; "" for none. */
+    public String domainChoice = "";
     /** Late-game bosses this player has helped exorcise at least once (CurseType ids): see BossRewards. */
     public java.util.Set<String> bossesBeaten = new java.util.HashSet<>();
     /** Infinity (Limitless + Six Eyes): up or not (not saved: it's down after a relog), and when it can be raised after breaking. */
@@ -139,6 +141,7 @@ public class SorcererData implements INBTSerializable<CompoundTag> {
         tag.putFloat("energy", energy);
         tag.putInt("xp", xp);
         tag.putInt("domainMastery", domainMastery);
+        tag.putString("domainChoice", domainChoice);
         net.minecraft.nbt.ListTag beaten = new net.minecraft.nbt.ListTag();
         for (String b : bossesBeaten) beaten.add(net.minecraft.nbt.StringTag.valueOf(b));
         tag.put("bossesBeaten", beaten);
@@ -176,6 +179,7 @@ public class SorcererData implements INBTSerializable<CompoundTag> {
         energy = tag.getFloat("energy");
         xp = tag.getInt("xp");
         domainMastery = tag.getInt("domainMastery");
+        domainChoice = tag.getString("domainChoice");
         bossesBeaten.clear();
         for (net.minecraft.nbt.Tag t : tag.getList("bossesBeaten", net.minecraft.nbt.Tag.TAG_STRING)) bossesBeaten.add(t.getAsString());
         infinityReadyAt = tag.getLong("infinityReadyAt");

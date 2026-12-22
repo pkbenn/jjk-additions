@@ -681,16 +681,31 @@ public final class AdditionsChecks {
         check("his copies vanish when he dies", before2 >= 1 && !k.isAlive() && copiesOf(level, k).isEmpty(), "copies before " + before2);
         k.discard();
 
-        // Kenjaku's Stitch
-        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.jacob.jjk.curse.BossRewards.KENJAKUS_STITCH.get()));
-        CurseEntity farCurse = spawn(level, ModEntities.type(CurseType.GLUTTON), 18.5);
-        CurseEntity nearCurse = spawn(level, ModEntities.type(CurseType.GLUTTON), 6.5);
-        p.moveTo(2.5, 201, 0.5, 0, 0);
-        farCurse.setTarget(p);
-        nearCurse.setTarget(p);
-        check("Kenjaku's Stitch: curses beyond 8 blocks don't notice the carrier", farCurse.getTarget() == null && nearCurse.getTarget() == p, "");
-        farCurse.discard();
-        nearCurse.discard();
+        // Kenjaku's Choice: every kill, each fighter, three domains (never your own); picking one swaps your domain and uses it up
+        var chooser = fake(level, "kenjaku_chooser");
+        var cd = com.jacob.jjk.sorcery.Sorcery.data(chooser);
+        cd.innate = com.jacob.jjk.sorcery.Innate.LIMITLESS;
+        cd.domainChoice = "";
+        var kc = kenjaku(level, 12.5, arena);
+        com.jacob.jjk.curse.BossRewards.testRewards = true;
+        com.jacob.jjk.curse.BossRewards.reward(CurseType.KENJAKU, kc, chooser);
+        com.jacob.jjk.curse.BossRewards.reward(CurseType.KENJAKU, kc, chooser);
+        com.jacob.jjk.curse.BossRewards.testRewards = false;
+        kc.discard();
+        List<net.minecraft.world.item.ItemStack> choices = new java.util.ArrayList<>();
+        for (var st : chooser.getInventory().items) if (st.is(com.jacob.jjk.curse.KenjakusChoice.ITEM.get())) choices.add(st);
+        var first = choices.isEmpty() ? List.<String>of() : choices.get(0).get(com.jacob.jjk.curse.KenjakusChoice.CHOICES.get());
+        check("each Kenjaku kill gives a Choice of three different domains, never your own", choices.size() == 2 && first.size() == 3
+                && new java.util.HashSet<>(first).size() == 3 && !first.contains("INFINITE_VOID"), choices.size() + " choices, first " + first);
+        String pickId = first.isEmpty() ? "" : first.get(0);
+        String why = com.jacob.jjk.curse.KenjakusChoice.pick(chooser, pickId);
+        int left = 0;
+        for (var st : chooser.getInventory().items) if (st.is(com.jacob.jjk.curse.KenjakusChoice.ITEM.get())) left++;
+        check("picking one makes it your domain and uses that Choice up", why == null && com.jacob.jjk.domain.DomainType.of(cd) == com.jacob.jjk.domain.DomainType.byName(pickId) && left == 1,
+                (why == null ? "" : why + " ") + "domain " + com.jacob.jjk.domain.DomainType.of(cd) + ", choices left " + left);
+        check("a domain that isn't on any Choice you carry can't be picked", com.jacob.jjk.curse.KenjakusChoice.pick(chooser, "NOT_A_DOMAIN") != null
+                && com.jacob.jjk.curse.KenjakusChoice.pick(fake(level, "kenjaku_nochoice"), pickId) != null, "");
+        cd.domainChoice = "";
 
         // the night hunt: Grade 2+, only one Kenjaku at a time, leaves after sunrise once calm for 5 minutes
         Sorcery_xp(p, 100000);

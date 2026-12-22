@@ -27,6 +27,8 @@ public final class ClientData {
     public static float fever;
     public static int jackpot;
     public static int domainMastery;
+    /** JJK Additions: the domain this player casts (DomainType ordinal), -1 for none (Simple Domain). */
+    public static int domain = -1;
     public static boolean infinity;
     /** Ticks until a broken Infinity can be raised, counted down here between syncs. */
     public static int infinityCd;
@@ -62,6 +64,7 @@ public final class ClientData {
         fever = p.fever();
         jackpot = p.jackpot();
         domainMastery = p.domainMastery();
+        domain = p.domain();
         infinity = p.infinity();
         infinityCd = p.infinityCd();
     }
