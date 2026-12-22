@@ -45,7 +45,7 @@ public final class CurseDomains {
 
     /** Server tick for every curse. */
     public static void tick(CurseEntity c) {
-        if (c.level().isClientSide) return;
+        if (c.level().isClientSide || com.jacob.jjk.curse.Kenjaku.stored(c)) return;   // JJK Additions: stored copies stay in his arena
         boolean casting = Domains.casting(c);
         if (casting) {   // held still through the sign
             if (!c.isNoAi()) {

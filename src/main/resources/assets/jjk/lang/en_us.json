@@ -439,5 +439,8 @@
   "item.jjk.cursed_remnant": "Cursed Remnant",
   "item.jjk.cursed_remnant.of": "Remnant of %s",
   "item.jjk.seal_fragment": "Seal Fragment",
-  "item.jjk.curse_lure": "Curse Lure"
+  "item.jjk.curse_lure": "Curse Lure",
+  "entity.jjk.kenjaku": "Kenjaku",
+  "item.jjk.kenjaku_spawn_egg": "Kenjaku Spawn Egg",
+  "item.jjk.kenjakus_stitch": "Kenjaku's Stitch"
 }

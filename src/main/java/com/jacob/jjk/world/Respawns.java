@@ -101,6 +101,7 @@ public final class Respawns {
         return switch (kind) {
             case WOMB -> CurseType.FINGER_BEARER;
             case CHAPEL -> CurseType.RIKA;
+            case GATE -> CurseType.KENJAKU;
             case SANCTUM -> switch (variant) {
                 case 0 -> CurseType.CINDER_DISASTER;
                 case 1 -> CurseType.GROVE_DISASTER;
@@ -109,6 +110,14 @@ public final class Respawns {
             };
             default -> null;
         };
+    }
+
+    /** JJK Additions (Kenjaku's takeover): the box of a cleared boss site here, not his own gate, or null.
+     *  Cleared: its seal is broken and no Special Grade is alive in it. */
+    public static AABB clearedBossSite(ServerLevel sl, BlockPos at) {
+        Site s = site(sl, at);
+        if (s == null || s.kind == SiteKind.GATE || bossOf(s.kind, s.variant) == null || sealHolds(sl, s.box)) return null;
+        return sl.getEntitiesOfClass(CurseEntity.class, s.box, c -> c.isAlive() && c.curseType().isSpecial()).isEmpty() ? s.box : null;
     }
 
     /** The boss whose home this is: a site's boss, or Sukuna near where he last fell. */
@@ -128,7 +137,7 @@ public final class Respawns {
     }
 
     static boolean top(CurseType t) {
-        return t == CurseType.SUKUNA;   // (and Kenjaku, once he exists)
+        return t == CurseType.SUKUNA || t == CurseType.KENJAKU;
     }
 
     /** Fragments the next call-back of this boss costs: the base, doubled for every earlier one. */

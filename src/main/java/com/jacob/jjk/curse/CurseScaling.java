@@ -27,7 +27,7 @@ public final class CurseScaling {
 
     /** Max health a curse of this type should have, given its base (unmodified) max health. */
     public static double targetHealth(CurseType t, double base) {
-        for (String entry : ServerConfig.get(ServerConfig.BOSS_HEALTH, java.util.List.of("sukuna=5000"))) {
+        for (String entry : ServerConfig.get(ServerConfig.BOSS_HEALTH, java.util.List.of("sukuna=5000", "kenjaku=4200"))) {
             int eq = entry.indexOf('=');
             if (eq > 0 && entry.substring(0, eq).equals(t.id)) {
                 try { return Double.parseDouble(entry.substring(eq + 1)); } catch (NumberFormatException ignored) {}
@@ -44,7 +44,7 @@ public final class CurseScaling {
         float oldMax = c.getMaxHealth();
         double base = hp.getBaseValue();
         hp.removeModifier(HEALTH_ID);
-        hp.addPermanentModifier(new AttributeModifier(HEALTH_ID, targetHealth(c.curseType(), base) - base, AttributeModifier.Operation.ADD_VALUE));
+        hp.addPermanentModifier(new AttributeModifier(HEALTH_ID, targetHealth(c.curseType(), base) * (Kenjaku.stored(c) ? ServerConfig.get(ServerConfig.KENJAKU_COPY_HEALTH, 0.5) : 1) - base, AttributeModifier.Operation.ADD_VALUE));
         if (fresh) c.setHealth(c.getMaxHealth());   // new (or pre-Additions) curse: spawn at full health
         else if (oldMax > 0 && oldMax != c.getMaxHealth()) c.setHealth(c.getHealth() * c.getMaxHealth() / oldMax);   // config changed: keep its share
     }

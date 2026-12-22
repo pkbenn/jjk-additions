@@ -13,8 +13,11 @@ public final class CurseClient {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         for (CurseType t : CurseType.values()) {
+            if (t == CurseType.KENJAKU) continue;   // JJK Additions: a player model, not a GeckoLib one
             event.registerEntityRenderer(ModEntities.type(t), ctx -> new CurseGeoRenderer<>(ctx, t));
         }
+        event.registerEntityRenderer(ModEntities.CURSES.get(CurseType.KENJAKU).get(),
+                ctx -> new KenjakuRenderer(ctx));
     }
 
     private CurseClient() {}

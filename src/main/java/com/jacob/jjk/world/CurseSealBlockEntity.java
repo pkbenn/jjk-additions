@@ -145,6 +145,7 @@ public class CurseSealBlockEntity extends BlockEntity {
                 out.add(CurseType.ROKUROKUBI);
             }
             case CHAPEL -> out.add(CurseType.RIKA);   // she needs no company
+            case GATE -> out.add(CurseType.KENJAKU);   // JJK Additions: he keeps his own company (stored)
         }
         return out;
     }
@@ -155,8 +156,8 @@ public class CurseSealBlockEntity extends BlockEntity {
         Vec3 c = Vec3.atBottomCenterOf(worldPosition);
         for (int i = 0; i < roster.size(); i++) {
             CurseType t = roster.get(i);
-            boolean boss = i == 0 && (kind == SiteKind.WOMB || kind == SiteKind.SANCTUM || kind == SiteKind.CHAPEL);
-            double a = i * Math.PI * 2 / roster.size() + sl.random.nextDouble() * 0.5, rad = kind == SiteKind.CHAPEL ? 0 : boss ? 2.5 : 4 + sl.random.nextDouble() * 2;
+            boolean boss = i == 0 && (kind == SiteKind.WOMB || kind == SiteKind.SANCTUM || kind == SiteKind.CHAPEL || kind == SiteKind.GATE);
+            double a = i * Math.PI * 2 / roster.size() + sl.random.nextDouble() * 0.5, rad = kind == SiteKind.CHAPEL || kind == SiteKind.GATE ? 0 : boss ? 2.5 : 4 + sl.random.nextDouble() * 2;
             Vec3 at = c.add(Math.cos(a) * rad, 0, Math.sin(a) * rad);
             Entity e = spawn(sl, t, at);
             if (e != null) held.add(e.getUUID());
@@ -172,6 +173,7 @@ public class CurseSealBlockEntity extends BlockEntity {
             case WOMB -> "The womb splits open - a Finger Bearer crawls out";
             case SANCTUM -> "A Special Grade curse breaks its seal";
             case CHAPEL -> "The ring's seal shatters - the Queen of Curses wakes";
+            case GATE -> "The seal was already broken. Someone is here, reading";
         };
         for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, new AABB(worldPosition).inflate(40), p -> true))
             Sorcery.title(p, Component.literal(kind == SiteKind.SANCTUM || kind == SiteKind.WOMB || kind == SiteKind.CHAPEL ? "SEAL BROKEN" : "").withStyle(ChatFormatting.DARK_RED),
@@ -254,6 +256,7 @@ public class CurseSealBlockEntity extends BlockEntity {
             case WOMB -> 150;
             case SANCTUM -> 250;
             case CHAPEL -> 400;
+            case GATE -> 300;
         };
     }
 

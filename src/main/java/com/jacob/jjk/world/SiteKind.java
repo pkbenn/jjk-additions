@@ -7,7 +7,9 @@ public enum SiteKind {
     WOMB("womb", 34, -46, 33, 20, 46),
     SANCTUM("sanctum", 38, -3, 48, 24, 3),
     /** The Ruined Chapel: Rika's. The rarest of all, and the only place she's ever found. */
-    CHAPEL("chapel", 40, -2, 57, 24, 2);
+    CHAPEL("chapel", 40, -2, 57, 24, 2),
+    /** JJK Additions: the Sealed Gate, Kenjaku's. */
+    GATE("gate", 24, -2, 22, 24, 2);
 
     public final String id;
     /** Half-width of its footprint, how far below and above its base it reaches, and how close a player wakes it. */

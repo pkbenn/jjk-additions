@@ -1,0 +1,8 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "gate",
+  "biomes": "#jjk:has_structure/cursed_gate",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

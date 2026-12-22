@@ -31,7 +31,9 @@ public enum CurseType {
     RIKA("rika", "Rika", 4, 400, false, 1.6f, 4.4f, 1.0f, 1.4f, 0xE8E2EE, 0xFF5FB4, RikaEntity::new, RikaEntity::createAttributes),
     // the King of Curses: only ever called up at a Finger Altar or out of a twenty-finger vessel
     SUKUNA("sukuna", "Ryomen Sukuna", 4, 1000, false, 1.1f, 3.0f, 1.0f, 1.0f, 0x1E1418, 0xC8102E,
-            com.jacob.jjk.sukuna.SukunaEntity::new, com.jacob.jjk.sukuna.SukunaEntity::createAttributes);
+            com.jacob.jjk.sukuna.SukunaEntity::new, com.jacob.jjk.sukuna.SukunaEntity::createAttributes),
+    // JJK Additions: the secondary final boss. At the Sealed Gate, or taking over a cleared boss site; never absorbed
+    KENJAKU("kenjaku", "Kenjaku", 4, 800, false, 0.6f, 1.8f, 1.0f, 0.5f, 0x15121A, 0x7A1E2E, KenjakuEntity::new, KenjakuEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 

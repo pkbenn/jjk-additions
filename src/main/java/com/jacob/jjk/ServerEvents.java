@@ -163,7 +163,8 @@ public final class ServerEvents {
         if (killer instanceof com.jacob.jjk.shadows.ShikigamiEntity s && !s.isWild() && s.owner() != null) killer = s.owner();   // a shikigami's kill is its summoner's
         if (killer instanceof CurseEntity c && c.isServant()) killer = c.master();   // and an absorbed curse's kill is its master's
         if (victim instanceof CurseEntity vc && vc.isServant()) return;   // someone's released curse: no XP, no drops
-        boolean boss = victim instanceof CurseEntity bc && com.jacob.jjk.curse.BossRewards.isBoss(bc.curseType());
+        boolean stored = com.jacob.jjk.curse.Kenjaku.stored(victim);   // JJK Additions: Kenjaku's stored copies drop nothing of their own
+        boolean boss = !stored && victim instanceof CurseEntity bc && com.jacob.jjk.curse.BossRewards.isBoss(bc.curseType());
         if (boss)   // everyone who fought it gets their own reward, however it died
             com.jacob.jjk.curse.BossRewards.reward(((CurseEntity) victim).curseType(), victim, killer instanceof ServerPlayer kp ? kp : null);
         if (victim instanceof CurseEntity sc) shareXp(sc, killer instanceof ServerPlayer kp ? kp : null);   // JJK Additions
@@ -187,7 +188,8 @@ public final class ServerEvents {
                         .withStyle(ChatFormatting.AQUA), true);
             }
             chance = ct == CurseType.FINGER_BEARER ? 1f : ct == CurseType.SUKUNA ? 0 : 0.01f + ct.grade * 0.02f;   // (Sukuna drops his own)
-            if (!boss) {   // (a boss's cores, relics and fingers came from BossRewards, per fighter)
+            if (stored) chance = 0;
+            else if (!boss) {   // (a boss's cores, relics and fingers came from BossRewards, per fighter)
                 com.jacob.jjk.tool.ToolEvents.curseDrops(ct, victim);
                 com.jacob.jjk.armor.CursedArmor.curseDrops(ct, victim);
             } else if (ct != CurseType.FINGER_BEARER) chance = 0;

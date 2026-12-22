@@ -18,6 +18,11 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue BOSS_COMBAT_ARENA, BOSS_COMBAT_NATURAL, BOSS_REGEN_PERCENT, BOSS_LEASH, BOSS_RETARGET_SECONDS, BOSS_KNOCKBACK_RESISTANCE, BOSS_SUMMON_OWNER_RANGE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_FRAGMENTS, TOP_BOSS_RESPAWN_FRAGMENTS;
     public static final ModConfigSpec.DoubleValue LURE_XP_MULT;
+    public static final ModConfigSpec.DoubleValue KENJAKU_REVEAL_RANGE, KENJAKU_RELEASE_SECONDS, KENJAKU_COPY_HEALTH, KENJAKU_TAKEOVER_MINUTES, KENJAKU_TAKEOVER_CHANCE, KENJAKU_STITCH_RANGE, KENJAKU_HUNT_CHANCE, KENJAKU_HUNT_LEAVE_MINUTES,
+            KENJAKU_GRAVITY_RANGE, KENJAKU_GRAVITY_SECONDS, KENJAKU_GRAVITY_COOLDOWN, KENJAKU_GRAVITY_DAMAGE,
+            KENJAKU_UZUMAKI_HEALTH, KENJAKU_UZUMAKI_BASE, KENJAKU_UZUMAKI_PER_COPY, KENJAKU_UZUMAKI_COOLDOWN;
+    public static final ModConfigSpec.IntValue KENJAKU_HUNT_MIN_GRADE;
+    public static final ModConfigSpec.IntValue KENJAKU_MAX_COPIES;
     public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE,
             FINGER_HEALTH, FINGER_DAMAGE, FINGER_ENERGY, FINGER_XP;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
@@ -57,7 +62,7 @@ public final class ServerConfig {
         SPECIAL_MIN_HEALTH = b.comment("Special Grade curses never have less max health than this (after the multiplier).")
                 .defineInRange("specialGradeMinHealth", 1500.0, 0.0, 1000000.0);
         BOSS_HEALTH = b.comment("Exact max health for particular curses, overriding the two settings above. Format: curse_id=health.")
-                .defineListAllowEmpty("bossHealth", java.util.List.of("sukuna=5000"), () -> "sukuna=5000", o -> o instanceof String str && str.matches("[a-z_]+=[0-9.]+"));
+                .defineListAllowEmpty("bossHealth", java.util.List.of("sukuna=5000", "kenjaku=4200"), () -> "sukuna=5000", o -> o instanceof String str && str.matches("[a-z_]+=[0-9.]+"));
         GRADE_XP_MULT = b.comment("Multiplier on the total XP each sorcerer grade needs.")
                 .defineInRange("gradeXpMultiplier", 3.0, 0.1, 100.0);
         KILL_XP_MULT = b.comment("Multiplier on the grade XP every kill (and every absorbed curse) gives.")
@@ -131,6 +136,44 @@ public final class ServerConfig {
                 .defineInRange("topBossRespawnFragments", 4, 0, 1024);
         LURE_XP_MULT = b.comment("XP multiplier for curses brought back by a Curse Lure.")
                 .defineInRange("luredCurseXpMultiplier", 0.5, 0.0, 1.0);
+        b.pop();
+        b.comment("JJK Additions: Kenjaku, the secondary final boss.").push("kenjaku");
+        KENJAKU_REVEAL_RANGE = b.comment("A player this close (in blocks) to the disguised Kenjaku makes him reveal himself. Hitting him does too.")
+                .defineInRange("revealRange", 6.0, 1.0, 64.0);
+        KENJAKU_MAX_COPIES = b.comment("Most stored disasters he can have out at once.")
+                .defineInRange("maxStoredAlive", 2, 0, 8);
+        KENJAKU_RELEASE_SECONDS = b.comment("Seconds from one release to the next (counted from the release, so killing them fast doesn't speed him up).")
+                .defineInRange("releaseSeconds", 20.0, 1.0, 600.0);
+        KENJAKU_COPY_HEALTH = b.comment("A stored disaster's health as a share of the real boss's.")
+                .defineInRange("storedHealthShare", 0.5, 0.05, 1.0);
+        KENJAKU_TAKEOVER_MINUTES = b.comment("Minutes between takeover rolls for players standing in a cleared boss site.")
+                .defineInRange("takeoverMinutes", 10.0, 1.0, 1440.0);
+        KENJAKU_TAKEOVER_CHANCE = b.comment("Chance per roll, per player in a cleared boss site, that Kenjaku appears there in disguise (never while another Kenjaku is alive).")
+                .defineInRange("takeoverChance", 0.02, 0.0, 1.0);
+        KENJAKU_STITCH_RANGE = b.comment("Kenjaku's Stitch (trophy): curses don't notice the carrier beyond this many blocks.")
+                .defineInRange("stitchRange", 8.0, 0.0, 64.0);
+        KENJAKU_HUNT_CHANCE = b.comment("Chance each nightfall, rolled for every player at or above huntMinGrade, that Kenjaku comes for them (never while another Kenjaku is alive).")
+                .defineInRange("huntChance", 0.005, 0.0, 1.0);
+        KENJAKU_HUNT_MIN_GRADE = b.comment("Lowest grade he hunts: 0 = Grade 4, 1 = Grade 3, 2 = Grade 2, 3 = Grade 1, 4 = Special Grade.")
+                .defineInRange("huntMinGrade", 2, 0, 4);
+        KENJAKU_HUNT_LEAVE_MINUTES = b.comment("After sunrise, a hunting Kenjaku leaves once he has gone this many real minutes without a fight.")
+                .defineInRange("huntLeaveMinutes", 5.0, 0.0, 120.0);
+        KENJAKU_GRAVITY_RANGE = b.comment("Gravity: pins every player within this many blocks to the ground (and drops anyone flying).")
+                .defineInRange("gravityRange", 10.0, 0.0, 64.0);
+        KENJAKU_GRAVITY_SECONDS = b.comment("How long Gravity holds them down.")
+                .defineInRange("gravitySeconds", 2.0, 0.0, 30.0);
+        KENJAKU_GRAVITY_COOLDOWN = b.comment("Seconds between Gravity casts.")
+                .defineInRange("gravityCooldownSeconds", 30.0, 1.0, 600.0);
+        KENJAKU_GRAVITY_DAMAGE = b.comment("Damage from the slam, before the curse damage multiplier.")
+                .defineInRange("gravityDamage", 3.0, 0.0, 100.0);
+        KENJAKU_UZUMAKI_HEALTH = b.comment("Maximum: Uzumaki: he only uses it below this share of his health, and only with stored copies out to swallow.")
+                .defineInRange("uzumakiBelowHealth", 0.3, 0.0, 1.0);
+        KENJAKU_UZUMAKI_BASE = b.comment("The beam's damage before any copies, before the curse damage multiplier.")
+                .defineInRange("uzumakiBaseDamage", 5.0, 0.0, 500.0);
+        KENJAKU_UZUMAKI_PER_COPY = b.comment("Extra beam damage for every copy he swallows, before the curse damage multiplier.")
+                .defineInRange("uzumakiDamagePerCopy", 8.0, 0.0, 500.0);
+        KENJAKU_UZUMAKI_COOLDOWN = b.comment("Seconds between Uzumaki beams.")
+                .defineInRange("uzumakiCooldownSeconds", 30.0, 1.0, 600.0);
         b.pop();
         SPEC = b.build();
     }

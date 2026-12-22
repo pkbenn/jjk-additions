@@ -54,6 +54,7 @@ public final class AdditionsChecks {
             phase3(server.overworld());
             phase4(server.overworld());
             phase5(server.overworld());
+            phase6(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);
             fail++;
@@ -552,6 +553,172 @@ public final class AdditionsChecks {
         lured.getPersistentData().putBoolean("jjk_lured", true);
         check("curses brought back by a Curse Lure give 50% XP", com.jacob.jjk.world.Respawns.xp(lured, 20) == 10 && com.jacob.jjk.world.Respawns.xp(p, 20) == 20, "");
         lured.discard();
+    }
+
+    static List<CurseEntity> copiesOf(ServerLevel level, Entity k) {
+        return level.getEntitiesOfClass(CurseEntity.class, new net.minecraft.world.phys.AABB(k.blockPosition()).inflate(64),
+                c -> c.isAlive() && com.jacob.jjk.curse.Kenjaku.stored(c) && k.getUUID().equals(c.getPersistentData().getUUID(com.jacob.jjk.curse.Kenjaku.STORED_TAG)));
+    }
+
+    static com.jacob.jjk.curse.KenjakuEntity kenjaku(ServerLevel level, double x, net.minecraft.world.phys.AABB arena) {
+        com.jacob.jjk.curse.KenjakuEntity k = spawn(level, ModEntities.type(CurseType.KENJAKU), x);
+        com.jacob.jjk.curse.BossArena.setArena(k, arena, k.position());
+        return k;
+    }
+
+    static void phase6(ServerLevel level) {
+        var arena = new net.minecraft.world.phys.AABB(-40, 190, -20, 40, 215, 20);
+        var p = fake(level, "kenjaku_fighter");
+        p.moveTo(30.5, 201, 0.5, 0, 0);
+        List<net.minecraft.server.level.ServerPlayer> players = List.of(p);
+
+        // health and reward: second only to Sukuna
+        var k = kenjaku(level, 0.5, arena);
+        CurseEntity sukuna = spawn(level, ModEntities.type(CurseType.SUKUNA), -10.5);
+        check("Kenjaku has 4200 health, Sukuna more", k.getMaxHealth() == 4200 && sukuna.getMaxHealth() > k.getMaxHealth(), k.getMaxHealth() + " vs Sukuna " + sukuna.getMaxHealth());
+        sukuna.discard();
+        var dk = new com.jacob.jjk.sorcery.SorcererData();
+        dk.bossesBeaten.add(CurseType.KENJAKU.id);
+        var ds = new com.jacob.jjk.sorcery.SorcererData();
+        ds.bossesBeaten.add(CurseType.SUKUNA.id);
+        int hk = com.jacob.jjk.curse.BossRewards.bonusHealth(dk), hs = com.jacob.jjk.curse.BossRewards.bonusHealth(ds);
+        int ek = com.jacob.jjk.curse.BossRewards.bonusEnergy(dk), es = com.jacob.jjk.curse.BossRewards.bonusEnergy(ds);
+        check("Sukuna's reward stays higher (boon health and energy, kill XP)", hk > 0 && hk < hs && ek < es && CurseType.KENJAKU.xp < CurseType.SUKUNA.xp,
+                "Kenjaku +" + hk + " hp +" + ek + " ce " + CurseType.KENJAKU.xp + " xp; Sukuna +" + hs + " hp +" + es + " ce " + CurseType.SUKUNA.xp + " xp");
+        check("calling Kenjaku back costs the top rate", com.jacob.jjk.world.Respawns.cost(level.getServer(),
+                new com.jacob.jjk.world.Respawns.Target(CurseType.KENJAKU, arena, "check:kj" + UUID.randomUUID(), true)) == 4, "");
+
+        // disguised: no damage at all; anything but a player's hit leaves him be, a player's hit or a player close by reveals him
+        float h0 = hp(k);
+        k.invulnerableTime = 0;
+        k.hurt(level.damageSources().magic(), 50);
+        boolean stillHidden = k.disguised();
+        k.invulnerableTime = 0;
+        k.hurt(level.damageSources().playerAttack(p), 50);
+        check("he can't be damaged before the reveal", hp(k) == h0 && stillHidden, h0 + " -> " + hp(k));
+        check("a player's hit reveals him", !k.disguised(), "");
+        var k2 = kenjaku(level, -30.5, arena);
+        k2.nearReveal(players);   // p is 61 blocks off
+        boolean far = k2.disguised();
+        p.moveTo(-26.5, 201, 0.5, 0, 0);
+        k2.nearReveal(players);
+        check("a player within 6 blocks reveals him (not from far off)", far && !k2.disguised(), "");
+        k2.discard();
+        p.moveTo(30.5, 201, 0.5, 0, 0);
+
+        // releases: never more than 2 out, never the same twice running
+        long t0 = (level.getGameTime() / 20 + 1) * 20;
+        int max = 0, released = 0;
+        java.util.Set<UUID> seen = new java.util.HashSet<>();
+        List<CurseType> order = new java.util.ArrayList<>();
+        for (long t = t0; t < t0 + 120 * 20; t++) {
+            k.tickFight(level, t, players);
+            var out = copiesOf(level, k);
+            for (CurseEntity c : out) if (seen.add(c.getUUID())) { released++; order.add(c.curseType()); }
+            max = Math.max(max, out.size());
+            p.setHealth(p.getMaxHealth());
+        }
+        boolean repeats = false;
+        for (int i = 1; i < order.size(); i++) if (order.get(i) == order.get(i - 1)) repeats = true;
+        check("never more than 2 stored disasters out at once", released >= 2 && max <= 2, "released " + released + ", most at once " + max + " " + order);
+        check("never the same disaster twice in a row", !repeats, order.toString());
+
+        // a copy: half the real boss's health, no signature reward, half XP
+        var copy = copiesOf(level, k).get(0);
+        CurseEntity real = spawn(level, ModEntities.type(copy.curseType()), -20.5);
+        check("a stored copy has 50% of the real boss's health", Math.abs(copy.getMaxHealth() - real.getMaxHealth() * 0.5f) < 0.5f, copy.getMaxHealth() + " vs " + real.getMaxHealth());
+        real.discard();
+        check("a stored copy gives half XP", com.jacob.jjk.world.Respawns.xp(copy, 100) == 50, "");
+        int remnants0 = 0;
+        for (var st : p.getInventory().items) if (st.is(com.jacob.jjk.world.Respawns.REMNANT.get())) remnants0 += st.getCount();
+        copy.invulnerableTime = 0;
+        copy.hurt(level.damageSources().playerAttack(p), 1_000_000);
+        int remnants1 = 0, hearts = 0;
+        for (var st : p.getInventory().items) {
+            if (st.is(com.jacob.jjk.world.Respawns.REMNANT.get())) remnants1 += st.getCount();
+            if (com.jacob.jjk.curse.BossRewards.trophies().contains(st.getItem())) hearts++;
+        }
+        check("killing a stored copy gives no signature reward (no trophy, no remnant)", !copy.isAlive() && remnants1 == remnants0 && hearts == 0, "dead " + !copy.isAlive() + ", remnants " + remnants0 + " -> " + remnants1 + ", trophies " + hearts);
+
+        // killing them the moment they appear doesn't speed him up: 20 s between releases
+        List<Long> at = new java.util.ArrayList<>();
+        long t1 = (t0 + 120 * 20) / 20 * 20 + 20;
+        for (long t = t1; t < t1 + 90 * 20; t++) {
+            k.tickFight(level, t, players);
+            for (CurseEntity c : copiesOf(level, k)) {
+                if (seen.add(c.getUUID())) at.add(t);
+                c.discard();
+            }
+            p.setHealth(p.getMaxHealth());
+        }
+        long gap = Long.MAX_VALUE;
+        for (int i = 1; i < at.size(); i++) gap = Math.min(gap, at.get(i) - at.get(i - 1));
+        check("killing them quickly does not beat the 20 s cooldown", at.size() >= 3 && gap >= 400, at.size() + " releases, shortest gap " + gap + " ticks");
+
+        // Gravity and Maximum: Uzumaki
+        p.moveTo(4.5, 201, 0.5, 0, 0);
+        int pinned = k.gravity(level);
+        check("Gravity pins a player in range to the ground", pinned >= 1 && p.getDeltaMovement().y < -1 && p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "pinned " + pinned + ", dy " + p.getDeltaMovement().y);
+        p.setHealth(p.getMaxHealth());
+        for (long t = t1 + 90 * 20; copiesOf(level, k).size() < 2 && t < t1 + 200 * 20; t++) k.tickFight(level, t, players);
+        int n = k.uzumakiStart(level);
+        check("Uzumaki swallows his copies and hits harder for each", n == 2 && copiesOf(level, k).isEmpty() && k.uzumakiDamage() == 5 + 2 * 8, "swallowed " + n + ", damage " + k.uzumakiDamage());
+
+        // summons vanish when he dies, and when he resets (and he disguises again)
+        for (long t = t1 + 300 * 20; copiesOf(level, k).isEmpty() && t < t1 + 400 * 20; t++) k.tickFight(level, t, players);
+        int before = copiesOf(level, k).size();
+        long tr = (t1 + 400 * 20) / 20 * 20;
+        for (long t = tr; t <= tr + 8 * 20; t += 20) k.tickFight(level, t, List.of());
+        check("with nobody in his arena he resets: copies gone, disguised again", before >= 1 && copiesOf(level, k).isEmpty() && k.disguised(), "copies before " + before);
+        k.reveal(p);
+        for (long t = tr + 400; copiesOf(level, k).isEmpty() && t < tr + 400 + 60 * 20; t++) k.tickFight(level, t, players);
+        int before2 = copiesOf(level, k).size();
+        k.hurt(level.damageSources().genericKill(), Float.MAX_VALUE);
+        check("his copies vanish when he dies", before2 >= 1 && !k.isAlive() && copiesOf(level, k).isEmpty(), "copies before " + before2);
+        k.discard();
+
+        // Kenjaku's Stitch
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.jacob.jjk.curse.BossRewards.KENJAKUS_STITCH.get()));
+        CurseEntity farCurse = spawn(level, ModEntities.type(CurseType.GLUTTON), 18.5);
+        CurseEntity nearCurse = spawn(level, ModEntities.type(CurseType.GLUTTON), 6.5);
+        p.moveTo(2.5, 201, 0.5, 0, 0);
+        farCurse.setTarget(p);
+        nearCurse.setTarget(p);
+        check("Kenjaku's Stitch: curses beyond 8 blocks don't notice the carrier", farCurse.getTarget() == null && nearCurse.getTarget() == p, "");
+        farCurse.discard();
+        nearCurse.discard();
+
+        // the night hunt: Grade 2+, only one Kenjaku at a time, leaves after sunrise once calm for 5 minutes
+        Sorcery_xp(p, 100000);
+        var other = kenjaku(level, -35.5, arena);
+        var none = com.jacob.jjk.curse.Kenjaku.hunt(level, players, level.random, 1.0);
+        check("no hunt (or takeover) while another Kenjaku is alive", none == null && com.jacob.jjk.curse.Kenjaku.takeover(level, players, level.random, 1.0) == null, "");
+        other.discard();
+        var low = fake(level, "kenjaku_grade4");
+        check("Grade 3 and 4 players are never hunted", com.jacob.jjk.curse.Kenjaku.hunt(level, List.of(low), level.random, 1.0) == null, "");
+        var hunter = com.jacob.jjk.curse.Kenjaku.hunt(level, players, level.random, 1.0);
+        check("a Grade 2+ player can be hunted at night: he comes revealed, after them", hunter != null && !hunter.disguised() && hunter.hunter && hunter.getTarget() == p, "");
+        if (hunter != null) {
+            long day = level.getDayTime();
+            level.setDayTime(1000);
+            hunter.setTarget(null);
+            hunter.setNoAi(true);
+            long th = (level.getGameTime() / 20 + 1) * 20;
+            for (long t = th; t <= th + 4 * 60 * 20; t += 20) hunter.tickFight(level, t, List.of());
+            boolean stayed = hunter.isAlive() && !hunter.isRemoved();
+            for (long t = th + 4 * 60 * 20; t <= th + 5 * 60 * 20 + 40; t += 20) hunter.tickFight(level, t, List.of());
+            check("after sunrise he leaves once he's gone 5 real minutes without a fight", stayed && hunter.isRemoved(), "after 4 min: " + stayed + ", after 5: removed " + hunter.isRemoved());
+            level.setDayTime(day);
+            hunter.discard();
+        }
+
+        // the Sealed Gate exists
+        check("the Sealed Gate's structure and template load", level.getServer().getStructureManager().get(JJKMod.id("gate")).isPresent()
+                && level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).containsKey(JJKMod.id("cursed_gate")), "");
+    }
+
+    static void Sorcery_xp(net.minecraft.world.entity.player.Player p, int xp) {
+        com.jacob.jjk.sorcery.Sorcery.data(p).xp = xp;
     }
 
     private AdditionsChecks() {}
