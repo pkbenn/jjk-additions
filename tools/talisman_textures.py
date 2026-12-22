@@ -1,7 +1,8 @@
 """Summoning Talismans: a paper seal with each boss's own ink colour and mark."""
 from PIL import Image, ImageColor
 
-INK = {k: v for k, v in {'finger_bearer': '#9B1B30', 'cinder_disaster': '#FF8A20', 'grove_disaster': '#4E8A3A', 'tide_disaster': '#1FA89A', 'flesh_disaster': '#7FA8C8', 'rika': '#FF5FB4', 'sukuna': '#C8102E', 'kenjaku': '#6B2FA0'}.items()}
+INK = {k: v for k, v in {'finger_bearer': '#9B1B30', 'cinder_disaster': '#FF8A20', 'grove_disaster': '#4E8A3A', 'tide_disaster': '#1FA89A', 'flesh_disaster': '#7FA8C8', 'rika': '#FF5FB4', 'sukuna': '#C8102E', 'kenjaku': '#6B2FA0',
+                                   'nine_tailed_courtesan': '#2FA8A0', 'pox_mother': '#6E8A2A', 'gashadokuro': '#8A3A24', 'quake_catfish': '#5A4AA0'}.items()}
 # 6x8 marks, one per boss: finger, flame, leaf, wave, hand-stitched face, ring, four eyes, stitched brow
 MARK = {
     "finger_bearer": ["..##..", "..##..", "..##..", ".###..", ".####.", ".####.", "..##..", "..##.."],
@@ -12,6 +13,11 @@ MARK = {
     "rika": ["..##..", ".####.", "..##..", ".####.", "##..##", "#....#", "##..##", ".####."],
     "sukuna": ["##..##", ".#..#.", "......", "##..##", ".#..#.", "......", "#.##.#", ".####."],
     "kenjaku": [".#..#.", "######", ".#..#.", "......", ".####.", "#.##.#", "##..##", ".####."],
+    # JJK Additions Phase 7: a fan of tails, a coffin, a skull, a whiskered fish
+    "nine_tailed_courtesan": ["#.##.#", "#.##.#", ".####.", "#.##.#", ".####.", "..##..", "..##..", ".####."],
+    "pox_mother": ["..##..", ".####.", "######", "##..##", ".####.", ".####.", ".####.", "..##.."],
+    "gashadokuro": [".####.", "######", "#.##.#", "#.##.#", "######", ".#..#.", ".####.", ".#.#.."],
+    "quake_catfish": ["#....#", ".#..#.", ".####.", "#.##.#", "######", ".####.", "..##..", ".#..#."],
 }
 
 

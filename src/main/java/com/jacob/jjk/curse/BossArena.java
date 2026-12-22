@@ -157,7 +157,7 @@ public final class BossArena {
         if (!boss(boss) || !active(boss) || !(boss.level() instanceof ServerLevel sl)) return;
         State s = state(boss);
         Vec3 home = home(boss);
-        if (!inside(boss, boss.position())) {   // dragged, knocked or wandered out: back it goes
+        if (!inside(boss, boss.position()) || boss.getY() < sl.getMinBuildHeight() + 2) {   // dragged, knocked, wandered or fallen out: back it goes
             goHome(boss, home);
             return;
         }
@@ -191,7 +191,13 @@ public final class BossArena {
         // 6 s without reaching its target (it left, or it's perched out of reach): someone else inside, or pull it in
         ServerPlayer other = nearest(boss, here, t);
         if (other != null) boss.setTarget(other);
-        else if (t instanceof ServerPlayer sp && here.contains(sp)) gapClose(boss, sp);
+        else if (t instanceof ServerPlayer sp && here.contains(sp)) {
+            if (safePull(sl, boss.position(), sp.position())) gapClose(boss, sp);
+            else {   // never drag anyone over a drop or lava: it comes to them instead
+                Vec3 at = Kenjaku.spot(sl, sp, sp.getBoundingBox().inflate(8, 8, 8), sl.random, 3, 4);
+                if (!at.equals(sp.position()) && inside(boss, at)) boss.teleportTo(at.x, at.y, at.z);
+            }
+        }
         s.reach = now;
     }
 
@@ -199,6 +205,23 @@ public final class BossArena {
         ServerPlayer best = null;
         for (ServerPlayer p : here) if (p != not && (best == null || p.distanceToSqr(boss) < best.distanceToSqr(boss))) best = p;
         return best;
+    }
+
+    /** Is there floor, and no lava, all along the first ten blocks of the pull? */
+    public static boolean safePull(ServerLevel sl, Vec3 boss, Vec3 from) {
+        Vec3 d = boss.subtract(from).multiply(1, 0, 1);
+        double far = Math.min(10, d.length());
+        for (double k = 1; k <= far; k++) {
+            Vec3 p = from.add(d.normalize().scale(k));
+            var m = net.minecraft.core.BlockPos.containing(p.x, p.y + 1, p.z).mutable();
+            boolean floor = false;
+            for (int i = 0; i < 12 && !floor; i++, m.move(0, -1, 0)) {
+                if (sl.getFluidState(m).is(net.minecraft.tags.FluidTags.LAVA)) return false;
+                floor = !sl.getBlockState(m).getCollisionShape(sl, m).isEmpty();
+            }
+            if (!floor) return false;
+        }
+        return true;
     }
 
     /** The gap-closer: the boss's cursed energy yanks its target off whatever it's perched on and toward it. */

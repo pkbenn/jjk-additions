@@ -56,7 +56,7 @@ public class TekeTekeEntity extends CurseEntity {
     }
 
     public void startDash() {
-        dashWindup = 6;
+        dashWindup = 10;   // JJK Additions: was 6, too fast to see
         dashCooldown = 60 + random.nextInt(40);
         playAction("dash");
         getNavigation().stop();

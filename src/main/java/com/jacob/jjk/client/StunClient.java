@@ -21,6 +21,14 @@ public final class StunClient {
         return p != null && p.hasEffect(ModEffects.STUNNED);
     }
 
+    /** JJK Additions: controls turned around by the Kunekune. */
+    @SubscribeEvent
+    public static void onReversed(MovementInputUpdateEvent event) {
+        if (!event.getEntity().hasEffect(ModEffects.REVERSED)) return;
+        event.getInput().forwardImpulse *= -1;
+        event.getInput().leftImpulse *= -1;
+    }
+
     @SubscribeEvent
     public static void onMove(MovementInputUpdateEvent event) {
         if (!event.getEntity().hasEffect(ModEffects.STUNNED)) return;

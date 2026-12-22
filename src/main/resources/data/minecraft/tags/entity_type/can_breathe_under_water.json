@@ -1,1 +1,10 @@
-{"replace": false, "values": ["jjk:tide_disaster"]}
+{
+  "replace": false,
+  "values": [
+    "jjk:tide_disaster",
+    "jjk:nure_onna",
+    "jjk:quake_catfish",
+    "jjk:sky_ray",
+    "jjk:okiku"
+  ]
+}

@@ -36,7 +36,7 @@ import java.util.UUID;
 @EventBusSubscriber(modid = JJKMod.MODID)
 public final class AdditionsChecks {
     public static final boolean ENABLED = Boolean.getBoolean("jjk.additionstest");
-    private static final Logger LOG = LoggerFactory.getLogger("JJK-Additions");
+    static final Logger LOG = LoggerFactory.getLogger("JJK-Additions");
     private static int ticks, pass, fail;
 
     @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST, receiveCanceled = true)
@@ -51,6 +51,7 @@ public final class AdditionsChecks {
         if (++ticks == 1)   // load the test area well before the checks: the world's spawn (always loaded) is wherever the seed put it
             for (int cx = -3; cx <= 2; cx++)
                 for (int cz = -2; cz <= 1; cz++) server.overworld().setChunkForced(cx, cz, true);
+        if (ticks > 40 && Phase7Checks.live()) finish(server);
         if (ticks != 40) return;
         try {
             phase1(server.overworld());
@@ -59,10 +60,15 @@ public final class AdditionsChecks {
             phase4(server.overworld());
             phase5(server.overworld());
             phase6(server.overworld());
+            Phase7Checks.now(server.overworld());
+            Phase7Checks.plan(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);
             fail++;
         }
+    }
+
+    private static void finish(MinecraftServer server) {
         LOG.info("ADDITIONS CHECKS DONE: {} passed, {} failed", pass, fail);
         server.halt(false);
     }
@@ -97,7 +103,7 @@ public final class AdditionsChecks {
         double x = 1.5;
         for (CurseType t : CurseType.values()) {
             CurseEntity c = spawn(level, ModEntities.type(t), x);
-            x += 1.5;
+            x += 1.2;
             double base = c.getAttribute(Attributes.MAX_HEALTH).getBaseValue();
             LOG.info("TABLE {} ({}): base {} -> max {} (health {})", t.displayName, t.gradeName(), (int) base, (int) c.getMaxHealth(), (int) c.getHealth());
             if (t.isSpecial()) {
@@ -560,6 +566,7 @@ public final class AdditionsChecks {
         var home = new java.util.HashSet<CurseType>();
         for (var k : com.jacob.jjk.world.SiteKind.values()) for (int v = 0; v < 4; v++) home.add(com.jacob.jjk.world.Respawns.bossOf(k, v));
         home.add(CurseType.SUKUNA);   // (his altar)
+        for (CurseType c : CurseType.values()) if (com.jacob.jjk.curse.WildBosses.home(c) != null) home.add(c);   // (anywhere in its home dimension)
         var lost = java.util.Arrays.stream(CurseType.values()).filter(c -> c.isSpecial() && !home.contains(c)).toList();
         check("every Special Grade has a place it can be called back", lost.isEmpty(), "missing: " + lost);
 

@@ -27,6 +27,9 @@ public final class ModEffects {
     /** Transfigured: a soul being reshaped. Hurts every second; stacks (amplifier 0-2) from Idle Transfiguration. */
     public static final DeferredHolder<MobEffect, MobEffect> TRANSFIGURED = EFFECTS.register("transfigured", Transfigured::new);
 
+    /** JJK Additions: the Kunekune got into your head. Left is right and forward is back (see StunClient). */
+    public static final DeferredHolder<MobEffect, MobEffect> REVERSED = EFFECTS.register("reversed", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xE8F0EC) {});
+
     /** Corruption: what Calamity armour does to its wearer. Amplifier 0-2 = hungry, whispering, withering. */
     public static final DeferredHolder<MobEffect, MobEffect> CORRUPTION = EFFECTS.register("corruption",
             () -> new MobEffect(net.minecraft.world.effect.MobEffectCategory.HARMFUL, 0x4A1060) {});

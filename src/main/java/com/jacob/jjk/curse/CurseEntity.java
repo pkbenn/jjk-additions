@@ -331,12 +331,22 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
 
     /** Server: may this player climb on? (A flying curse, released by them, with nobody on it.) */
     public boolean canBeRiddenBy(Player p) {
-        return rideable() && master == p && !isVehicle();
+        return rideable() && (isVehicle() ? hasPassenger(master) && getPassengers().size() < seats() : master == p);
+    }
+
+    /** JJK Additions: how many can ride. The master climbs on first and steers; anyone may take a free seat behind. */
+    public int seats() {
+        return 1;
+    }
+
+    /** JJK Additions: a mount that walks instead of flying. */
+    protected boolean groundMount() {
+        return false;
     }
 
     @Override
     protected net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
-        if (rideable() && hand == net.minecraft.world.InteractionHand.MAIN_HAND && p.getMainHandItem().isEmpty() && !isVehicle() && !p.isShiftKeyDown()) {
+        if (rideable() && hand == net.minecraft.world.InteractionHand.MAIN_HAND && p.getMainHandItem().isEmpty() && getPassengers().size() < seats() && !hasPassenger(p) && !p.isShiftKeyDown()) {
             if (level().isClientSide) return net.minecraft.world.InteractionResult.SUCCESS;   // (the server decides whose it is)
             if (canBeRiddenBy(p)) {
                 getNavigation().stop();
@@ -355,13 +365,15 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
 
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        return rideable() ? getPassengers().isEmpty() && passenger instanceof Player : super.canAddPassenger(passenger);
+        return rideable() ? getPassengers().size() < seats() && passenger instanceof Player : super.canAddPassenger(passenger);
     }
 
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
-        if (!level().isClientSide && passenger instanceof ServerPlayer sp) {
+        if (!level().isClientSide && master != null && passenger == master) ejectPassengers();   // nobody steers someone else's curse
+        if (!level().isClientSide && getPassengers().isEmpty() && rideable() && !groundMount()) setNoGravity(!(getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation));
+        if (!level().isClientSide && rideable() && passenger instanceof ServerPlayer sp) {
             sp.fallDistance = 0;
             sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 200, 0, false, false));   // (it may have been carrying them high up)
         }
@@ -369,7 +381,7 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
 
     @Override
     public void travel(Vec3 input) {
-        if (rideable() && getControllingPassenger() instanceof Player p && isControlledByLocalInstance()) {
+        if (rideable() && !groundMount() && getControllingPassenger() instanceof Player p && isControlledByLocalInstance()) {
             setYRot(p.getYRot());
             yRotO = getYRot();
             setXRot(p.getXRot() * 0.5f);
@@ -381,6 +393,7 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
             if (want.lengthSqr() < 0.0025) want = new Vec3(0, Math.sin(tickCount * 0.12) * 0.02, 0);   // hover
             Vec3 v = getDeltaMovement();
             setDeltaMovement(v.add(want.subtract(v).scale(0.18)));
+            resetFallDistance();
             move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
             calculateEntityAnimation(true);
             return;
@@ -393,6 +406,7 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
         super.tick();
         if (!level().isClientSide && rideable() && getControllingPassenger() instanceof ServerPlayer rider) {
             rider.fallDistance = 0;
+            if (!groundMount()) setNoGravity(true);   // JJK Additions: or the server kicks a hovering rider for flying
             getNavigation().stop();
             setTarget(null);
         }

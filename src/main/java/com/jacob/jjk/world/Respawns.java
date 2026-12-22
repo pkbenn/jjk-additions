@@ -70,6 +70,8 @@ public final class Respawns {
             case RIKA -> "the Ruined Chapel";
             case KENJAKU -> "the Sealed Gate";
             case SUKUNA -> "Sukuna's Altar (craft one and place it anywhere)";
+            case POX_MOTHER, GASHADOKURO -> "the Nether (anywhere with room for it)";
+            case NINE_TAILED_COURTESAN, QUAKE_CATFISH -> "the End (anywhere with room for it)";
             default -> "the " + t.displayName + "'s sanctum";
         };
     }
@@ -124,6 +126,13 @@ public final class Respawns {
         return b == null ? null : new Target(b, s.box);
     }
 
+    /** JJK Additions: a boss with no site of its own answers anywhere in its home dimension, and fights within its leash of there. */
+    public static Target target(ServerLevel sl, BlockPos at, CurseType calls) {
+        var home = com.jacob.jjk.curse.WildBosses.home(calls);
+        if (home == null) return target(sl, at);
+        return sl.dimension() == home ? new Target(calls, new AABB(at).inflate(40, 20, 40)) : null;
+    }
+
     static boolean sealHolds(ServerLevel sl, AABB box) {
         for (int cx = (int) Math.floor(box.minX) >> 4; cx <= (int) Math.floor(box.maxX) >> 4; cx++)
             for (int cz = (int) Math.floor(box.minZ) >> 4; cz <= (int) Math.floor(box.maxZ) >> 4; cz++) {
@@ -156,7 +165,10 @@ public final class Respawns {
         Entity e = CurseSealBlockEntity.spawn(sl, t.type, at);
         if (e == null || sl.getEntity(e.getUUID()) == null) return name + " didn't answer (it couldn't be placed here). Nothing was used up.";
         e.getPersistentData().putBoolean(CALLED_BACK, true);
-        if (e instanceof CurseEntity c) BossArena.setArena(c, t.box, c.position());
+        if (e instanceof CurseEntity c) {
+            if (com.jacob.jjk.curse.WildBosses.home(t.type) != null) BossArena.setLeash(c, c.position());
+            else BossArena.setArena(c, t.box, c.position());
+        }
         if (!admin) talisman.shrink(1);   // only once it's really back
         sl.playSound(null, at.x, at.y, at.z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2f, 0.6f);
         for (ServerPlayer o : sl.getEntitiesOfClass(ServerPlayer.class, t.box.inflate(16)))
@@ -221,7 +233,7 @@ public final class Respawns {
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
             if (level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
-                String why = respawn(sl, sp, stack, target(sl, sp.blockPosition()), false);
+                String why = respawn(sl, sp, stack, target(sl, sp.blockPosition(), boss), false);
                 if (why != null) {
                     sp.displayClientMessage(Component.literal(why).withStyle(ChatFormatting.RED), true);
                     return InteractionResultHolder.fail(stack);

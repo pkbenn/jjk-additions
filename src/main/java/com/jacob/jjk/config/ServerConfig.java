@@ -171,6 +171,7 @@ public final class ServerConfig {
         KENJAKU_UZUMAKI_COOLDOWN = b.comment("Seconds between Uzumaki beams.")
                 .defineInRange("uzumakiCooldownSeconds", 30.0, 1.0, 600.0);
         b.pop();
+        CurseNumbers.define(b);
         SPEC = b.build();
     }
 

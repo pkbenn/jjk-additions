@@ -55,6 +55,14 @@ public class KuchisakeOnnaEntity extends CurseEntity {
         goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.8));
     }
 
+    private int blinked = -100;
+
+    /** JJK Additions: half a second between appearing behind you and the scissors, so the sound is a warning. */
+    @Override
+    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
+        return tickCount - blinked >= 10 && super.doHurtTarget(target);
+    }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -79,6 +87,7 @@ public class KuchisakeOnnaEntity extends CurseEntity {
                 lookAt(target, 360, 360);
             }
             blinkCooldown = 100 + random.nextInt(60);
+            blinked = tickCount;
         }
     }
 }

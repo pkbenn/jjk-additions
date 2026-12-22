@@ -64,6 +64,17 @@ public final class BossRewards {
     public static final DeferredItem<Item> SHRINE_FANG = trophy("shrine_fang",
             "Carried: your cursed techniques hit 15% harder.");
 
+    // JJK Additions: Phase 7
+    public static final DeferredItem<Item> NINTH_TAIL = trophy("ninth_tail",
+            "Carried: one hit in ten strikes an illusion of you instead.");
+    public static final DeferredItem<Item> GRAVE_NAIL = trophy("grave_nail",
+            "Carried: poison and wither can't take hold of you.");
+    public static final DeferredItem<Item> GIANTS_VERTEBRA = trophy("giants_vertebra",
+            "Carried: nothing knocks you back.");
+    public static final DeferredItem<Item> QUAKE_BARBEL = trophy("quake_barbel",
+            "Carried: the ground catches you (no fall damage).");
+    public static final float TAIL_CHANCE = 0.1f;
+
     static final Map<CurseType, Boon> BOSSES = new EnumMap<>(CurseType.class);
 
     static {
@@ -74,6 +85,10 @@ public final class BossRewards {
         BOSSES.put(CurseType.FINGER_BEARER, new Boon(BEARERS_SHACKLE, 2, 20, 0));
         BOSSES.put(CurseType.RIKA, new Boon(PROMISE_RIBBON, 2, 20, 20));
         BOSSES.put(CurseType.SUKUNA, new Boon(SHRINE_FANG, 4, 50, 40));
+        BOSSES.put(CurseType.NINE_TAILED_COURTESAN, new Boon(NINTH_TAIL, 2, 10, 0));
+        BOSSES.put(CurseType.POX_MOTHER, new Boon(GRAVE_NAIL, 2, 10, 0));
+        BOSSES.put(CurseType.GASHADOKURO, new Boon(GIANTS_VERTEBRA, 2, 10, 0));
+        BOSSES.put(CurseType.QUAKE_CATFISH, new Boon(QUAKE_BARBEL, 2, 10, 0));
         BOSSES.put(CurseType.KENJAKU, new Boon(KenjakusChoice.ITEM, 3, 40, 30));   // JJK Additions: second only to Sukuna; his Choice comes with every kill
     }
 
@@ -201,6 +216,27 @@ public final class BossRewards {
         if (amount != event.getAmount()) event.setAmount(amount);
     }
 
+    /** JJK Additions: Ninth Tail. Only hits from something: starving and the void aren't fooled. */
+    @SubscribeEvent
+    public static void onIllusion(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || event.getSource().getEntity() == null || event.getSource().getEntity() == p || !carrying(p, NINTH_TAIL)
+                || p.getRandom().nextFloat() >= TAIL_CHANCE) return;
+        event.setCanceled(true);
+        p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 1, p.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
+    }
+
+    /** JJK Additions: Giant's Vertebra. */
+    @SubscribeEvent
+    public static void onKnockback(net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent event) {
+        if (event.getEntity() instanceof Player p && carrying(p, GIANTS_VERTEBRA)) event.setCanceled(true);
+    }
+
+    /** JJK Additions: Quake Barbel. */
+    @SubscribeEvent
+    public static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        if (event.getEntity() instanceof Player p && carrying(p, QUAKE_BARBEL)) event.setCanceled(true);
+    }
+
     /** Promise Ribbon: she won't let you die (once every ten minutes). First, so nothing else acts on a death that doesn't happen. */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onDeath(LivingDeathEvent event) {
@@ -236,6 +272,9 @@ public final class BossRewards {
                 p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
             } else if (stack.is(GROVE_SEED.get())) {
                 if (p.tickCount % 80 == 0 && p.getHealth() < p.getMaxHealth()) p.heal(1);
+            } else if (stack.is(GRAVE_NAIL.get())) {   // JJK Additions
+                p.removeEffect(MobEffects.POISON);
+                p.removeEffect(MobEffects.WITHER);
             } else if (stack.is(TIDE_PEARL.get())) {
                 if (p.isInWater()) {
                     p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, true));

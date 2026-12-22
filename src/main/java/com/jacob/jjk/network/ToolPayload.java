@@ -48,7 +48,9 @@ public record ToolPayload(int action, int entityId, int value) implements Custom
                 case RESONANCE_BEAT -> ToolEvents.resonanceBeat(sp, p.entityId(), p.value());
                 case UNRAVEL -> com.jacob.jjk.tool.BatchThree.unravel(sp, p.entityId(), p.value());
                 case RATIO_AIM -> ToolEvents.ratioAim(sp, p.entityId());
-                case BREAK_BEAT -> com.jacob.jjk.prison.PrisonRealm.breakBeat(sp, p.entityId(), p.value());
+                case BREAK_BEAT -> {
+                    if (!com.jacob.jjk.curse.Snares.beat(sp, p.entityId(), p.value())) com.jacob.jjk.prison.PrisonRealm.breakBeat(sp, p.entityId(), p.value());
+                }
                 case REINFORCE -> com.jacob.jjk.prison.PrisonRealm.reinforce(sp, p.value());
                 case REACH -> com.jacob.jjk.innate.IdleDeathGamble.answer(sp, p.value());
                 case SWING -> com.jacob.jjk.tool.ToolSwings.swing(sp);

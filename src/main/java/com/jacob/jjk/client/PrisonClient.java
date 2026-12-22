@@ -67,6 +67,10 @@ public final class PrisonClient {
     static long lastHitAt = -1;
 
     public static void startBreak(int ph, int beats, int intervalTicks, int seed) {
+        if (beats <= 0) {   // JJK Additions: a curse let go before you were done
+            if (breaking()) endBreak(2);
+            return;
+        }
         long t0 = System.currentTimeMillis() + 1500;   // a moment to get ready
         Random r = new Random(seed);
         beatAt = new long[beats];
@@ -77,7 +81,7 @@ public final class PrisonClient {
             t += (intervalTicks + jitter) * 50L;
         }
         phase = ph;
-        goodMs = ph == 1 ? 150 : ph == 2 ? 120 : 95;
+        goodMs = ph == 0 ? 170 : ph == 1 ? 150 : ph == 2 ? 120 : 95;
         beatIdx = 0;
         breakStart = System.currentTimeMillis();
         result = -1;
@@ -270,14 +274,14 @@ public final class PrisonClient {
                 ring(g, cx, cy, r, now && i == beatIdx ? 0xFFFFFFFF : i == beatIdx ? 0xFFFF4050 : 0x88A02030, 2);
             }
             ring(g, cx, cy, 12, 0xFFFF6070, 1);
-            g.drawCenteredString(mc.font, "PHASE " + phase + "  " + beatIdx + "/" + beatAt.length, cx, cy - 34, 0xFFFF8080);
+            g.drawCenteredString(mc.font, (phase == 0 ? "BREAK FREE - click as each ring closes  " : "PHASE " + phase + "  ") + beatIdx + "/" + beatAt.length, cx, cy - 34, 0xFFFF8080);
             if (ms < beatAt[0] - 400) g.drawCenteredString(mc.font, "ready...", cx, cy + 20, 0xFFC08080);
             return;
         }
         if (resultAt < 0 || ms - resultAt > 900) return;
         float t = (ms - resultAt) / 900f;
         int alpha = Math.max(16, (int) (255 * (1 - t)));
-        String txt = result == 2 ? "CRACKED" : "THE SEAL HOLDS";
+        String txt = phase == 0 ? (result == 2 ? "FREE" : "MISSED") : result == 2 ? "CRACKED" : "THE SEAL HOLDS";
         int col = result == 2 ? 0xFF5040 : 0x907070;
         float sc = 1.8f + 0.8f * Math.max(0, 1 - (ms - resultAt) / 120f);
         g.pose().pushPose();

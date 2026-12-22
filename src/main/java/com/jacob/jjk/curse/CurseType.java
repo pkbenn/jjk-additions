@@ -33,7 +33,27 @@ public enum CurseType {
     SUKUNA("sukuna", "Ryomen Sukuna", 4, 1000, false, 1.1f, 3.0f, 1.0f, 1.0f, 0x1E1418, 0xC8102E,
             com.jacob.jjk.sukuna.SukunaEntity::new, com.jacob.jjk.sukuna.SukunaEntity::createAttributes),
     // JJK Additions: the secondary final boss. At the Sealed Gate, or taking over a cleared boss site; never absorbed
-    KENJAKU("kenjaku", "Kenjaku", 4, 800, false, 0.6f, 1.8f, 1.0f, 0.5f, 0x15121A, 0x7A1E2E, KenjakuEntity::new, KenjakuEntity::createAttributes);
+    KENJAKU("kenjaku", "Kenjaku", 4, 800, false, 0.6f, 1.8f, 1.0f, 0.5f, 0x15121A, 0x7A1E2E, KenjakuEntity::new, KenjakuEntity::createAttributes),
+    // JJK Additions, Phase 7 (new entries only ever go at the end: servants are synced by position)
+    NINE_TAILED_COURTESAN("nine_tailed_courtesan", "Nine-Tailed Courtesan", 4, 240, true, 0.8f, 2.6f, 1f, 0.6f, 0x3B1E4E, 0xF2B8C6, NineTailedCourtesanEntity::new, NineTailedCourtesanEntity::createAttributes),
+    POX_MOTHER("pox_mother", "Pox Mother", 4, 240, true, 1.0f, 2.8f, 1f, 0.8f, 0x4A5A3A, 0xC9C2A8, PoxMotherEntity::new, PoxMotherEntity::createAttributes),
+    GASHADOKURO("gashadokuro", "Gashadokuro", 4, 260, true, 2.6f, 4.8f, 2.0f, 2.5f, 0xD8CFB4, 0x7A1E1E, GashadokuroEntity::new, GashadokuroEntity::createAttributes),
+    QUAKE_CATFISH("quake_catfish", "Quake Catfish", 4, 240, true, 2.6f, 2.2f, 1.4f, 2.0f, 0x3A3550, 0xE8C840, QuakeCatfishEntity::new, QuakeCatfishEntity::createAttributes),
+    FALLING_DARUMA("falling_daruma", "Falling Daruma", 3, 50, true, 1.9f, 2.0f, 1f, 1.1f, 0xB3261E, 0xF0E2C0, FallingDarumaEntity::new, FallingDarumaEntity::createAttributes),
+    HOLLOW_WORM("hollow_worm", "Hollow Worm", 3, 55, true, 1.7f, 1.8f, 1f, 1.2f, 0xB89A8C, 0x5A1A24, HollowWormEntity::new, HollowWormEntity::createAttributes),
+    SKY_RAY("sky_ray", "Sky Ray", 2, 24, true, 1.9f, 0.8f, 1f, 1.0f, 0x35506E, 0xD8C9A0, SkyRayEntity::new, SkyRayEntity::createAttributes),
+    ROC_WINGED_CURSE("roc_winged_curse", "Roc-Winged Curse", 3, 50, true, 1.7f, 1.9f, 1f, 1.3f, 0x4A3A34, 0xD9A441, RocWingedCurseEntity::new, RocWingedCurseEntity::createAttributes),
+    RAINBOW_SERPENT("rainbow_serpent", "Rainbow Serpent", 3, 55, true, 1.4f, 1.3f, 1f, 1.1f, 0xE4E0EA, 0x4FB6B0, RainbowSerpentEntity::new, RainbowSerpentEntity::createAttributes),
+    CLOTH_WRAITH("cloth_wraith", "Cloth Wraith", 2, 24, true, 0.8f, 1.6f, 1f, 0.3f, 0xE8E2D2, 0x8A2A36, ClothWraithEntity::new, ClothWraithEntity::createAttributes),
+    PACK_OX("pack_ox", "Pack Ox", 1, 10, true, 1.4f, 1.7f, 1f, 0.9f, 0x3A2C24, 0x9FB05A, PackOxEntity::new, PackOxEntity::createAttributes),
+    HASSHAKU_SAMA("hasshaku_sama", "Hasshaku-sama", 3, 55, false, 0.7f, 2.9f, 1f, 0.5f, 0xD9DEE6, 0x2E3A5A, HasshakuSamaEntity::new, HasshakuSamaEntity::createAttributes),
+    TENOME("tenome", "Tenome", 2, 25, true, 0.7f, 1.9f, 1f, 0.5f, 0x8E7A5E, 0xE8D060, TenomeEntity::new, TenomeEntity::createAttributes),
+    KUNEKUNE("kunekune", "Kunekune", 3, 48, true, 0.7f, 2.6f, 1f, 0.4f, 0xF4F4F0, 0xB8C4C0, KunekuneEntity::new, KunekuneEntity::createAttributes),
+    OKIKU("okiku", "Okiku", 2, 24, true, 0.6f, 1.9f, 1f, 0.4f, 0x5A7A8A, 0xE8F0F4, OkikuEntity::new, OkikuEntity::createAttributes),
+    PAPER_LANTERN("paper_lantern", "Paper Lantern", 0, 4, true, 0.6f, 0.9f, 1f, 0.3f, 0xE8B060, 0xA02018, PaperLanternEntity::new, PaperLanternEntity::createAttributes),
+    GAKI("gaki", "Gaki", 1, 11, true, 0.7f, 1.5f, 1f, 0.4f, 0x7A5648, 0xE07030, GakiEntity::new, GakiEntity::createAttributes),
+    NURE_ONNA("nure_onna", "Nure-onna", 3, 52, true, 1.0f, 2.2f, 1f, 0.9f, 0x24403A, 0xC8D8C0, NureOnnaEntity::new, NureOnnaEntity::createAttributes),
+    OVERTIME_SALARYMAN("overtime_salaryman", "Overtime Salaryman", 2, 25, true, 0.6f, 2.0f, 1f, 0.4f, 0x2A2E38, 0xE2D3C0, OvertimeSalarymanEntity::new, OvertimeSalarymanEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 

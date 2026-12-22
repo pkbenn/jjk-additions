@@ -28,7 +28,7 @@ public final class ModEntities {
             CURSES.put(t, ENTITIES.register(t.id, () -> {
                 EntityType.Builder<? extends CurseEntity> b = EntityType.Builder.of(t.factory, MobCategory.MONSTER)
                         .sized(t.width, t.height).clientTrackingRange(t.isSpecial() ? 12 : 10);
-                if (t == CurseType.CINDER_DISASTER || t == CurseType.FINGER_BEARER) b.fireImmune();
+                if (t == CurseType.CINDER_DISASTER || t == CurseType.FINGER_BEARER || t == CurseType.POX_MOTHER || t == CurseType.GASHADOKURO || t == CurseType.GAKI) b.fireImmune();
                 return b.build(t.id);
             }));
         }
@@ -97,7 +97,9 @@ public final class ModEntities {
         for (CurseType t : CurseType.values()) {
             EntityType<Monster> type = (EntityType) CURSES.get(t).get();
             event.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (et, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(et, level, reason, pos, random)
+                    t == CurseType.KUNEKUNE ? (et, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                            && level.getLevel().isDay() && level.canSeeSky(pos) && Monster.checkMobSpawnRules(et, level, reason, pos, random) && gradeAllows(t, level, pos, reason)
+                            : (et, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(et, level, reason, pos, random)
                             && (!t.isSpecial() || random.nextInt(4) == 0) && gradeAllows(t, level, pos, reason),
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
         }

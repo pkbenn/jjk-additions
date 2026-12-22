@@ -28,6 +28,14 @@ public class CurseGeoRenderer<T extends CurseEntity> extends GeoEntityRenderer<T
         return 0;
     }
 
+    /** JJK Additions: count the Courtesan's tails. Her copies are missing three. */
+    @Override
+    public void render(T entity, float yaw, float partialTick, PoseStack poseStack, net.minecraft.client.renderer.MultiBufferSource buffers, int light) {
+        if (entity instanceof com.jacob.jjk.curse.NineTailedCourtesanEntity c)
+            for (int i = 7; i <= 9; i++) getGeoModel().getBone("tail" + i).ifPresent(b -> b.setHidden(c.isCopy()));
+        super.render(entity, yaw, partialTick, poseStack, buffers, light);
+    }
+
     @Override
     protected void applyRotations(T entity, PoseStack poseStack, float ageInTicks, float rotationYaw, float partialTick, float nativeScale) {
         super.applyRotations(entity, poseStack, ageInTicks, rotationYaw, partialTick, nativeScale);
