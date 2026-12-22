@@ -480,7 +480,7 @@ public final class AdditionsChecks {
         java.util.List<String> got = new java.util.ArrayList<>();
         boolean once = true;
         for (CurseType t : CurseType.values()) {
-            if (!com.jacob.jjk.curse.BossRewards.isBoss(t)) continue;
+            if (!com.jacob.jjk.curse.BossRewards.isBoss(t) || t == CurseType.KENJAKU) continue;   // (Kenjaku gives a Choice every kill: checked in phase 6)
             var fighter = fake(level, "reward_" + t.id);
             CurseEntity b = spawn(level, ModEntities.type(t), 22.5);
             com.jacob.jjk.curse.BossRewards.reward(t, b, fighter);
