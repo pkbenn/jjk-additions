@@ -17,13 +17,13 @@ import java.util.Optional;
  * hollows out its own room; in the End it needs an outer island and gets its own underside where it overhangs the void.
  */
 public class CursedSite extends Structure {
+    public static final String OVERWORLD = "overworld", NETHER = "nether", END = "end";
     public static final MapCodec<CursedSite> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i),
             Codec.STRING.fieldOf("kind").forGetter(s -> s.kind.id),
             Codec.STRING.optionalFieldOf("place", OVERWORLD).forGetter(s -> s.place)
     ).apply(i, (settings, kind, place) -> new CursedSite(settings, SiteKind.byId(kind), place)));
 
-    public static final String OVERWORLD = "overworld", NETHER = "nether", END = "end";
     /** The Nether's lava sea, and the lowest its roof hangs; the main End island and the bare ring round it. */
     static final int NETHER_SEA = 32, NETHER_ROOF = 122, END_RING = 1024;
 

@@ -37,6 +37,10 @@ public class CursedSitePiece extends StructurePiece {
     /** JJK Additions: which dimension's ground it was built for (see CursedSite). */
     final String place;
 
+    public CursedSitePiece(SiteKind kind, BlockPos origin, long seed, int orient, int variant) {
+        this(kind, origin, seed, orient, variant, CursedSite.OVERWORLD);
+    }
+
     public CursedSitePiece(SiteKind kind, BlockPos origin, long seed, int orient, int variant, String place) {
         super(ModWorld.CURSED_SITE_PIECE.get(), 0, box(kind, origin));
         this.kind = kind;
