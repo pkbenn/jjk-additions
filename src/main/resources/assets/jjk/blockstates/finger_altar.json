@@ -1,39 +1,9 @@
 {
  "variants": {
-  "burning=false,fingers=0": {
+  "burning=false": {
    "model": "jjk:block/finger_altar"
   },
-  "burning=true,fingers=0": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=false,fingers=1": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=true,fingers=1": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=false,fingers=2": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=true,fingers=2": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=false,fingers=3": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=true,fingers=3": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=false,fingers=4": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=true,fingers=4": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=false,fingers=5": {
-   "model": "jjk:block/finger_altar_lit"
-  },
-  "burning=true,fingers=5": {
+  "burning=true": {
    "model": "jjk:block/finger_altar_lit"
   }
  }

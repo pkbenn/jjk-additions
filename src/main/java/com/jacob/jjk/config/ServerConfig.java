@@ -16,9 +16,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
     public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY, DOMAIN_EXTRA;
     public static final ModConfigSpec.DoubleValue BOSS_COMBAT_ARENA, BOSS_COMBAT_NATURAL, BOSS_REGEN_PERCENT, BOSS_LEASH, BOSS_RETARGET_SECONDS, BOSS_KNOCKBACK_RESISTANCE, BOSS_SUMMON_OWNER_RANGE;
-    public static final ModConfigSpec.IntValue BOSS_RESPAWN_FRAGMENTS, TOP_BOSS_RESPAWN_FRAGMENTS;
     public static final ModConfigSpec.DoubleValue LURE_XP_MULT, CALLED_FINGER;
-    public static final ModConfigSpec.IntValue ALTAR_CHITIN, ALTAR_SINEW, ALTAR_BONE, ALTAR_CORES;
     public static final ModConfigSpec.DoubleValue KENJAKU_REVEAL_RANGE, KENJAKU_RELEASE_SECONDS, KENJAKU_COPY_HEALTH, KENJAKU_TAKEOVER_MINUTES, KENJAKU_TAKEOVER_CHANCE, KENJAKU_HUNT_CHANCE, KENJAKU_HUNT_LEAVE_MINUTES,
             KENJAKU_GRAVITY_RANGE, KENJAKU_GRAVITY_SECONDS, KENJAKU_GRAVITY_COOLDOWN, KENJAKU_GRAVITY_DAMAGE,
             KENJAKU_UZUMAKI_HEALTH, KENJAKU_UZUMAKI_BASE, KENJAKU_UZUMAKI_PER_COPY, KENJAKU_UZUMAKI_COOLDOWN;
@@ -130,21 +128,12 @@ public final class ServerConfig {
         BOSS_SUMMON_OWNER_RANGE = b.comment("A summon's hits only count as its owner fighting the boss while the owner is within this many blocks.")
                 .defineInRange("summonOwnerRange", 48.0, 1.0, 512.0);
         b.pop();
-        b.comment("JJK Additions respawns: Cursed Remnants call bosses back, Curse Lures bring a site's ordinary curses back.").push("respawn");
-        BOSS_RESPAWN_FRAGMENTS = b.comment("Seal Fragments the first call-back of a site boss costs. It doubles every time that boss is called back in a world.")
-                .defineInRange("bossRespawnFragments", 1, 0, 1024);
-        TOP_BOSS_RESPAWN_FRAGMENTS = b.comment("The same for Sukuna (and Kenjaku): the highest cost.")
-                .defineInRange("topBossRespawnFragments", 4, 0, 1024);
+        b.comment("JJK Additions respawns: Summoning Talismans (costs are their recipes) call bosses back, Curse Lures bring a site's ordinary curses back.").push("respawn");
         LURE_XP_MULT = b.comment("XP multiplier for curses brought back by a Curse Lure.")
                 .defineInRange("luredCurseXpMultiplier", 0.5, 0.0, 1.0);
-        CALLED_FINGER = b.comment("Chance a boss players called up drops a Sukuna Finger: a Finger Bearer called back with a Cursed Remnant, or Sukuna called back or summoned at his altar.",
+        CALLED_FINGER = b.comment("Chance a boss players called up drops a Sukuna Finger: a Finger Bearer called back with its Summoning Talisman, or Sukuna summoned at his altar.",
                 "A Finger Bearer woken from its own seal always drops one, and Sukuna torn out of a vessel drops 1-2.")
                 .defineInRange("calledBossFingerChance", 0.1, 0.0, 1.0);
-        ALTAR_CHITIN = b.comment("Sukuna's altar: what each summoning takes, besides one Cursed Remnant of another Special Grade. Curse Chitin (Grade 4 curses):")
-                .defineInRange("altarChitin", 16, 1, 64);
-        ALTAR_SINEW = b.comment("Cursed Sinew (Grade 3 curses):").defineInRange("altarSinew", 12, 1, 64);
-        ALTAR_BONE = b.comment("Curse Bone (Grade 2 and 1 curses):").defineInRange("altarBone", 8, 1, 64);
-        ALTAR_CORES = b.comment("Calamity Cores (Special Grades):").defineInRange("altarCores", 2, 1, 64);
         b.pop();
         b.comment("JJK Additions: Kenjaku, the secondary final boss.").push("kenjaku");
         KENJAKU_REVEAL_RANGE = b.comment("A player this close (in blocks) to the disguised Kenjaku makes him reveal himself. Hitting him does too.")

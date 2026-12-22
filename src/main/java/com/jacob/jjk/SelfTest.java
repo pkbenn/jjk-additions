@@ -2746,19 +2746,18 @@ public final class SelfTest {
                 // ---------------------------------------------------------------- the boss, called at an altar
                 BlockPos altar = new BlockPos(40, 200, 210);
                 level.setBlock(altar, com.jacob.jjk.sukuna.AltarEvents.ALTAR.get().defaultBlockState(), 3);
-                for (int i = 0; i < com.jacob.jjk.sukuna.AltarEvents.OFFERING; i++) {
-                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, com.jacob.jjk.sukuna.FingerAltarBlock.offering(i));
+                {
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.TALISMANS.get(CurseType.SUKUNA).get()));
                     level.getBlockState(altar).useItemOn(player.getMainHandItem(), level, player, net.minecraft.world.InteractionHand.MAIN_HAND,
                             new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(altar), net.minecraft.core.Direction.UP, altar, false));
                 }
-                check("five offerings on the altar start the ritual", level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING), "");
+                check("his talisman on the altar starts the ritual", level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING), "");
             }
             case 2940 -> {
                 var list = level.getEntitiesOfClass(com.jacob.jjk.sukuna.SukunaEntity.class, new net.minecraft.world.phys.AABB(15, 180, 190, 65, 230, 240));
                 check("and Sukuna takes form on it", list.size() == 1, list.size() + " found");
                 BlockPos altar = new BlockPos(40, 200, 210);
-                check("the altar is spent", !level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING)
-                        && level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.FINGERS) == 0, "");
+                check("the altar is spent", !level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING), "");
                 if (!list.isEmpty()) {
                     skBoss = list.get(0);
                     check("he can't be hurt while he's still arriving", skBoss.emerging() && !skBoss.hurt(level.damageSources().playerAttack(player), 50), "");

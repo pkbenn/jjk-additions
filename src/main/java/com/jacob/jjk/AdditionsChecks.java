@@ -495,41 +495,33 @@ public final class AdditionsChecks {
         check("each Special Grade's signature reward drops once per participant (two kills each)", once, got.toString());
     }
 
-    static int frags(net.minecraft.world.entity.player.Player p) {
-        int n = 0;
-        for (var st : p.getInventory().items) if (st.is(com.jacob.jjk.world.Respawns.SEAL_FRAGMENT.get())) n += st.getCount();
-        return n;
-    }
-
     static void phase5(ServerLevel level) {
         var arena = new net.minecraft.world.phys.AABB(16, 190, 0, 28, 215, 16);
-        var t = new com.jacob.jjk.world.Respawns.Target(CurseType.FINGER_BEARER, arena, "check:" + UUID.randomUUID(), true);
+        var t = new com.jacob.jjk.world.Respawns.Target(CurseType.FINGER_BEARER, arena);
         var p = fake(level, "respawner");
         p.moveTo(22.5, 201, 8.5, 0, 0);
-        var key = com.jacob.jjk.world.Respawns.remnant(CurseType.CINDER_DISASTER);
-        key.setCount(3);
-        p.getInventory().add(new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.SEAL_FRAGMENT.get(), 10));
+        var key = new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.TALISMANS.get(CurseType.FINGER_BEARER).get(), 3);
 
         CurseEntity alive = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 22.5);
         String why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
-        check("the key is not used up while the boss is alive", why != null && key.getCount() == 3 && frags(p) == 10,
+        check("the talisman is not used up while the boss is alive", why != null && key.getCount() == 3,
                 why + " [alive=" + alive.isAlive() + " removed=" + alive.getRemovalReason() + " at " + alive.blockPosition() + " found="
                         + level.getEntitiesOfClass(CurseEntity.class, arena, c -> true).size() + " byId=" + (level.getEntity(alive.getUUID()) != null) + "]");
         alive.discard();
 
-        var own = com.jacob.jjk.world.Respawns.remnant(CurseType.FINGER_BEARER);
-        why = com.jacob.jjk.world.Respawns.respawn(level, p, own, t, false);
-        check("a boss's own remnant can't call it back", why != null && own.getCount() == 1 && frags(p) == 10, why);
+        var other = new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.TALISMANS.get(CurseType.RIKA).get());
+        why = com.jacob.jjk.world.Respawns.respawn(level, p, other, t, false);
+        String nowhere = com.jacob.jjk.world.Respawns.respawn(level, p, key, null, false);
+        check("a talisman only works in its own boss's room", why != null && nowhere != null && other.getCount() == 1 && key.getCount() == 3, why + " / " + nowhere);
 
         var diff = level.getDifficulty();
         level.getServer().setDifficulty(net.minecraft.world.Difficulty.PEACEFUL, true);
         why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
         level.getServer().setDifficulty(diff, true);
-        check("refused on Peaceful, nothing used up", why != null && key.getCount() == 3 && frags(p) == 10, why);
+        check("refused on Peaceful, nothing used up", why != null && key.getCount() == 3, why);
 
         why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
         var back = level.getEntitiesOfClass(CurseEntity.class, arena, c -> c.curseType() == CurseType.FINGER_BEARER && c.isAlive());
-        int first = 10 - frags(p);
         check("the boss comes back, with its arena", why == null && back.size() == 1 && !com.jacob.jjk.curse.BossArena.natural(back.get(0)), why + ", found " + back.size());
         CurseEntity sealed = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 18.5);
         int fromSeal = 0, fromRemnant = 0;
@@ -546,25 +538,28 @@ public final class AdditionsChecks {
             b.discard();
         }
         why = com.jacob.jjk.world.Respawns.respawn(level, p, key, t, false);
-        int second = 10 - first - frags(p);
-        check("the second call-back costs double", why == null && first == 1 && second == 2 && key.getCount() == 1, "first " + first + ", second " + second + (why == null ? "" : " - " + why));
+        check("one talisman, one boss, same price every time", why == null && key.getCount() == 1, "left " + key.getCount() + (why == null ? "" : " - " + why));
         back = level.getEntitiesOfClass(CurseEntity.class, arena, c -> c.curseType() == CurseType.FINGER_BEARER && c.isAlive());
         for (CurseEntity b : back) {
             com.jacob.jjk.curse.BossRewards.reward(CurseType.FINGER_BEARER, b, fighter);
             b.discard();
         }
-        int trophies = 0, remnants = 0;
+        int trophies = 0;
         for (var st : fighter.getInventory().items) {
             if (st.is(com.jacob.jjk.curse.BossRewards.BEARERS_SHACKLE.get())) trophies += st.getCount();
-            if (st.is(com.jacob.jjk.world.Respawns.REMNANT.get())) remnants += st.getCount();
         }
-        check("a repeat kill of a called-back boss gives no second signature reward", trophies == 1 && remnants == 2, "trophies " + trophies + ", remnants " + remnants);
-        check("Sukuna costs the most (4, then 8...)",
-                com.jacob.jjk.world.Respawns.cost(level.getServer(), new com.jacob.jjk.world.Respawns.Target(CurseType.SUKUNA, arena, "check:sk" + UUID.randomUUID(), false)) == 4, "");
-
+        check("a repeat kill of a called-back boss gives no second signature reward", trophies == 1, "trophies " + trophies);
+        var recipes = level.getServer().getRecipeManager();
+        var missing = new java.util.ArrayList<String>();
+        for (CurseType c : CurseType.values()) if (c.isSpecial()) {
+            var r = recipes.byKey(JJKMod.id("talisman_" + c.id)).orElse(null);
+            if (r == null || r.value().getType() != net.minecraft.world.item.crafting.RecipeType.CRAFTING
+                    || com.jacob.jjk.world.Respawns.calls(r.value().getResultItem(level.registryAccess())) != c) missing.add(c.id);
+        }
+        check("every Special Grade has a talisman you can make at a crafting table", missing.isEmpty(), "missing: " + missing);
         var home = new java.util.HashSet<CurseType>();
         for (var k : com.jacob.jjk.world.SiteKind.values()) for (int v = 0; v < 4; v++) home.add(com.jacob.jjk.world.Respawns.bossOf(k, v));
-        home.add(CurseType.SUKUNA);   // (where he last fell)
+        home.add(CurseType.SUKUNA);   // (his altar)
         var lost = java.util.Arrays.stream(CurseType.values()).filter(c -> c.isSpecial() && !home.contains(c)).toList();
         check("every Special Grade has a place it can be called back", lost.isEmpty(), "missing: " + lost);
 
@@ -572,23 +567,17 @@ public final class AdditionsChecks {
         var was = level.getBlockState(altar);
         level.setBlock(altar, com.jacob.jjk.sukuna.AltarEvents.ALTAR.get().defaultBlockState(), 3);
         var priest = fake(level, "altar");
-        java.util.function.ToIntFunction<net.minecraft.world.item.ItemStack> offer = s -> {
+        java.util.function.Predicate<net.minecraft.world.item.ItemStack> offer = s -> {
             priest.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, s);
             level.getBlockState(altar).useItemOn(s, level, priest, net.minecraft.world.InteractionHand.MAIN_HAND,
                     new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(altar), net.minecraft.core.Direction.UP, altar, false));
-            return level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.FINGERS);
+            return level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING);
         };
-        int fingerStep = offer.applyAsInt(new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.SUKUNA_FINGER.get(), 5));
-        var few = com.jacob.jjk.sukuna.FingerAltarBlock.offering(0);
-        few.shrink(1);
-        int fewStep = offer.applyAsInt(few);
-        for (int i = 0; i < 4; i++) offer.applyAsInt(com.jacob.jjk.sukuna.FingerAltarBlock.offering(i));
-        int ownStep = offer.applyAsInt(com.jacob.jjk.world.Respawns.remnant(CurseType.SUKUNA));
-        check("Sukuna's altar refuses fingers, too few materials and his own remnant", fingerStep == 0 && fewStep == 0 && few.getCount() == 15 && ownStep == 4,
-                "after fingers " + fingerStep + ", after 15 chitin " + fewStep + ", after his own remnant " + ownStep);
-        offer.applyAsInt(com.jacob.jjk.world.Respawns.remnant(CurseType.CINDER_DISASTER));
-        check("the altar's offerings (chitin, sinew, bone, cores, another boss's remnant) start the ritual",
-                level.getBlockState(altar).getValue(com.jacob.jjk.sukuna.FingerAltarBlock.BURNING) && priest.getMainHandItem().isEmpty(), "");
+        boolean finger = offer.test(new net.minecraft.world.item.ItemStack(com.jacob.jjk.registry.ModItems.SUKUNA_FINGER.get(), 5));
+        boolean rika = offer.test(new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.TALISMANS.get(CurseType.RIKA).get()));
+        check("Sukuna's altar refuses fingers and other bosses' talismans", !finger && !rika && priest.getMainHandItem().getCount() == 1, "fingers " + finger + ", Rika's " + rika);
+        boolean his = offer.test(new net.minecraft.world.item.ItemStack(com.jacob.jjk.world.Respawns.TALISMANS.get(CurseType.SUKUNA).get()));
+        check("Sukuna's talisman starts the ritual and is used up", his && priest.getMainHandItem().isEmpty(), "");
         level.setBlock(altar, was, 3);   // (broken mid-ritual: nothing comes)
 
         CurseEntity lured = spawn(level, ModEntities.type(CurseType.GLUTTON), 20.5);
@@ -627,8 +616,6 @@ public final class AdditionsChecks {
         int ek = com.jacob.jjk.curse.BossRewards.bonusEnergy(dk), es = com.jacob.jjk.curse.BossRewards.bonusEnergy(ds);
         check("Sukuna's reward stays higher (boon health and energy, kill XP)", hk > 0 && hk < hs && ek < es && CurseType.KENJAKU.xp < CurseType.SUKUNA.xp,
                 "Kenjaku +" + hk + " hp +" + ek + " ce " + CurseType.KENJAKU.xp + " xp; Sukuna +" + hs + " hp +" + es + " ce " + CurseType.SUKUNA.xp + " xp");
-        check("calling Kenjaku back costs the top rate", com.jacob.jjk.world.Respawns.cost(level.getServer(),
-                new com.jacob.jjk.world.Respawns.Target(CurseType.KENJAKU, arena, "check:kj" + UUID.randomUUID(), true)) == 4, "");
 
         // disguised: no damage at all; anything but a player's hit leaves him be, a player's hit or a player close by reveals him
         float h0 = hp(k);
@@ -671,16 +658,13 @@ public final class AdditionsChecks {
         check("a stored copy has 50% of the real boss's health", Math.abs(copy.getMaxHealth() - real.getMaxHealth() * 0.5f) < 0.5f, copy.getMaxHealth() + " vs " + real.getMaxHealth());
         real.discard();
         check("a stored copy gives half XP", com.jacob.jjk.world.Respawns.xp(copy, 100) == 50, "");
-        int remnants0 = 0;
-        for (var st : p.getInventory().items) if (st.is(com.jacob.jjk.world.Respawns.REMNANT.get())) remnants0 += st.getCount();
         copy.invulnerableTime = 0;
         copy.hurt(level.damageSources().playerAttack(p), 1_000_000);
-        int remnants1 = 0, hearts = 0;
+        int hearts = 0;
         for (var st : p.getInventory().items) {
-            if (st.is(com.jacob.jjk.world.Respawns.REMNANT.get())) remnants1 += st.getCount();
             if (com.jacob.jjk.curse.BossRewards.trophies().contains(st.getItem())) hearts++;
         }
-        check("killing a stored copy gives no signature reward (no trophy, no remnant)", !copy.isAlive() && remnants1 == remnants0 && hearts == 0, "dead " + !copy.isAlive() + ", remnants " + remnants0 + " -> " + remnants1 + ", trophies " + hearts);
+        check("killing a stored copy gives no signature reward (no trophy)", !copy.isAlive() && hearts == 0, "dead " + !copy.isAlive() + ", trophies " + hearts);
 
         // killing them the moment they appear doesn't speed him up: 20 s between releases
         List<Long> at = new java.util.ArrayList<>();

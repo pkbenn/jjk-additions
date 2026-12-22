@@ -6,16 +6,9 @@ import com.jacob.jjk.curse.BossArena;
 import com.jacob.jjk.curse.CurseEntity;
 import com.jacob.jjk.curse.CurseType;
 import com.jacob.jjk.registry.ModItems;
-import com.mojang.serialization.Codec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -30,59 +23,64 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * JJK Additions respawns (server config "respawn").
  *
- * Boss: a Cursed Remnant (every Special Grade kill gives each fighter one, marked with that boss) used at another
- * Special Grade's ruins calls that boss back, for Seal Fragments (found only in site offerings, one site at a time, so
- * no farm makes them). The fragment count doubles every time that boss is called back in that world. Sukuna is called
- * back where he last fell, at the highest cost. Refused (nothing used up) while the boss is alive, its seal still holds
- * it, a fight is going on there, or the world is on Peaceful. No structure blocks are touched.
+ * Boss: each Special Grade has its own Summoning Talisman (recipes talisman_*), a plain crafting-table item. Used in that
+ * boss's own site it calls the boss back; Sukuna's is used on his altar (FingerAltarBlock). Refused, with nothing used
+ * up, in the wrong place, while a Special Grade is alive there, its seal still holds it, a fight is going on there, or
+ * the world is on Peaceful. No structure blocks are touched.
  *
  * Curses: a Curse Lure repopulates a site's ordinary curses; those give half XP.
  */
-@EventBusSubscriber(modid = JJKMod.MODID)
 public final class Respawns {
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> REMNANT_OF =
-            com.jacob.jjk.tool.Quality.COMPONENTS.registerComponentType("remnant_of", b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
-    public static final DeferredItem<Item> REMNANT = ModItems.ITEMS.register("cursed_remnant",
-            () -> new Remnant(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
-    public static final DeferredItem<Item> SEAL_FRAGMENT = ModItems.ITEMS.register("seal_fragment",
-            () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    /** One talisman per Special Grade. */
+    public static final Map<CurseType, DeferredItem<Item>> TALISMANS = new EnumMap<>(CurseType.class);
+
+    static {
+        for (CurseType t : CurseType.values())
+            if (t.isSpecial()) TALISMANS.put(t, ModItems.ITEMS.register("talisman_" + t.id, () -> new Talisman(t, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant())));
+    }
+
     public static final DeferredItem<Item> CURSE_LURE = ModItems.ITEMS.register("curse_lure",
             () -> new Lure(new Item.Properties().stacksTo(16)));
     static final String LURED = "jjk_lured", CALLED_BACK = "jjk_called_back";
 
-    /** Touch the class so the items and component are added to their registers in time. */
+    /** Touch the class so the items are added to their registers in time. */
     public static void init() {}
 
-    public static ItemStack remnant(CurseType of) {
-        ItemStack s = new ItemStack(REMNANT.get());
-        s.set(REMNANT_OF.get(), of.id);
-        return s;
+    /** Which boss a stack calls, or null. */
+    public static CurseType calls(ItemStack s) {
+        return s.getItem() instanceof Talisman t ? t.boss : null;
+    }
+
+    /** Where a boss's talisman is used. */
+    static String home(CurseType t) {
+        return switch (t) {
+            case FINGER_BEARER -> "the Cursed Womb";
+            case RIKA -> "the Ruined Chapel";
+            case KENJAKU -> "the Sealed Gate";
+            case SUKUNA -> "Sukuna's Altar (craft one and place it anywhere)";
+            default -> "the " + t.displayName + "'s sanctum";
+        };
     }
 
     // ---------------------------------------------------------------- where a boss lived
 
-    /** A boss to call back: which, the box it fights in, and the key its respawn count is kept under. */
-    public record Target(CurseType type, AABB box, String key, boolean site) {}
+    /** A boss to call back, and the box it fights in. */
+    public record Target(CurseType type, AABB box) {}
 
-    /** The cursed site at this spot, if any: its kind, variant and box. */
-    record Site(SiteKind kind, int variant, AABB box, String key) {}
+    /** The cursed site at this spot, if any. */
+    record Site(SiteKind kind, int variant, AABB box) {}
 
     static Site site(ServerLevel sl, BlockPos at) {
         var sm = sl.structureManager();
@@ -91,8 +89,7 @@ public final class Respawns {
             if (!start.isValid() || !start.getBoundingBox().isInside(at)) continue;
             for (var piece : start.getPieces())
                 if (piece instanceof CursedSitePiece c)
-                    return new Site(c.kind, c.variant, AABB.of(start.getBoundingBox()).inflate(2, 0, 2).expandTowards(0, 6, 0),
-                            sl.dimension().location() + "@" + start.getChunkPos().toLong());
+                    return new Site(c.kind, c.variant, AABB.of(start.getBoundingBox()).inflate(2, 0, 2).expandTowards(0, 6, 0));
         }
         return null;
     }
@@ -120,31 +117,11 @@ public final class Respawns {
         return sl.getEntitiesOfClass(CurseEntity.class, s.box, c -> c.isAlive() && c.curseType().isSpecial()).isEmpty() ? s.box : null;
     }
 
-    /** The boss whose home this is: a site's boss, or Sukuna near where he last fell. */
+    /** The boss whose site this is, or null. */
     public static Target target(ServerLevel sl, BlockPos at) {
         Site s = site(sl, at);
-        if (s != null) {
-            CurseType b = bossOf(s.kind, s.variant);
-            return b == null ? null : new Target(b, s.box, s.key, true);
-        }
-        CompoundTag d = data(sl.getServer()).deaths.get(CurseType.SUKUNA.id);
-        if (d != null && d.getString("dim").equals(sl.dimension().location().toString())) {
-            Vec3 fell = new Vec3(d.getDouble("x"), d.getDouble("y"), d.getDouble("z"));
-            if (fell.distanceTo(Vec3.atCenterOf(at)) <= 32)
-                return new Target(CurseType.SUKUNA, new AABB(fell, fell).inflate(48, 24, 48), CurseType.SUKUNA.id, false);
-        }
-        return null;
-    }
-
-    static boolean top(CurseType t) {
-        return t == CurseType.SUKUNA || t == CurseType.KENJAKU;
-    }
-
-    /** Fragments the next call-back of this boss costs: the base, doubled for every earlier one. */
-    public static int cost(MinecraftServer server, Target t) {
-        int base = ServerConfig.get(top(t.type) ? ServerConfig.TOP_BOSS_RESPAWN_FRAGMENTS : ServerConfig.BOSS_RESPAWN_FRAGMENTS, top(t.type) ? 4 : 1);
-        int n = data(server).respawns.getOrDefault(t.key, 0);
-        return base << Math.min(n, 20);
+        CurseType b = s == null ? null : bossOf(s.kind, s.variant);
+        return b == null ? null : new Target(b, s.box);
     }
 
     static boolean sealHolds(ServerLevel sl, AABB box) {
@@ -158,59 +135,34 @@ public final class Respawns {
         return false;
     }
 
-    /** Calls the boss back, or says why not (and uses nothing up). An admin skips every check and cost. */
-    public static String respawn(ServerLevel sl, ServerPlayer p, ItemStack remnant, Target t, boolean admin) {
-        if (t == null) return "No boss was ever sealed here. Use it in a Special Grade's ruins, or where Sukuna fell.";
-        String name = t.type.displayName;
-        int need = cost(sl.getServer(), t);
-        if (!admin) {
+    /** Calls the boss back, or says why not (and uses nothing up). An admin skips every check. */
+    public static String respawn(ServerLevel sl, ServerPlayer p, ItemStack talisman, Target t, boolean admin) {
+        if (admin) {
+            if (t == null) return "This isn't a boss's site.";
+        } else {
+            CurseType calls = calls(talisman);
+            if (t == null || t.type != calls) return "Use it " + (calls == CurseType.SUKUNA ? "on " : "in ") + home(calls) + ".";
             if (sl.getDifficulty() == Difficulty.PEACEFUL) return "Nothing answers on Peaceful.";
-            String of = remnant.get(REMNANT_OF.get());
-            if (of == null) return "This remnant has gone cold.";
-            if (of.equals(t.type.id)) return "A remnant can't call back its own curse: use one from a different Special Grade.";
-            if (t.site && sealHolds(sl, t.box)) return "Its seal still holds it: break the seal first.";
+            if (sealHolds(sl, t.box)) return "Its seal still holds it: break the seal first.";
             for (CurseEntity c : sl.getEntitiesOfClass(CurseEntity.class, t.box, c -> c.isAlive() && !c.isServant())) {
-                if (c.curseType() == t.type || c.curseType().isSpecial()) return name + " is still here.";
+                if (c.curseType().isSpecial()) return c.curseType().displayName + " is still here.";
                 if (c.getTarget() instanceof Player) return "A fight is still going on here.";
             }
-            int have = count(p, SEAL_FRAGMENT.get());
-            if (have < need) return "Calling back " + name + " takes " + need + " Seal Fragment" + (need == 1 ? "" : "s") + " (you have " + have + ").";
         }
+        String name = t.type.displayName;
         Vec3 look = p.getLookAngle().multiply(1, 0, 1).normalize().scale(6);
         Vec3 at = p.position().add(look);
         if (!t.box.contains(at)) at = p.position();
         Entity e = CurseSealBlockEntity.spawn(sl, t.type, at);
         if (e == null || sl.getEntity(e.getUUID()) == null) return name + " didn't answer (it couldn't be placed here). Nothing was used up.";
         e.getPersistentData().putBoolean(CALLED_BACK, true);
-        if (e instanceof CurseEntity c && t.site) BossArena.setArena(c, t.box, c.position());
-        if (!admin) {   // only once it's really back
-            remnant.shrink(1);
-            take(p, SEAL_FRAGMENT.get(), need);
-            Data d = data(sl.getServer());
-            d.respawns.merge(t.key, 1, Integer::sum);
-            d.setDirty();
-        }
+        if (e instanceof CurseEntity c) BossArena.setArena(c, t.box, c.position());
+        if (!admin) talisman.shrink(1);   // only once it's really back
         sl.playSound(null, at.x, at.y, at.z, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 2f, 0.6f);
         for (ServerPlayer o : sl.getEntitiesOfClass(ServerPlayer.class, t.box.inflate(16)))
             com.jacob.jjk.sorcery.Sorcery.title(o, Component.literal("CALLED BACK").withStyle(ChatFormatting.DARK_RED),
-                    Component.literal(name + " answers the remnant").withStyle(ChatFormatting.GRAY));
+                    Component.literal(name + " answers the talisman").withStyle(ChatFormatting.GRAY));
         return null;
-    }
-
-    static int count(Player p, Item item) {
-        int n = 0;
-        for (ItemStack s : p.getInventory().items) if (s.is(item)) n += s.getCount();
-        return n;
-    }
-
-    static void take(Player p, Item item, int n) {
-        for (ItemStack s : p.getInventory().items) {
-            if (n <= 0) return;
-            if (!s.is(item)) continue;
-            int t = Math.min(n, s.getCount());
-            s.shrink(t);
-            n -= t;
-        }
     }
 
     // ---------------------------------------------------------------- ordinary curses
@@ -257,9 +209,12 @@ public final class Respawns {
 
     // ---------------------------------------------------------------- items
 
-    static final class Remnant extends Item {
-        Remnant(Properties p) {
+    static final class Talisman extends Item {
+        final CurseType boss;
+
+        Talisman(CurseType boss, Properties p) {
             super(p);
+            this.boss = boss;
         }
 
         @Override
@@ -276,16 +231,8 @@ public final class Respawns {
         }
 
         @Override
-        public Component getName(ItemStack stack) {
-            String of = stack.get(REMNANT_OF.get());
-            CurseType t = of == null ? null : CurseType.byId(of);
-            return t == null ? super.getName(stack) : Component.translatable("item.jjk.cursed_remnant.of", t.displayName);
-        }
-
-        @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-            tip.add(Component.literal("Use it in another Special Grade's ruins (or where Sukuna fell) to call that curse back.").withStyle(ChatFormatting.GRAY));
-            tip.add(Component.literal("Costs Seal Fragments, doubling every time that curse is called back.").withStyle(ChatFormatting.DARK_GRAY));
+            tip.add(Component.literal("Use it " + (boss == CurseType.SUKUNA ? "on " : "in ") + home(boss) + " to call it back.").withStyle(ChatFormatting.GRAY));
         }
     }
 
@@ -312,51 +259,6 @@ public final class Respawns {
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
             tip.add(Component.literal("Use it in a cleared cursed site to draw its curses back (half XP).").withStyle(ChatFormatting.GRAY));
         }
-    }
-
-    // ---------------------------------------------------------------- saved per world
-
-    static final class Data extends SavedData {
-        final Map<String, Integer> respawns = new HashMap<>();
-        final Map<String, CompoundTag> deaths = new HashMap<>();
-
-        static Data load(CompoundTag tag, HolderLookup.Provider reg) {
-            Data d = new Data();
-            CompoundTag r = tag.getCompound("respawns");
-            for (String k : r.getAllKeys()) d.respawns.put(k, r.getInt(k));
-            CompoundTag de = tag.getCompound("deaths");
-            for (String k : de.getAllKeys()) d.deaths.put(k, de.getCompound(k));
-            return d;
-        }
-
-        @Override
-        public CompoundTag save(CompoundTag tag, HolderLookup.Provider reg) {
-            CompoundTag r = new CompoundTag();
-            respawns.forEach(r::putInt);
-            tag.put("respawns", r);
-            CompoundTag de = new CompoundTag();
-            deaths.forEach(de::put);
-            tag.put("deaths", de);
-            return tag;
-        }
-    }
-
-    static Data data(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(Data::new, Data::load, null), "jjk_respawns");
-    }
-
-    /** Where Sukuna last fell, so he can be called back there. */
-    @SubscribeEvent
-    public static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof CurseEntity c) || c.isServant() || !top(c.curseType()) || !(c.level() instanceof ServerLevel sl)) return;
-        CompoundTag t = new CompoundTag();
-        t.putString("dim", sl.dimension().location().toString());
-        t.putDouble("x", c.getX());
-        t.putDouble("y", c.getY());
-        t.putDouble("z", c.getZ());
-        Data d = data(sl.getServer());
-        d.deaths.put(c.curseType().id, t);
-        d.setDirty();
     }
 
     private Respawns() {}
