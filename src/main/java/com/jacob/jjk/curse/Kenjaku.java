@@ -24,7 +24,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -119,11 +118,9 @@ public final class Kenjaku {
             alive(sl.getServer()).setDirty();
     }
 
-    @SubscribeEvent
-    public static void onLeave(EntityLeaveLevelEvent event) {
-        if (event.getEntity() instanceof KenjakuEntity k && event.getLevel() instanceof ServerLevel sl
-                && k.getRemovalReason() != null && k.getRemovalReason().shouldDestroy() && alive(sl.getServer()).ids.remove(k.getUUID()))
-            alive(sl.getServer()).setDirty();
+    /** He's gone for good (killed, despawned, discarded). */
+    static void forget(MinecraftServer server, UUID id) {
+        if (alive(server).ids.remove(id)) alive(server).setDirty();
     }
 
     // ---------------------------------------------------------------- taking over a cleared site

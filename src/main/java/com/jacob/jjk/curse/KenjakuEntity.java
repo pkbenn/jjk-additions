@@ -375,7 +375,10 @@ public class KenjakuEntity extends CurseEntity {
 
     @Override
     public void remove(RemovalReason reason) {
-        if (reason.shouldDestroy() && !level().isClientSide) clearCopies();
+        if (reason.shouldDestroy() && level() instanceof ServerLevel sl) {
+            clearCopies();
+            Kenjaku.forget(sl.getServer(), getUUID());
+        }
         super.remove(reason);
     }
 

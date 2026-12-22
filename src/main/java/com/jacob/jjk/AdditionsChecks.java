@@ -46,8 +46,12 @@ public final class AdditionsChecks {
 
     @SubscribeEvent
     public static void onTick(ServerTickEvent.Post event) {
-        if (!ENABLED || ++ticks != 40) return;
+        if (!ENABLED) return;
         MinecraftServer server = event.getServer();
+        if (++ticks == 1)   // load the test area well before the checks: the world's spawn (always loaded) is wherever the seed put it
+            for (int cx = -3; cx <= 2; cx++)
+                for (int cz = -2; cz <= 1; cz++) server.overworld().setChunkForced(cx, cz, true);
+        if (ticks != 40) return;
         try {
             phase1(server.overworld());
             phase2(server.overworld());
