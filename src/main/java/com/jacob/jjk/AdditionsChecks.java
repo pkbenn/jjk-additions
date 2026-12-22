@@ -323,6 +323,16 @@ public final class AdditionsChecks {
         check("domain sure-hit starts at 5 s and not before", delay == 100
                         && !com.jacob.jjk.domain.Domains.sureHitOn(delay - 1, victim) && com.jacob.jjk.domain.Domains.sureHitOn(delay, victim),
                 "delay " + delay + " ticks");
+        // a curse's domain (no mastery) lasts 25 s: JJK's 20 s plus the delay paid back
+        CurseEntity caster = spawn(level, ModEntities.type(CurseType.FINGER_BEARER), 22.5);
+        try {
+            com.jacob.jjk.domain.Domains.expand(caster, com.jacob.jjk.domain.DomainType.values()[0], false);
+            var made = com.jacob.jjk.domain.Domains.owned(caster);
+            check("a domain lasts 25 s", made != null && made.duration == 500, made == null ? "no domain" : made.duration + " ticks");
+        } catch (Exception e) {
+            check("a domain lasts 25 s", false, e.toString());
+        }
+        caster.discard();
         victim.discard();
         JoinProtection.login(p, level.getServer().getTickCount());
         boolean skipped = !com.jacob.jjk.domain.Domains.sureHitOn(400, p);

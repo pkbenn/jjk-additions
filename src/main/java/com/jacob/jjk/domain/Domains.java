@@ -447,13 +447,14 @@ public final class Domains {
         expand(p, type, false);
     }
 
-    static void expand(LivingEntity p, DomainType type, boolean open) {
+    public static void expand(LivingEntity p, DomainType type, boolean open) {
         ServerLevel level = (ServerLevel) p.level();
         if (level.dimension() == DIM || level.dimension() == PrisonRealm.DIM) return;
         Active a = new Active(type, p, p.position(), freeSlot(type));
         int mastery = p instanceof ServerPlayer sp ? DomainMastery.level(Sorcery.data(sp)) : 0;
         a.barrierMax = a.barrier = p instanceof ServerPlayer sp ? (60 + 25 * Sorcery.data(sp).grade()) * DomainMastery.barrier(mastery) : CurseDomains.BARRIER;
         a.duration = p instanceof ServerPlayer ? DomainMastery.duration(type, mastery, open) : type.duration;
+        a.duration += (int) Math.round(com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.DOMAIN_EXTRA, 5) * 20);   // JJK Additions: pays back the sure-hit delay
         if (p instanceof ServerPlayer sp) DomainMastery.gain(sp, DomainMastery.OPENED);
         if (open) {
             openField(a, p);

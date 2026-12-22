@@ -14,7 +14,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.BooleanValue DOMAIN_CUTSCENES;
     public static final ModConfigSpec.DoubleValue CURSE_HEALTH_MULT, CURSE_DAMAGE_MULT, SPECIAL_MIN_HEALTH, GRADE_XP_MULT, KILL_XP_MULT;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> BOSS_HEALTH;
-    public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY;
+    public static final ModConfigSpec.DoubleValue JOIN_PROTECTION_CAP, JOIN_LOADED_GRACE, JOIN_MOVE_BLOCKS, COMBAT_TAG_SECONDS, RELOG_NO_PROTECT_MINUTES, SURE_HIT_DELAY, DOMAIN_EXTRA;
     public static final ModConfigSpec.DoubleValue CURSED_ITEM_RATE, FINGER_OTHER_CHEST_RATE, FINGER_KILL_RATE,
             FINGER_HEALTH, FINGER_DAMAGE, FINGER_ENERGY, FINGER_XP;
     public static final ModConfigSpec.IntValue BOSS_MIN_GRADE;
@@ -102,6 +102,8 @@ public final class ServerConfig {
                 .defineInRange("relogNoProtectMinutes", 5.0, 0.0, 120.0);
         SURE_HIT_DELAY = b.comment("Seconds after a domain closes before its sure-hit starts (canon: 0). Applies to every domain: curse, boss and player.")
                 .defineInRange("sureHitDelaySeconds", 5.0, 0.0, 30.0);
+        DOMAIN_EXTRA = b.comment("Seconds added to every domain's length (JJK's base is 20 s, so 25 s by default; mastery still adds on top).")
+                .defineInRange("domainExtraSeconds", 5.0, 0.0, 60.0);
         b.pop();
         SPEC = b.build();
     }
