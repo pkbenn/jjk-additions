@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#jjk:open_ground",
+  "spawners": {
+    "type": "jjk:kunekune",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}
