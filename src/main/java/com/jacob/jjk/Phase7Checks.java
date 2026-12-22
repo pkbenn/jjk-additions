@@ -385,7 +385,7 @@ final class Phase7Checks {
                     held = false;
                     heldFor = 0;
                 });
-                at(t + 2, () -> {
+                at(t + (leap ? 25 : 2), () -> {   // (a biter only starts biting once it stands on the ground)
                     foe.setTarget(me);
                     if (count) for (int i = 0; i < 9; i++) ((OkikuEntity) foe).countOn();
                     else ((SkilledCurse) foe).use(skill, me);
@@ -507,6 +507,7 @@ final class Phase7Checks {
                 boolean up = m.canBeRiddenBy(me) && me.startRiding(m);
                 boolean two = m.canBeRiddenBy(friend[0]) && friend[0].startRiding(m);
                 // steering: the rider's client sends where the mount went; the server must accept it as sent
+                me.connection.handleAcceptTeleportPacket(new net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket((int) field(me.connection, "awaitingTeleport")));   // a real client answers a teleport at once
                 me.connection.resetPosition();
                 me.connection.tick();
                 String why = "root " + (me.getRootVehicle() == m) + " driver " + (m.getControllingPassenger() == me) + " tracked " + (field(me.connection, "lastVehicle") == m)
