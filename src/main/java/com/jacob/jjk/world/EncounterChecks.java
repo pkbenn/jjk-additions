@@ -142,6 +142,7 @@ public final class EncounterChecks {
                 return;
             }
             quiet++;
+            if (known == 0) return;   // it hasn't noticed me yet
             if (kind == SiteKind.COLONY && !dome(e)) return;
             boolean half = out < plan.size() && plan.get(out).when() == Encounter.When.HALF;
             if (quiet == 2) {

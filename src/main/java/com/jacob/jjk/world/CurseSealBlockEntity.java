@@ -206,7 +206,7 @@ public class CurseSealBlockEntity extends BlockEntity {
         }
         int r = kind.half * 2;
         return new AABB(worldPosition.getX() - r, worldPosition.getY() + kind.below, worldPosition.getZ() - r,
-                worldPosition.getX() + r + 1, worldPosition.getY() + kind.above + 6, worldPosition.getZ() + r + 1);
+                worldPosition.getX() + r + 1, worldPosition.getY() + kind.above + kind.ground + 6, worldPosition.getZ() + r + 1);
     }
 
     static Entity spawn(ServerLevel sl, CurseType t, Vec3 at) {

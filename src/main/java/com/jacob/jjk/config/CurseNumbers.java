@@ -153,8 +153,8 @@ public final class CurseNumbers {
         add("trophies.coreBoost", 0.15, "...hit this much harder.");
 
         // ---- 0.61: encounters in the Nether and the End
-        add("encounters.netherSpacing", 27, "Average chunks between two of the Nether encounters (a Nether fortress is 27). 14 is the closest they can be. New chunks only.");
-        add("encounters.endSpacing", 20, "The same in the outer End islands (an End city is 20).");
+        add("encounters.netherSpacing", 43, "Roughly how many chunks lie between two Nether encounters (fortresses work out to about 43, since bastions take the other spots). About 31 is the closest they get. New chunks only.");
+        add("encounters.endSpacing", 32, "The same in the outer End islands (End cities work out to about this). About 27 is the closest.");
         add("encounters.warehouseShare", 0.5, "How often a spot for a Cursed Warehouse is kept: it's the rare one.");
         add("encounters.pitToolChance", 0.5, "Chance of a cursed tool in each chest of the Disciplinary Pit. (cursedToolRate and the grade weights apply on top, as in every chest.)");
         add("encounters.detentionToolChance", 0.5, "Detention Center, each chest.");

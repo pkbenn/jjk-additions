@@ -270,8 +270,11 @@ public final class ExpansionChecks {
             });
             t += 66;
         }
+        boolean[] hindered = new boolean[1];
         for (Innate innate : Innate.values()) {
+            for (int i = 3; i < 20; i++) Phase7Checks.at(t + i, () -> hindered[0] |= com.jacob.jjk.sorcery.Stun.isStunned(Phase7Checks.me));
             Phase7Checks.at(t, () -> {
+                hindered[0] = false;
                 Phase7Checks.home(level);
                 var r = (RivalSorcererEntity) foe(level, CurseType.RIVAL_SORCERER, 14.5);
                 r.setup(3, innate);
@@ -285,7 +288,9 @@ public final class ExpansionChecks {
             });
             watch(t + 3, 60);
             Phase7Checks.at(t + 63, () -> {
-                (Phase7Checks.low < 400 ? casts : empty).add(innate.name().toLowerCase() + String.format(" %.1f", 400 - Phase7Checks.low));
+                // Cursed Speech only stops you, and Boogie Woogie only swaps you
+                boolean worked = Phase7Checks.low < 400 || hindered[0] || Phase7Checks.me.distanceToSqr(12.5, 201, 8.5) > 1;
+                (worked ? casts : empty).add(innate.name().toLowerCase() + String.format(" %.1f", 400 - Phase7Checks.low));
                 Phase7Checks.foe.discard();
             });
             t += 66;

@@ -62,7 +62,7 @@ public class FrameboundHeirEntity extends SkilledCurse {
                 new Skill("flurry", 10, 60, 0, 4.5, ModSounds.SWING_HEAVY, t -> {
                     for (int i = 0; i < 3; i++) CurseTasks.later(sl(), 1 + i * 6, () -> {
                         if (!isAlive()) return;
-                        Vec3 at = local(0, 0, 1.8);
+                        Vec3 to = t.position().subtract(position()).multiply(1, 0, 1), at = position().add(to.normalize().scale(1.8));
                         hitRound(at, 2.4, 2.5, n("flurryDamage"), 0);
                         sl().sendParticles(ParticleTypes.SWEEP_ATTACK, at.x, at.y + 1.3, at.z, 3, 0.7, 0.4, 0.7, 0);
                         playSound(ModSounds.SWING_LIGHT.get(), 1.2f, 0.8f);

@@ -19,10 +19,13 @@ C = {
     "Rainbow Serpent": (3, 560, 28, 12, 18), "Cloth Wraith": (2, 280, 18, 8, 14), "Pack Ox": (1, 130, 12, 14, 20), "Hasshaku-sama": (3, 520, 26, 16, 16),
     "Tenome": (2, 320, 20, 14, 10), "Kunekune": (3, 480, 24, 16, 12), "Okiku": (2, 280, 18, 28, 180), "Paper Lantern": (0, 32, 4, 4, 12),
     "Gaki": (1, 128, 10, 0, 8), "Nure-onna": (3, 560, 26, 10, 16), "Overtime Salaryman": (2, 300, 18, 10, 14),
+    # 0.61. (The Alchemist's Perfect Sphere is left out: it kills by design, at a walk, see quicksilver_alchemist.sphere*)
+    "Cannoneer": (4, 2200, 26, 26, 50), "Framebound Heir": (4, 2200, 28, 18, 14), "Quicksilver Alchemist": (4, 2300, 28, 20, 20),
 }
 # marked ground: radius a player has to leave, and the ticks they get
 RINGS = {"Courtesan foxfire": (1.8, 17), "Courtesan tail sweep (step back)": (2.2, 14), "Pox Mother coffin": (2.4, 24), "Gashadokuro stomp": (4.5, 26),
-         "Gashadokuro grab": (2.6, 24), "Gashadokuro bones": (1.8, 20), "Catfish breach": (3.2, 20), "Daruma drop": (3.0, 20), "Worm burst": (2.4, 16)}
+         "Gashadokuro grab": (2.6, 24), "Gashadokuro bones": (1.8, 20), "Catfish breach": (3.2, 20), "Daruma drop": (3.0, 20), "Worm burst": (2.4, 16),
+         "Cannoneer's locked line": (1.1, 12), "Cannoneer split beam": (1.7, 21), "Alchemist spike": (1.6, 17)}
 
 
 def armour(d, a=15, t=0):   # full iron

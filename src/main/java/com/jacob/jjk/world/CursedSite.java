@@ -71,7 +71,8 @@ public class CursedSite extends Structure {
 
     private boolean kept(net.minecraft.util.RandomSource r) {
         double want = com.jacob.jjk.config.CurseNumbers.get(place.equals(END) ? "encounters.endSpacing" : "encounters.netherSpacing"), k = ENCOUNTER_GRID / Math.max(ENCOUNTER_GRID, want);
-        return r.nextDouble() < k * k && (kind != SiteKind.WAREHOUSE || r.nextDouble() < com.jacob.jjk.config.CurseNumbers.get("encounters.warehouseShare"));
+        // measured: about this share of grid spots have the ground (and, in the Nether, the biome) for one at all
+        return r.nextDouble() < k * k / (place.equals(END) ? 0.27 : 0.21) && (kind != SiteKind.WAREHOUSE || r.nextDouble() < com.jacob.jjk.config.CurseNumbers.get("encounters.warehouseShare"));
     }
 
     /** A cavern floor above the lava sea with room for the whole site under the roof, and open on enough sides to be found. */

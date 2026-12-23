@@ -264,7 +264,7 @@ final class Phase7Checks {
             if (home == null) continue;
             ServerLevel there = server.getLevel(home);
             var target = Respawns.target(there, new BlockPos(2000, 70, 2000), t);
-            if (target == null || target.type() != t || Respawns.target(level, new BlockPos(0, 200, 0), t) != null) bad.add(t.id);
+            if (target == null || target.type() != t || Respawns.target(home == Level.OVERWORLD ? server.getLevel(Level.NETHER) : level, new BlockPos(0, 200, 0), t) != null) bad.add(t.id);
         }
         check("each roaming boss's talisman works anywhere in its home dimension and nowhere else", bad.isEmpty(), "wrong: " + bad);
     }
