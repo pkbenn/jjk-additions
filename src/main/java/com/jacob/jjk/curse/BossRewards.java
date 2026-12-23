@@ -368,6 +368,7 @@ public final class BossRewards {
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
             tip.add(Component.literal("Boss trophy").withStyle(ChatFormatting.GOLD));
             tip.add(Component.literal(power).withStyle(ChatFormatting.GRAY));
+            tip.add(Component.literal("Works from your inventory or a bauble slot.").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 

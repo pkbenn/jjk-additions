@@ -200,7 +200,8 @@ public final class ServerEvents {
             if (earned) {
                 int gained = com.jacob.jjk.sorcery.JjkDamage.scaled(curse, com.jacob.jjk.world.Respawns.xp(curse, com.jacob.jjk.sorcery.Grades.killXp(curse.killXp())));
                 Sorcery.addXp(p, d, gained);
-                p.displayClientMessage(Component.literal((ct == CurseType.RIVAL_SORCERER ? "Defeated " : "Exorcised ") + ct.displayName + " (" + CurseType.GRADE_NAMES[curse.grade()] + ")  +" + gained + " XP")
+                p.displayClientMessage(Component.literal((ct == CurseType.RIVAL_SORCERER ? "Defeated " : "Exorcised ") + ct.displayName + " (" + CurseType.GRADE_NAMES[curse.grade()] + ")  +" + gained + " XP"
+                        + (gained < com.jacob.jjk.world.Respawns.xp(curse, com.jacob.jjk.sorcery.Grades.killXp(curse.killXp())) ? " (less: most of the damage wasn't jujutsu)" : ""))
                         .withStyle(ChatFormatting.AQUA), true);
             }
             chance = ct == CurseType.FINGER_BEARER ? 1f : ct == CurseType.SUKUNA ? 0 : 0.01f + ct.grade * 0.02f;   // (Sukuna drops his own)
