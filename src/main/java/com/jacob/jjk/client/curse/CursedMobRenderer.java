@@ -3,16 +3,13 @@ package com.jacob.jjk.client.curse;
 import com.jacob.jjk.JJKMod;
 import com.jacob.jjk.curse.CurseType;
 import com.jacob.jjk.curse.CursedMob;
+import com.jacob.jjk.curse.HollowVillagerEntity;
 import com.jacob.jjk.curse.WailerEntity;
+import com.jacob.jjk.curse.WatcherEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.DrownedModel;
 import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.HierarchicalModel;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeListBuilder;
-import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.model.geom.builders.MeshDefinition;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -23,13 +20,19 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.npc.Villager;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /**
  * JJK Additions: draws a cursed mob by handing an ordinary one, never added to the world, to that mob's own renderer.
- * So the body, its animations and any resource pack stay the game's; a layer on top adds our skin, its glow and a few
- * extra pieces on the head.
+ * So the body, its animations and any resource pack stay the game's; a layer on top adds our marks and their
+ * glow.
  */
 public class CursedMobRenderer<T extends CursedMob> extends EntityRenderer<T> {
     /** The one being drawn right now: the layer sits on the ordinary renderer and leaves ordinary mobs alone. */
@@ -71,6 +74,12 @@ public class CursedMobRenderer<T extends CursedMob> extends EntityRenderer<T> {
                 return w.swelling(partial);
             }
         };
+        if (e instanceof WatcherEntity w) return new EnderMan(EntityType.ENDERMAN, e.level()) {
+            @Override
+            public boolean isCreepy() {
+                return !w.concealed();
+            }
+        };
         return e.base().create(e.level());
     }
 
@@ -98,6 +107,11 @@ public class CursedMobRenderer<T extends CursedMob> extends EntityRenderer<T> {
         s.deathTime = e.deathTime;
         s.attackAnim = e.attackAnim;
         s.oAttackAnim = e.oAttackAnim;
+        s.setPose(e.getPose());
+        for (EquipmentSlot slot : EquipmentSlot.values()) s.setItemSlot(slot, e.getItemBySlot(slot));
+        if (s instanceof Mob m) m.setAggressive(e.isAggressive());
+        if (s instanceof Wolf w) w.setRemainingPersistentAngerTime(e.concealed() ? 0 : 1);   // (an angry wolf's face and tail)
+        if (s instanceof Villager v && e instanceof HollowVillagerEntity h) v.setVillagerData(h.look());
         if (e.tickCount - s.tickCount > 20 || e.tickCount < s.tickCount) s.tickCount = e.tickCount - 1;
         while (s.tickCount < e.tickCount) {
             s.tickCount++;
@@ -107,49 +121,39 @@ public class CursedMobRenderer<T extends CursedMob> extends EntityRenderer<T> {
 
     // ---------------------------------------------------------------- what's cursed about it
 
-    /** Our skin over the ordinary one, whatever glows, and the extra pieces, which follow the head. */
+    /** Our marks over the ordinary skin, and whatever glows once it's revealed. */
     static class Skin<T extends LivingEntity, M extends EntityModel<T>> extends RenderLayer<T, M> {
         private final CurseType type;
-        private final ModelPart extra;
+        /** A drowned wears a second skin: the marks go on that one. */
+        private final EntityModel<T> outer;
 
-        Skin(RenderLayerParent<T, M> parent, CurseType type, LayerDefinition extra) {
+        Skin(RenderLayerParent<T, M> parent, CurseType type, EntityModel<T> outer) {
             super(parent);
             this.type = type;
-            this.extra = extra.bakeRoot();
+            this.outer = outer;
         }
 
         @Override
         public void render(PoseStack ps, MultiBufferSource buf, int light, T e, float limb, float limbAmount, float partial, float age, float headYaw, float headPitch) {
-            if (drawing == null || drawing.shape != e || drawing.curseType() != type || e.isInvisible()) return;
+            if (drawing == null || drawing.shape != e || drawing.curseType() != type || e.isInvisible() || drawing.disguised() && drawing.concealed()) return;
+            EntityModel<T> on = outer == null ? getParentModel() : outer;
+            if (outer != null) {
+                getParentModel().copyPropertiesTo(outer);
+                outer.prepareMobModel(e, limb, limbAmount, partial);
+                outer.setupAnim(e, limb, limbAmount, age, headYaw, headPitch);
+            }
             float flash = drawing instanceof WailerEntity w && (int) (w.swelling(partial) * 10) % 2 == 1 ? 0.6f : 0;
             int overlay = OverlayTexture.pack(OverlayTexture.u(flash), OverlayTexture.v(e.hurtTime > 0 || e.deathTime > 0));
-            draw(ps, buf.getBuffer(RenderType.entityCutoutNoCull(skin(type))), light, overlay);
-            draw(ps, buf.getBuffer(RenderType.eyes(JJKMod.id("textures/entity/" + type.id + "_glow.png"))), light, OverlayTexture.NO_OVERLAY);
-        }
-
-        private void draw(PoseStack ps, VertexConsumer to, int light, int overlay) {
-            getParentModel().renderToBuffer(ps, to, light, overlay, -1);
-            ps.pushPose();
-            ((HierarchicalModel<?>) getParentModel()).root().getChild("head").translateAndRotate(ps);
-            extra.render(ps, to, light, overlay);
-            ps.popPose();
+            on.renderToBuffer(ps, buf.getBuffer(RenderType.entityTranslucent(skin(type))), light, overlay, -1);
+            if (!drawing.concealed()) on.renderToBuffer(ps, buf.getBuffer(RenderType.eyes(JJKMod.id("textures/entity/" + type.id + "_glow.png"))), light, OverlayTexture.NO_OVERLAY, -1);
         }
     }
 
-    /** The Wailer: a jaw hanging off its hinge, and long hair. It uses the creeper sheet's empty corners. */
-    static LayerDefinition wailer() {
-        MeshDefinition m = new MeshDefinition();
-        var r = m.getRoot();
-        r.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(40, 16).addBox(-3, 0, -4, 6, 5, 4), PartPose.offsetAndRotation(0, -1, -0.5f, 0.12f, 0, 0));
-        r.addOrReplaceChild("hair", CubeListBuilder.create().texOffs(32, 0).addBox(-4.5f, 0, 0, 9, 14, 1), PartPose.offsetAndRotation(0, -8.3f, 3.6f, 0.06f, 0, 0));
-        r.addOrReplaceChild("right_lock", CubeListBuilder.create().texOffs(53, 0).addBox(-1, 0, -1.5f, 1, 11, 4), PartPose.offsetAndRotation(-3.7f, -8.3f, 0, 0, 0, 0.05f));
-        r.addOrReplaceChild("left_lock", CubeListBuilder.create().texOffs(53, 0).mirror().addBox(0, 0, -1.5f, 1, 11, 4), PartPose.offsetAndRotation(3.7f, -8.3f, 0, 0, 0, -0.05f));
-        return LayerDefinition.create(m, 64, 32);
-    }
-
-    /** Hang the layer on the ordinary mob's renderer. */
+    /** Hang the marks on the ordinary mobs' renderers. */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    static void hang(EntityRenderer<?> on, CurseType type, LayerDefinition extra) {
-        if (on instanceof LivingEntityRenderer r) r.addLayer(new Skin(r, type, extra));
+    static void hang(EntityRenderersEvent.AddLayers event) {
+        for (var b : CursedMob.BODIES.entrySet())
+            if (event.getRenderer((EntityType) b.getValue()) instanceof LivingEntityRenderer r)
+                r.addLayer(new Skin(r, b.getKey(), b.getKey() == CurseType.UNDERTOW ? new DrownedModel<>(event.getEntityModels().bakeLayer(ModelLayers.DROWNED_OUTER_LAYER)) : null));
     }
 }

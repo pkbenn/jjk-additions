@@ -16,7 +16,7 @@ OUT = os.path.join(ROOT, "sounds")
 PEAK = {"puppet": -1.0, "qte": -4.0, "curse": -2.0, "gojo": -1.0, "heavenly": -1.0, "tools": -1.5, "prison": -1.5, "shadows": -1.5, "speech": -1.0, "boogie": -1.0, "blood": -1.5, "spirit": -1.0, "transfig": -1.5, "projection": -1.5, "flames": -1.0, "ice": -1.5, "domain": -1.0, "rct": -1.5, "sites": -1.0, "gamble": -1.0, "polish": -1.5, "batch4": -1.5}
 # Average-loudness ceilings (RMS dBFS): sustained sounds are pulled down so loops and drones never bury the hits.
 RMS_CAP = {"blue_loop": -21.0, "purple_loop": -21.0, "katana_charge": -18.0, "fist_charge": -18.0, "eye_charge": -18.0,
-           "crush_charge": -18.0, "reel_spin": -17.0, "curse_ambient": -22.0, "heartbeat": -16.0, "prison_drone": -22.0, "prison_heartbeat": -18.0}
+           "crush_charge": -18.0, "reel_spin": -17.0, "curse_ambient": -22.0, "curse_reveal": -23.0, "heartbeat": -16.0, "prison_drone": -22.0, "prison_heartbeat": -18.0}
 DEFAULT_RMS_CAP = -15.0
 
 only = set(sys.argv[1:])

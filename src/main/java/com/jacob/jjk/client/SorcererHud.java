@@ -451,6 +451,7 @@ public final class SorcererHud {
         EntityHitResult hit = ProjectileUtil.getEntityHitResult(player, eye, end, box,
                 e -> e instanceof LivingEntity && !e.isSpectator() && e.isAlive(), range * range);
         if (hit == null || !(hit.getEntity() instanceof LivingEntity target)) return;
+        if (player.distanceTo(target) > com.jacob.jjk.sorcery.CeSense.throughWalls() && !player.hasLineOfSight(target)) return;
 
         int cx = g.guiWidth() / 2;
         int cy = g.guiHeight() / 2 + 12;

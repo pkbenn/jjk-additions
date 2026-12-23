@@ -145,5 +145,13 @@ public final class ClientEvents {
         PrisonClient.clear();
     }
 
+    /** A curse's name and grade show through walls too, so they stop where its outline does. */
+    @SubscribeEvent
+    public static void curseLabel(net.neoforged.neoforge.client.event.RenderNameTagEvent event) {
+        var me = net.minecraft.client.Minecraft.getInstance().player;
+        if (me != null && event.getEntity() instanceof com.jacob.jjk.curse.CurseEntity c && c.distanceTo(me) > com.jacob.jjk.sorcery.CeSense.throughWalls())
+            event.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE);
+    }
+
     private ClientEvents() {}
 }

@@ -2,6 +2,7 @@ package com.jacob.jjk.curse;
 
 import com.jacob.jjk.config.CurseNumbers;
 import com.jacob.jjk.registry.ModSounds;
+import com.jacob.jjk.sorcery.HeavenlyBody;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -15,9 +16,17 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+
+import java.util.Map;
+import java.util.function.Predicate;
 
 /**
  * JJK Additions: a curse wearing an ordinary mob's body (see CursedSwaps for how they appear). It spawns Concealed: no
@@ -34,8 +43,29 @@ public abstract class CursedMob extends SkilledCurse {
         super(type, level);
     }
 
-    /** The mob whose body it wears. */
-    public abstract EntityType<? extends Mob> base();
+    /** The mob whose body each one wears. */
+    public static final Map<CurseType, EntityType<? extends Mob>> BODIES = Map.of(
+            CurseType.WAILER, EntityType.CREEPER, CurseType.MARROW_ARCHER, EntityType.SKELETON, CurseType.ROT_HOUND, EntityType.WOLF,
+            CurseType.HOLLOW_VILLAGER, EntityType.VILLAGER, CurseType.WATCHER, EntityType.ENDERMAN, CurseType.UNDERTOW, EntityType.DROWNED);
+
+    public EntityType<? extends Mob> base() {
+        return BODIES.get(curseType());
+    }
+
+    /** Looks exactly like the ordinary mob until it's revealed. */
+    public boolean disguised() {
+        return false;
+    }
+
+    /** For the ones that wait: until something gives them a reason to, they go for nobody. */
+    protected void waitFor(Predicate<Player> reason) {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8));
+        goalSelector.addGoal(9, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this, CurseEntity.class));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false,
+                t -> HeavenlyBody.visibleToCurse(this, t) && (!concealed() || t instanceof Player p && reason.test(p))));
+    }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
@@ -56,7 +86,7 @@ public abstract class CursedMob extends SkilledCurse {
         calm = 0;
         if (!concealed() || !(level() instanceof ServerLevel sl)) return;
         entityData.set(DATA_CONCEALED, false);
-        playSound(ModSounds.CURSE_REVEAL.get(), 1.6f, 0.95f + random.nextFloat() * 0.1f);
+        playSound(ModSounds.CURSE_REVEAL.get(), (float) CurseNumbers.get("cursedMobs.revealVolume"), 0.95f + random.nextFloat() * 0.1f);
         sl.sendParticles(ParticleTypes.SCULK_SOUL, getX(), getY(0.5), getZ(), 14, getBbWidth() * 0.5, getBbHeight() * 0.3, getBbWidth() * 0.5, 0.03);
         sl.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(0.4), getZ(), 18, getBbWidth() * 0.5, getBbHeight() * 0.3, getBbWidth() * 0.5, 0.02);
     }
@@ -98,6 +128,11 @@ public abstract class CursedMob extends SkilledCurse {
     @Override
     protected SoundEvent getAmbientSound() {
         return concealed() ? calmSound() : super.getAmbientSound();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return concealed() ? 80 : super.getAmbientSoundInterval();
     }
 
     @Override

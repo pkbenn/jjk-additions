@@ -65,6 +65,11 @@ public final class CeSense {
         return 8 << Math.max(0, Math.min(Grades.SPECIAL, d.grade()));
     }
 
+    /** However strong the sorcerer, no creature shows through walls from further than this. (Cursed objects and fingers still do.) */
+    public static double throughWalls() {
+        return com.jacob.jjk.config.CurseNumbers.get("sensing.creatureBlocks");
+    }
+
     public static boolean isCursedObject(ItemStack s) {
         return !s.isEmpty() && s.is(CURSED_OBJECTS);
     }
@@ -157,6 +162,7 @@ public final class CeSense {
         long[] boxes = new long[0];
         if (r > 0 && !p.isSpectator()) {
             ServerLevel sl = p.serverLevel();
+            double far = throughWalls();
             for (Entity e : sl.getEntities(p, p.getBoundingBox().inflate(r), e -> true)) {
                 int k = kindOf(e);
                 if (k < 0 || com.jacob.jjk.curse.CursedMob.hidden(e, d.sixEyes)) continue;
@@ -164,6 +170,7 @@ public final class CeSense {
                         && Sorcery.data(p).restriction != Restriction.PHYSICAL
                         && com.jacob.jjk.innate.SpiritManipulation.absorbProblem(p, Sorcery.data(p), c) == null) k = ABSORBABLE;
                 Vec3 at = e.position().add(0, e.getBbHeight() / 2, 0);
+                if (e instanceof LivingEntity && at.distanceToSqr(p.position()) > far * far) continue;
                 if (!senses(p, at, k == FINGER && e instanceof Container, reach(e, k))) continue;
                 ids.add(e.getId());
                 kinds.add(k);

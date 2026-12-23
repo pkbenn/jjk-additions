@@ -67,6 +67,13 @@ public final class CurseScaling {
         }
     }
 
+    /** Someone a Marrow Archer has marked takes more from every curse. */
+    @SubscribeEvent(priority = EventPriority.HIGH)
+    public static void onMarked(LivingIncomingDamageEvent event) {
+        if (event.getSource().getEntity() instanceof CurseEntity && event.getEntity().hasEffect(com.jacob.jjk.registry.ModEffects.MARROW_MARK))
+            event.setAmount(event.getAmount() * (float) (1 + com.jacob.jjk.config.CurseNumbers.get("marrow_archer.markBonus")));
+    }
+
     /** Grade thresholds follow the config on both sides (server configs are synced to clients). */
     @EventBusSubscriber(modid = JJKMod.MODID, bus = EventBusSubscriber.Bus.MOD)
     public static final class ConfigEvents {

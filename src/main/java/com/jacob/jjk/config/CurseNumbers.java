@@ -227,7 +227,9 @@ public final class CurseNumbers {
         add("nure_onna.coilDamage", 1, "Each second in her coils.");
         add("overtime_salaryman.towerChance", 0.06, "Chance each minute, at night, that he turns up near a player inside a company tower.");
         add("overtime_salaryman.memoDamage", 5, "His paperwork.");
-        add("cursedMobs.swapChance", 0.12, "Chance that an ordinary mob spawning naturally turns up as its cursed version instead. 0 = never.");
+        add("curseSpawning.rate", 0.98, "Share of natural curse spawns that go ahead, for every curse that spawns on its own. 1 = as before.");
+        add("sensing.creatureBlocks", 32, "The furthest any creature shows through walls (outline, name and grade), whatever your grade. Cursed objects and Sukuna's Fingers keep their full range.");
+        add("cursedMobs.swapChance", 0.05, "Chance that an ordinary mob spawning naturally turns up as its cursed version instead. 0 = never.");
         add("cursedMobs.gatePlayerGrade", 2, "Grade 2 and stronger ones only near a player of at least this grade (0 = Grade 4, 1 = Grade 3, 2 = Grade 2, 3 = Grade 1, 4 = Special Grade)...");
         add("cursedMobs.gateBlocks", 1500, "...or at least this far from world spawn.");
         add("cursedMobs.concealSeconds", 15, "Seconds without a target before it goes back into hiding.");
@@ -237,7 +239,24 @@ public final class CurseNumbers {
         add("wailer.blastRadius", 4, "Blocks.");
         add("wailer.cloudSeconds", 6, "How long the cloud stays.");
         add("wailer.cloudRadius", 4, "Blocks.");
+        add("cursedMobs.revealVolume", 0.35, "How loud the reveal is. 1 = full volume.");
         add("wailer.cloudDrain", 0.08, "Share of your maximum cursed energy the cloud takes each second you stand in it.");
+        add("marrow_archer.arrowDamage", 5, "An arrow.");
+        add("marrow_archer.markSeconds", 10, "How long an arrow marks you.");
+        add("marrow_archer.markBonus", 0.25, "How much more every curse does to someone marked.");
+        add("rot_hound.spawnChance", 1, "Share of the packs' natural spawns (forests, at night) that go ahead.");
+        add("rot_hound.packMin", 3, "Hounds in a pack, at least.");
+        add("rot_hound.packMax", 5, "Hounds in a pack, at most.");
+        add("rot_hound.howlSeconds", 10, "Speed and Strength for the rest of the pack after the leader howls.");
+        add("rot_hound.howlCooldown", 20, "Seconds between howls.");
+        add("hollow_villager.chance", 0.05, "Chance that a villager placed with a new village is one (never more than one a village).");
+        add("hollow_villager.backBlocks", 5, "Turn your back on it this close and it stops pretending.");
+        add("watcher.blinkSeconds", 6, "Seconds between its jumps to right behind you.");
+        add("watcher.strikeDelay", 0.75, "Seconds after a jump before it can hit.");
+        add("undertow.grabSeconds", 5, "How long it can hold on.");
+        add("undertow.breakDamage", 6, "Damage to it that makes it let go.");
+        add("undertow.grabCooldown", 10, "Seconds between grabs.");
+        add("undertow.dragSpeed", 0.15, "Blocks a tick it drags you down.");
     }
 
     private static void add(String key, double def, String comment) {

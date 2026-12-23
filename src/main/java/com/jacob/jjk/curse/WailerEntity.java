@@ -18,7 +18,6 @@ import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -44,11 +43,6 @@ public class WailerEntity extends CursedMob {
     @Override
     public CurseType curseType() {
         return CurseType.WAILER;
-    }
-
-    @Override
-    public EntityType<? extends Mob> base() {
-        return EntityType.CREEPER;
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -100,7 +94,7 @@ public class WailerEntity extends CursedMob {
         public void start() {
             getNavigation().stop();
             entityData.set(DATA_SWELLING, true);
-            playSound(ModSounds.WAILER_CRY.get(), 1.4f, 1);
+            playSound(ModSounds.WAILER_CRY.get(), 0.6f, 1);
             telegraph(getTarget(), fuse() - swell);
         }
 

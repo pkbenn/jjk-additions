@@ -557,14 +557,15 @@ def _(v):
     return reverb(mix((drive(choke, 2), 0), (lock, 0.15)), 1.0, 0.35, 0.3, 4000)
 
 
-@sound("curse_reveal", "curse", "Something sheds its skin", 2)
+@sound("curse_reveal", "curse", "Something sheds its skin")
 def _(v):
     d = 1.9
     rise = voice(d, rnd(70, 85), rnd(150, 180), ["u", "o", "a"], 0.8, 7, 5, 0.06) * curve(d, (0, 0), (0.55, 1), (0.75, 0.9), (d, 0))
     rip = grains(0.7, 90, lambda: bp(noise(0.03), rnd(500, 1500), rnd(2500, 5000)) * env(0.03, 0.0005, 0.01) * rnd(0.3, 1))
     crack = grains(0.6, 22, lambda: partials(0.09, [rnd(300, 900), rnd(1200, 2400)], [0.02, 0.01]) * rnd(0.4, 1))
     hit = thump(0.9, 110, 32, 0.08, 0.35, 0.3)
-    return reverb(mix((drive(rise, 4) * 0.7, 0), (rip, 0.1, 0.7), (crack, 0.15, 0.8), (hit, 0.5, 1.0), (reverse(whoosh(0.5, 200, 2500, 1.4, 0.4, "pink", 0.3)), 0, 0.5)), 2.0, 0.8, 0.35, 3500)
+    whole = reverb(mix((drive(rise, 4) * 0.7, 0), (rip, 0.1, 0.7), (crack, 0.15, 0.8), (hit, 0.5, 1.0), (reverse(whoosh(0.5, 200, 2500, 1.4, 0.4, "pink", 0.3)), 0, 0.5)), 2.0, 0.8, 0.35, 3500)
+    return fade(whole[:n(3.0)], 0.001, 0.5)   # the first three seconds of it
 
 
 @sound("wailer_cry", "curse", "Wailer screams")

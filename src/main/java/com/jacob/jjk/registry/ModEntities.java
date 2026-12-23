@@ -100,6 +100,9 @@ public final class ModEntities {
             event.register(type, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     t == CurseType.KUNEKUNE ? (et, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                             && level.getLevel().isDay() && level.canSeeSky(pos) && Monster.checkMobSpawnRules(et, level, reason, pos, random) && gradeAllows(t, level, pos, reason)
+                            : t == CurseType.ROT_HOUND ? (et, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(et, level, reason, pos, random) && gradeAllows(t, level, pos, reason)
+                            && (reason != net.minecraft.world.entity.MobSpawnType.NATURAL || !level.getLevel().isDay() && level.getBrightness(net.minecraft.world.level.LightLayer.SKY, pos) > 0
+                            && random.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("rot_hound.spawnChance"))   // out in the woods at night, not in the caves under them
                             : (et, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(et, level, reason, pos, random)
                             && (!t.isSpecial() || random.nextInt(4) == 0) && gradeAllows(t, level, pos, reason),
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
@@ -114,6 +117,7 @@ public final class ModEntities {
     public static boolean gradeAllows(CurseType t, net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.core.BlockPos pos,
                                       net.minecraft.world.entity.MobSpawnType reason) {
         if (reason != net.minecraft.world.entity.MobSpawnType.NATURAL && reason != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) return true;
+        if (level.getRandom().nextFloat() >= com.jacob.jjk.config.CurseNumbers.get("curseSpawning.rate")) return false;
         var p = level.getNearestPlayer(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 128, false);
         return p != null && gradeAllows(t, com.jacob.jjk.sorcery.Sorcery.data(p).grade());
     }

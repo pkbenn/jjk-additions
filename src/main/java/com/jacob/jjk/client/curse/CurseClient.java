@@ -14,7 +14,7 @@ public final class CurseClient {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         for (CurseType t : CurseType.values()) {
             if (t == CurseType.KENJAKU || t == CurseType.RIVAL_SORCERER || t == CurseType.CANNONEER) continue;   // JJK Additions: a player model, not a GeckoLib one
-            if (t == CurseType.WAILER) {
+            if (com.jacob.jjk.curse.CursedMob.BODIES.containsKey(t)) {
                 event.registerEntityRenderer(ModEntities.<com.jacob.jjk.curse.CursedMob>type(t), ctx -> new CursedMobRenderer<>(ctx, t));
                 continue;
             }
@@ -27,7 +27,7 @@ public final class CurseClient {
 
     @SubscribeEvent
     public static void layers(EntityRenderersEvent.AddLayers event) {
-        CursedMobRenderer.hang(event.getRenderer(net.minecraft.world.entity.EntityType.CREEPER), CurseType.WAILER, CursedMobRenderer.wailer());
+        CursedMobRenderer.hang(event);
     }
 
     private CurseClient() {}

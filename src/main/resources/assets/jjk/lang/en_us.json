@@ -515,5 +515,16 @@
   "entity.jjk.wailer": "Wailer",
   "item.jjk.wailer_spawn_egg": "Wailer Spawn Egg",
   "subtitles.jjk.curse_reveal": "Something sheds its skin",
-  "subtitles.jjk.wailer_cry": "Wailer screams"
+  "subtitles.jjk.wailer_cry": "Wailer screams",
+  "entity.jjk.marrow_archer": "Marrow Archer",
+  "item.jjk.marrow_archer_spawn_egg": "Marrow Archer Spawn Egg",
+  "entity.jjk.rot_hound": "Rot Hound",
+  "item.jjk.rot_hound_spawn_egg": "Rot Hound Spawn Egg",
+  "entity.jjk.hollow_villager": "Hollow Villager",
+  "item.jjk.hollow_villager_spawn_egg": "Hollow Villager Spawn Egg",
+  "entity.jjk.watcher": "Watcher",
+  "item.jjk.watcher_spawn_egg": "Watcher Spawn Egg",
+  "entity.jjk.undertow": "Undertow",
+  "item.jjk.undertow_spawn_egg": "Undertow Spawn Egg",
+  "effect.jjk.marrow_mark": "Marrow Mark"
 }

@@ -62,7 +62,12 @@ public enum CurseType {
     // Special Grade, but no boss: see isBoss
     STORMWAKE_LEVIATHAN("stormwake_leviathan", "Stormwake Leviathan", 4, 220, true, 1.8f, 1.6f, 1f, 1.4f, 0x33485A, 0xD8803A, StormwakeLeviathanEntity::new, StormwakeLeviathanEntity::createAttributes),
     // ordinary mobs' bodies: see CursedMob. They replace natural spawns of the mob they look like (CursedSwaps)
-    WAILER("wailer", "Wailer", 1, 11, true, 0.6f, 1.7f, 1f, 0.5f, 0x8E9A92, 0x7A4FD0, WailerEntity::new, WailerEntity::createAttributes);
+    WAILER("wailer", "Wailer", 1, 11, true, 0.6f, 1.7f, 1f, 0.5f, 0x8E9A92, 0x7A4FD0, WailerEntity::new, WailerEntity::createAttributes),
+    MARROW_ARCHER("marrow_archer", "Marrow Archer", 1, 10, true, 0.6f, 1.99f, 1f, 0.5f, 0xC8C4BC, 0x96202C, MarrowArcherEntity::new, MarrowArcherEntity::createAttributes),
+    ROT_HOUND("rot_hound", "Rot Hound", 0, 4, true, 0.6f, 0.85f, 1f, 0.5f, 0x9C9C84, 0xAAFF5A, RotHoundEntity::new, RotHoundEntity::createAttributes),
+    HOLLOW_VILLAGER("hollow_villager", "Hollow Villager", 1, 12, true, 0.6f, 1.95f, 1f, 0.5f, 0x6A5444, 0x0C0812, HollowVillagerEntity::new, HollowVillagerEntity::createAttributes),
+    WATCHER("watcher", "Watcher", 3, 50, true, 0.6f, 2.9f, 1f, 0.5f, 0x17101E, 0xFF285A, WatcherEntity::new, WatcherEntity::createAttributes),
+    UNDERTOW("undertow", "Undertow", 2, 22, true, 0.6f, 1.95f, 1f, 0.5f, 0x2A5A5E, 0x6EF0FF, UndertowEntity::new, UndertowEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 
