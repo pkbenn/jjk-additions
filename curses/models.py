@@ -861,7 +861,7 @@ def finger_bearer():
 
 
 def cinder_disaster():
-    m = Model("cinder_disaster", 22)
+    m = Model("jogo", 22)
     body = m.bone("body", None, [0, 12, 0])
     for s, n in SIDES:
         leg = body.bone("leg_" + n, [4.5 * s, 12, 0], rot=[14, 0, 0])
@@ -938,7 +938,7 @@ def cinder_disaster():
 
 
 def grove_disaster():
-    m = Model("grove_disaster", 23)
+    m = Model("hanami", 23)
     PETAL = [Mat((236, 170, 196), (255, 220, 230), noise=0.08, edge=0), Mat((240, 236, 220), (255, 255, 255), noise=0.05, edge=0), Mat((240, 210, 90), (255, 240, 160), noise=0.08, edge=0)]
     body = m.bone("body", None, [0, 22, 0])
     for s, n in SIDES:
@@ -1031,7 +1031,7 @@ def grove_disaster():
 
 
 def tide_disaster():
-    m = Model("tide_disaster", 24)
+    m = Model("dagon", 24)
     LURE = Mat((150, 255, 236), (220, 255, 250), noise=0.1, edge=0)
     body = m.bone("body", None, [0, 12, 0])
     for s, n in SIDES:
@@ -1130,7 +1130,7 @@ def stitches(b, x, y0, y1, z, step=1.6, w=1.4):
 
 
 def flesh_disaster():
-    m = Model("flesh_disaster", 25)
+    m = Model("mahito", 25)
     body = m.bone("body", None, [0, 15, 0])
 
     # legs: a straight left, a bent, digitigrade right that it limps on

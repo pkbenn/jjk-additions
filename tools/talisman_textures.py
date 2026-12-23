@@ -1,16 +1,16 @@
 """Summoning Talismans: a paper seal with each boss's own ink colour and mark."""
 from PIL import Image, ImageColor
 
-INK = {k: v for k, v in {'finger_bearer': '#9B1B30', 'cinder_disaster': '#FF8A20', 'grove_disaster': '#4E8A3A', 'tide_disaster': '#1FA89A', 'flesh_disaster': '#7FA8C8', 'rika': '#FF5FB4', 'sukuna': '#C8102E', 'kenjaku': '#6B2FA0',
+INK = {k: v for k, v in {'finger_bearer': '#9B1B30', 'jogo': '#FF8A20', 'hanami': '#4E8A3A', 'dagon': '#1FA89A', 'mahito': '#7FA8C8', 'rika': '#FF5FB4', 'sukuna': '#C8102E', 'kenjaku': '#6B2FA0',
                                    'nine_tailed_courtesan': '#2FA8A0', 'pox_mother': '#6E8A2A', 'gashadokuro': '#8A3A24', 'quake_catfish': '#5A4AA0',
                                    'cannoneer': '#2FB4D8', 'framebound_heir': '#B03A6A', 'quicksilver_alchemist': '#7A8894'}.items()}
 # 6x8 marks, one per boss: finger, flame, leaf, wave, hand-stitched face, ring, four eyes, stitched brow
 MARK = {
     "finger_bearer": ["..##..", "..##..", "..##..", ".###..", ".####.", ".####.", "..##..", "..##.."],
-    "cinder_disaster": ["..#...", "..##..", ".###..", ".####.", "##.###", "##..##", "##..##", ".####."],
-    "grove_disaster": ["....##", "..####", ".###.#", "###.##", "##.###", "#.###.", ".#....", "#....."],
-    "tide_disaster": [".###..", "#...#.", "....#.", "..##..", "......", ".###..", "#...##", "......"],
-    "flesh_disaster": ["#.##.#", "#....#", ".#..#.", "......", "#.##.#", "######", ".#..#.", "..##.."],
+    "jogo": ["..#...", "..##..", ".###..", ".####.", "##.###", "##..##", "##..##", ".####."],
+    "hanami": ["....##", "..####", ".###.#", "###.##", "##.###", "#.###.", ".#....", "#....."],
+    "dagon": [".###..", "#...#.", "....#.", "..##..", "......", ".###..", "#...##", "......"],
+    "mahito": ["#.##.#", "#....#", ".#..#.", "......", "#.##.#", "######", ".#..#.", "..##.."],
     "rika": ["..##..", ".####.", "..##..", ".####.", "##..##", "#....#", "##..##", ".####."],
     "sukuna": ["##..##", ".#..#.", "......", "##..##", ".#..#.", "......", "#.##.#", ".####."],
     "kenjaku": [".#..#.", "######", ".#..#.", "......", ".####.", "#.##.#", "##..##", ".####."],

@@ -263,11 +263,10 @@ public final class JJKCommands {
                         .then(Commands.argument("curse", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
                             // Summons a late-game curse 7 blocks ahead, weakened and angry, ready to open its domain.
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
-                            String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "curse").toUpperCase();
-                            com.jacob.jjk.curse.CurseType t;
-                            try { t = com.jacob.jjk.curse.CurseType.valueOf(name); } catch (IllegalArgumentException ex) { t = null; }
+                            String name = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "curse");
+                            com.jacob.jjk.curse.CurseType t = com.jacob.jjk.curse.CurseType.byId(name.toLowerCase(java.util.Locale.ROOT));
                             if (t == null || com.jacob.jjk.domain.CurseDomains.of(t) == null) {
-                                ctx.getSource().sendFailure(Component.literal("cinder_disaster, flesh_disaster, tide_disaster, grove_disaster, finger_bearer or rika"));
+                                ctx.getSource().sendFailure(Component.literal("jogo, mahito, dagon, hanami, finger_bearer or rika"));
                                 return 0;
                             }
                             var c = (com.jacob.jjk.curse.CurseEntity) com.jacob.jjk.registry.ModEntities.type(t).create(p.serverLevel());

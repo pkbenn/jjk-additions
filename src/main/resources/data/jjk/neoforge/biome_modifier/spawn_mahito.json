@@ -1,8 +1,8 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "#jjk:cinder_disaster_spawns",
+  "biomes": "#minecraft:is_overworld",
   "spawners": {
-    "type": "jjk:cinder_disaster",
+    "type": "jjk:mahito",
     "weight": 1,
     "minCount": 1,
     "maxCount": 1

@@ -100,13 +100,13 @@
 			]
 			tasks: [
 				{
-					entity: "jjk:cinder_disaster"
+					entity: "jjk:jogo"
 					id: "5D1A6412C9CA1C2C"
 					type: "kill"
 					value: 1L
 				}
 			]
-			title: "Cinder Disaster"
+			title: "Jogo"
 			x: 3.0d
 			y: -1.5d
 		}
@@ -130,13 +130,13 @@
 			]
 			tasks: [
 				{
-					entity: "jjk:grove_disaster"
+					entity: "jjk:hanami"
 					id: "5728D529DFC239F1"
 					type: "kill"
 					value: 1L
 				}
 			]
-			title: "Grove Disaster"
+			title: "Hanami"
 			x: 5.5d
 			y: -1.5d
 		}
@@ -160,13 +160,13 @@
 			]
 			tasks: [
 				{
-					entity: "jjk:tide_disaster"
+					entity: "jjk:dagon"
 					id: "52BA898626887853"
 					type: "kill"
 					value: 1L
 				}
 			]
-			title: "Tide Disaster"
+			title: "Dagon"
 			x: 8.0d
 			y: -1.5d
 		}
@@ -190,13 +190,13 @@
 			]
 			tasks: [
 				{
-					entity: "jjk:flesh_disaster"
+					entity: "jjk:mahito"
 					id: "5CEF3542B23E4081"
 					type: "kill"
 					value: 1L
 				}
 			]
-			title: "Flesh Disaster"
+			title: "Mahito"
 			x: 3.0d
 			y: 1.5d
 		}

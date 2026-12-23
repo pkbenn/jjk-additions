@@ -32,6 +32,7 @@ public final class ModEntities {
                 return b.build(t.id);
             }));
         }
+        CurseType.RENAMED.forEach((old, now) -> ENTITIES.addAlias(JJKMod.id(old), JJKMod.id(now)));
     }
 
     public static final DeferredHolder<EntityType<?>, EntityType<com.jacob.jjk.tool.last.VeilEntity>> VEIL = ENTITIES.register("veil",

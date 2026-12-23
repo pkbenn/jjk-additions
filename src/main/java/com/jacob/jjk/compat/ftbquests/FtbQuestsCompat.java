@@ -35,7 +35,7 @@ import java.util.List;
 public final class FtbQuestsCompat {
     static final Logger LOG = LoggerFactory.getLogger("JJK-Quests");
     /** Bump when the shipped chapters change, so existing installs pick them up. */
-    public static final int BOOK_VERSION = 7;
+    public static final int BOOK_VERSION = 8;
     public static final String GROUP_ID = "4A4A4B0000000001";
     public static final String MARKER = "jjk_quest_book.txt";
 

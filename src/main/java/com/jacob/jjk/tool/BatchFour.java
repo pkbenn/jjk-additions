@@ -718,8 +718,7 @@ public final class BatchFour {
     }
 
     static CurseType typeOf(String id) {
-        for (CurseType t : CurseType.values()) if (t.id.equals(id)) return t;
-        return null;
+        return CurseType.byId(id);
     }
 
     public static String orbProblem(ServerPlayer p, CurseEntity c) {

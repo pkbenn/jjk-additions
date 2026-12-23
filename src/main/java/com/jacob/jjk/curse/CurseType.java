@@ -23,10 +23,10 @@ public enum CurseType {
     KUCHISAKE_ONNA("kuchisake_onna", "Kuchisake-onna", 3, 45, true, 0.6f, 2.3f, 1.0f, 0.4f, 0x8B1A1A, 0xE8E8E8, KuchisakeOnnaEntity::new, KuchisakeOnnaEntity::createAttributes),
     TSUCHIGUMO("tsuchigumo", "Tsuchigumo", 3, 50, true, 1.8f, 1.1f, 1.0f, 1.0f, 0x3E322A, 0xE0D4BE, TsuchigumoEntity::new, TsuchigumoEntity::createAttributes),
     FINGER_BEARER("finger_bearer", "Finger Bearer", 4, 150, false, 1.6f, 3.8f, 1.45f, 1.4f, 0x1E1A24, 0x9B1B30, FingerBearerEntity::new, FingerBearerEntity::createAttributes),
-    CINDER_DISASTER("cinder_disaster", "Cinder Disaster", 4, 220, true, 1.6f, 3.0f, 1.25f, 1.4f, 0x2E2826, 0xFF8A20, CinderDisasterEntity::new, CinderDisasterEntity::createAttributes),
-    GROVE_DISASTER("grove_disaster", "Grove Disaster", 4, 220, true, 1.0f, 3.1f, 1.0f, 0.8f, 0x5A4430, 0xF0E080, GroveDisasterEntity::new, GroveDisasterEntity::createAttributes),
-    TIDE_DISASTER("tide_disaster", "Tide Disaster", 4, 220, true, 1.8f, 2.8f, 1.0f, 1.3f, 0x30565E, 0x96FFEC, TideDisasterEntity::new, TideDisasterEntity::createAttributes),
-    FLESH_DISASTER("flesh_disaster", "Flesh Disaster", 4, 250, true, 0.8f, 2.4f, 1.0f, 0.5f, 0xB0AABA, 0x3CF0DC, FleshDisasterEntity::new, FleshDisasterEntity::createAttributes),
+    CINDER_DISASTER("jogo", "Jogo", 4, 220, true, 1.6f, 3.0f, 1.25f, 1.4f, 0x2E2826, 0xFF8A20, CinderDisasterEntity::new, CinderDisasterEntity::createAttributes),
+    GROVE_DISASTER("hanami", "Hanami", 4, 220, true, 1.0f, 3.1f, 1.0f, 0.8f, 0x5A4430, 0xF0E080, GroveDisasterEntity::new, GroveDisasterEntity::createAttributes),
+    TIDE_DISASTER("dagon", "Dagon", 4, 220, true, 1.8f, 2.8f, 1.0f, 1.3f, 0x30565E, 0x96FFEC, TideDisasterEntity::new, TideDisasterEntity::createAttributes),
+    FLESH_DISASTER("mahito", "Mahito", 4, 250, true, 0.8f, 2.4f, 1.0f, 0.5f, 0xB0AABA, 0x3CF0DC, FleshDisasterEntity::new, FleshDisasterEntity::createAttributes),
     // only ever at her own site (no natural spawning, never absorbed)
     RIKA("rika", "Rika", 4, 400, false, 1.6f, 4.4f, 1.0f, 1.4f, 0xE8E2EE, 0xFF5FB4, RikaEntity::new, RikaEntity::createAttributes),
     // the King of Curses: only ever called up at a Finger Altar or out of a twenty-finger vessel
@@ -109,7 +109,16 @@ public enum CurseType {
         return isSpecial() && this != STORMWAKE_LEVIATHAN;
     }
 
-    public static CurseType byId(String id) {
+    /** The ids four curses had before 0.61. Worlds, stored curses, boss records and configs still hold them. */
+    public static final java.util.Map<String, String> RENAMED = java.util.Map.of("cinder_disaster", "jogo", "grove_disaster", "hanami",
+            "tide_disaster", "dagon", "flesh_disaster", "mahito");
+
+    public static String currentId(String id) {
+        return RENAMED.getOrDefault(id, id);
+    }
+
+    public static CurseType byId(String saved) {
+        String id = currentId(saved);
         for (CurseType t : values()) if (t.id.equals(id)) return t;
         return null;
     }

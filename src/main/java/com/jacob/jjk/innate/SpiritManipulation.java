@@ -94,8 +94,7 @@ public final class SpiritManipulation {
     }
 
     public static CurseType type(String id) {
-        for (CurseType t : CurseType.values()) if (t.id.equals(id)) return t;
-        return null;
+        return CurseType.byId(id);
     }
 
     public static int[] ordinals(SorcererData d) {
