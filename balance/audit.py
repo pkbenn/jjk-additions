@@ -95,9 +95,9 @@ CURSES = {   # name: (grade 0-4, health, melee, [(ability, damage, bypasses armo
     "Lurker": (1, 30, 6, []), "Weeping Doll": (1, 28, 5, []), "Hundred-Eye": (1, 34, 4, [("gaze beam", 5, True)]),
     "Glutton": (2, 80, 10, [("slam", 8, False)]), "Teke Teke": (2, 70, 9, [("dash", 8, False)]), "Rokurokubi": (2, 75, 9, []),
     "Kuchisake-onna": (3, 120, 14, []), "Tsuchigumo": (3, 140, 12, [("web", 3, False)]),
-    "Finger Bearer": (4, 600, 18, [("beam", 14, True)]), "Jogo": (4, 525, 16, [("eruption", 12, False)]),
-    "Hanami": (4, 480, 12, [("roots", 8, False)]), "Dagon": (4, 570, 15, [("wave", 8, False)]),
-    "Mahito": (4, 450, 14, [("aura", 4, True)]), "Rika": (4, 900, 20, []), "Mahoraga": (4, 300, 16, [("slam", 14, False)]),
+    "Finger Bearer": (4, 600, 18, [("beam", 14, True)]), "Cinder Disaster": (4, 525, 16, [("eruption", 12, False)]),
+    "Grove Disaster": (4, 480, 12, [("roots", 8, False)]), "Tide Disaster": (4, 570, 15, [("wave", 8, False)]),
+    "Flesh Disaster": (4, 450, 14, [("aura", 4, True)]), "Rika": (4, 900, 20, []), "Mahoraga": (4, 300, 16, [("slam", 14, False)]),
 }
 
 

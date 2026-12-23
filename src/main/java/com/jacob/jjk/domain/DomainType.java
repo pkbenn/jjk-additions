@@ -12,10 +12,10 @@ public enum DomainType {
     /** The gamble: castable at any health, a third of the cost, back in 30s, no burnout on a jackpot. */
     IDLE_DEATH_GAMBLE("Idle Death Gamble", Innate.IDLE_DEATH_GAMBLE, 0x140A22, 0x5CFFB0, false, 0.35f, 1200, 200,
             Domains.LANDING + com.jacob.jjk.innate.IdleDeathGamble.SPINS * com.jacob.jjk.innate.IdleDeathGamble.SPIN + 4),
-    // ---- the curses' own (no innate: no player learns these). Jogo and Mahito use the two above that fit.
-    /** Dagon's: an endless shore, and the sea's shikigami swarming whoever stands on it. */
+    // ---- the curses' own (no innate: no player learns these). The Cinder and Flesh Disasters use the two above that fit.
+    /** The Tide Disaster's: an endless shore, and the sea's shikigami swarming whoever stands on it. */
     HORIZON_OF_THE_CAPTIVATING_SKANDHA("Horizon of the Captivating Skandha", null, 0x0C2A36, 0x6FE8FF),
-    /** Hanami's: a forest floor that binds you with roots and drinks from you. */
+    /** The Grove Disaster's: a forest floor that binds you with roots and drinks from you. */
     CANOPY_OF_TEN_THOUSAND_ROOTS("Canopy of Ten Thousand Roots", null, 0x16240E, 0xC8F070),
     /** The Finger Bearer's: a pit of bone where the ground itself opens mouths. */
     MAW_OF_THE_CHARNEL_PIT("Maw of the Charnel Pit", null, 0x200A0E, 0xD8C8A8),

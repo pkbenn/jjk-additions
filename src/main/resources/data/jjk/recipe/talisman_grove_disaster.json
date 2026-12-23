@@ -14,11 +14,11 @@
       "item": "jjk:calamity_core"
     },
     "T": {
-      "item": "minecraft:rotten_flesh"
+      "item": "minecraft:moss_block"
     }
   },
   "result": {
-    "id": "jjk:talisman_mahito",
+    "id": "jjk:talisman_grove_disaster",
     "count": 1
   }
 }

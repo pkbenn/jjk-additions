@@ -11,8 +11,8 @@ CAP = 0.6
 C = {
     "Fly Head": (0, 24, 4, 0, 0), "Gnawing Grub": (0, 40, 10, 0, 20), "Lurker": (1, 120, 12, 0, 0), "Weeping Doll": (1, 112, 10, 0, 0),
     "Hundred-Eye": (1, 136, 8, 10, 16), "Glutton": (2, 320, 20, 0, 15), "Teke Teke": (2, 280, 18, 0, 6), "Rokurokubi": (2, 300, 18, 0, 8),
-    "Kuchisake-onna": (3, 480, 28, 0, 0), "Tsuchigumo": (3, 560, 24, 0, 10), "Finger Bearer": (4, 2400, 36, 28, 20), "Jogo": (4, 2100, 32, 0, 22),
-    "Hanami": (4, 1920, 24, 0, 14), "Dagon": (4, 2280, 30, 0, 11), "Mahito": (4, 1800, 30, 8, 9), "Rika": (4, 3600, 40, 0, 10),
+    "Kuchisake-onna": (3, 480, 28, 0, 0), "Tsuchigumo": (3, 560, 24, 0, 10), "Finger Bearer": (4, 2400, 36, 28, 20), "Cinder Disaster": (4, 2100, 32, 0, 22),
+    "Grove Disaster": (4, 1920, 24, 0, 14), "Tide Disaster": (4, 2280, 30, 0, 11), "Flesh Disaster": (4, 1800, 30, 8, 9), "Rika": (4, 3600, 40, 0, 10),
     "Kenjaku (hunts from Grade 2)": (3, 4200, 40, 0, 20), "Sukuna": (4, 5000, 40, 52, 30),
     "Nine-Tailed Courtesan": (4, 2000, 26, 18, 14), "Pox Mother": (4, 2100, 28, 24, 24), "Gashadokuro": (4, 2400, 34, 28, 26), "Quake Catfish": (4, 2200, 30, 26, 20),
     "Falling Daruma": (3, 500, 26, 26, 20), "Hollow Worm": (3, 560, 28, 18, 16), "Sky Ray": (2, 280, 18, 14, 14), "Roc-Winged Curse": (3, 480, 24, 10, 12),

@@ -1,8 +1,8 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "#jjk:dagon_spawns",
+  "biomes": "#jjk:grove_disaster_spawns",
   "spawners": {
-    "type": "jjk:dagon",
+    "type": "jjk:grove_disaster",
     "weight": 1,
     "minCount": 1,
     "maxCount": 1

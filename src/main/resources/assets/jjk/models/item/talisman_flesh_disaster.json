@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "jjk:item/talisman_jogo"
+    "layer0": "jjk:item/talisman_flesh_disaster"
   }
 }

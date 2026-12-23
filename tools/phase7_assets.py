@@ -36,7 +36,7 @@ opt = lambda *v: {"replace": False, "values": [{"id": i, "required": False} for 
 out(D + "tags/worldgen/biome/open_ground.json", opt("minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "#minecraft:is_savanna", "#c:is_plains"))
 out(D + "tags/worldgen/biome/wet_places.json", opt("#minecraft:is_river", "minecraft:swamp", "minecraft:mangrove_swamp"))
 p = R + "data/minecraft/tags/entity_type/can_breathe_under_water.json"
-out(p, {"replace": False, "values": ["jjk:dagon", "jjk:nure_onna", "jjk:quake_catfish", "jjk:sky_ray", "jjk:okiku"]})
+out(p, {"replace": False, "values": ["jjk:tide_disaster", "jjk:nure_onna", "jjk:quake_catfish", "jjk:sky_ray", "jjk:okiku"]})
 
 for c, item in THEME.items():
     lang["item.jjk.talisman_" + c] = "Summoning Talisman: " + CURSES[c][0]

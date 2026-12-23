@@ -181,7 +181,7 @@ public class SorcererData implements INBTSerializable<CompoundTag> {
         domainMastery = tag.getInt("domainMastery");
         domainChoice = tag.getString("domainChoice");
         bossesBeaten.clear();
-        for (net.minecraft.nbt.Tag t : tag.getList("bossesBeaten", net.minecraft.nbt.Tag.TAG_STRING)) bossesBeaten.add(com.jacob.jjk.curse.CurseType.currentId(t.getAsString()));
+        for (net.minecraft.nbt.Tag t : tag.getList("bossesBeaten", net.minecraft.nbt.Tag.TAG_STRING)) bossesBeaten.add(t.getAsString());
         infinityReadyAt = tag.getLong("infinityReadyAt");
         fingers = tag.getInt("fingers");
         sixEyes = tag.getBoolean("sixEyes");
@@ -206,12 +206,12 @@ public class SorcererData implements INBTSerializable<CompoundTag> {
         simpleReadyAt = tag.getLong("simpleReadyAt");
         rctAwakened = tag.getBoolean("rctAwakened");
         spirits = new java.util.ArrayList<>();
-        for (var t : tag.getList("spirits", net.minecraft.nbt.Tag.TAG_STRING)) spirits.add(com.jacob.jjk.curse.CurseType.currentId(t.getAsString()));
+        for (var t : tag.getList("spirits", net.minecraft.nbt.Tag.TAG_STRING)) spirits.add(t.getAsString());
         spiritSel = tag.getInt("spiritSel");
         rerollChoices = new java.util.ArrayList<>();
         for (int i : tag.getIntArray("rerollChoices")) rerollChoices.add(i);
         exorcised.clear();
         CompoundTag ex = tag.getCompound("exorcised");
-        for (String k : ex.getAllKeys()) exorcised.merge(com.jacob.jjk.curse.CurseType.currentId(k), ex.getInt(k), Integer::sum);
+        for (String k : ex.getAllKeys()) exorcised.put(k, ex.getInt(k));
     }
 }

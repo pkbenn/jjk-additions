@@ -29,7 +29,7 @@ public final class CurseScaling {
     public static double targetHealth(CurseType t, double base) {
         for (String entry : ServerConfig.get(ServerConfig.BOSS_HEALTH, java.util.List.of("sukuna=5000", "kenjaku=4200"))) {
             int eq = entry.indexOf('=');
-            if (eq > 0 && CurseType.currentId(entry.substring(0, eq)).equals(t.id)) {
+            if (eq > 0 && entry.substring(0, eq).equals(t.id)) {
                 try { return Double.parseDouble(entry.substring(eq + 1)); } catch (NumberFormatException ignored) {}
             }
         }

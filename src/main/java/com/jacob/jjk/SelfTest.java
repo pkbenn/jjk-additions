@@ -390,24 +390,24 @@ public final class SelfTest {
                 webVictim = pig(-5, 42);
                 spider.shootWeb(webVictim);
                 webPos = webVictim.blockPosition();
-                // Jogo eruption
+                // Cinder Disaster eruption
                 var cinder = (CinderDisasterEntity) add(CurseType.CINDER_DISASTER, -13, 50, 0, true);
                 cinderVictim = pig(-4, 50);
                 cinder.erupt(cinderVictim);
-                // Hanami roots and spores
+                // Grove Disaster roots and spores
                 var grove = (GroveDisasterEntity) add(CurseType.GROVE_DISASTER, -13, 58, 0, true);
                 rootVictim = pig(-4, 58);
                 grove.rootLine(rootVictim);
                 sporeVictim = pig(5, 58);
                 grove.sporeBloom(sporeVictim);
-                // Dagon fish swarm and surge
+                // Tide Disaster fish swarm and surge
                 var tide = (TideDisasterEntity) add(CurseType.TIDE_DISASTER, 2, 18, 0, true);
                 swarmVictim = pig(11, 18);
                 tide.fishSwarm(swarmVictim);
                 surgeVictim = pig(5, 18);
                 surgeStart = surgeVictim.position();
                 tide.surge();
-                // Mahito blade arc, transfiguration, regeneration
+                // Flesh Disaster blade arc, transfiguration, regeneration
                 flesh = (FleshDisasterEntity) add(CurseType.FLESH_DISASTER, 11, 47, 0, true);
                 slashFront = pig(11, 50);
                 slashBehind = pig(11, 44);
@@ -416,29 +416,29 @@ public final class SelfTest {
                 int lurkersBefore = level.getEntitiesOfClass(LurkerEntity.class, flesh.getBoundingBox().inflate(14)).size();
                 int made = flesh.transfigure(level);
                 int lurkersAfter = level.getEntitiesOfClass(LurkerEntity.class, flesh.getBoundingBox().inflate(14)).size();
-                check("Mahito warps creatures into Lurkers", made == 2 && lurkersAfter - lurkersBefore == 2, made + " made");
+                check("Flesh Disaster warps creatures into Lurkers", made == 2 && lurkersAfter - lurkersBefore == 2, made + " made");
                 flesh.setNoAi(false);
                 flesh.setHealth(100);
                 check("Doll's wail slows and weakens", dollVictim.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && dollVictim.hasEffect(MobEffects.WEAKNESS), "");
                 check("Hundred-Eye's gaze hurts and marks", eyeVictim.hasEffect(MobEffects.GLOWING) && (eyeVictim.getHealth() < 10 || !eyeVictim.isAlive()), "pig hp=" + eyeVictim.getHealth());
                 check("Rokurokubi's neck lash reaches 5 blocks but not 9", rokuNear.getHealth() < 10 && rokuFar.getHealth() == 10, rokuNear.getHealth() + " / " + rokuFar.getHealth());
                 check("Tsuchigumo's web slows and spins a cobweb", webVictim.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) && level.getBlockState(webPos).is(Blocks.COBWEB), "");
-                check("Dagon's surge hurts and throws back", surgeVictim.getHealth() < 10 || !surgeVictim.isAlive(), "pig hp=" + surgeVictim.getHealth());
-                check("Mahito's blade hits in front, not behind", (slashFront.getHealth() < 10 || !slashFront.isAlive()) && slashBehind.getHealth() == 10,
+                check("Tide Disaster's surge hurts and throws back", surgeVictim.getHealth() < 10 || !surgeVictim.isAlive(), "pig hp=" + surgeVictim.getHealth());
+                check("Flesh Disaster's blade hits in front, not behind", (slashFront.getHealth() < 10 || !slashFront.isAlive()) && slashBehind.getHealth() == 10,
                         slashFront.getHealth() + " / " + slashBehind.getHealth());
-                check("Hanami's spores leave a poison cloud", !level.getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class, sporeVictim.getBoundingBox().inflate(3)).isEmpty(), "");
+                check("Grove Disaster's spores leave a poison cloud", !level.getEntitiesOfClass(net.minecraft.world.entity.AreaEffectCloud.class, sporeVictim.getBoundingBox().inflate(3)).isEmpty(), "");
             }
             case 253 -> check("Teke Teke lunges", teke.isDashing() || tekeVictim.getHealth() < 10, "");
             case 285 -> {
                 check("Gnawing Grub burrows and bursts up under its prey", grub.distanceTo(grubVictim) < 2.5 && grubVictim.getHealth() < 10 && !grub.isInvisible(),
                         "dist=" + String.format("%.1f", grub.distanceTo(grubVictim)) + " pig hp=" + grubVictim.getHealth());
                 check("Teke Teke's lunge hits", !tekeVictim.isRemoved() && tekeVictim.getHealth() < 10, "pig hp=" + tekeVictim.getHealth());
-                check("Jogo's eruption burns what's above it", !cinderVictim.isAlive() || cinderVictim.getHealth() < 10, "pig hp=" + cinderVictim.getHealth());
-                check("Hanami's root line hits at range", !rootVictim.isAlive() || rootVictim.getHealth() < 10, "pig hp=" + rootVictim.getHealth());
-                check("Dagon's fish swarm chases down its target", !swarmVictim.isAlive() || swarmVictim.getHealth() < 10, "pig hp=" + swarmVictim.getHealth());
+                check("Cinder Disaster's eruption burns what's above it", !cinderVictim.isAlive() || cinderVictim.getHealth() < 10, "pig hp=" + cinderVictim.getHealth());
+                check("Grove Disaster's root line hits at range", !rootVictim.isAlive() || rootVictim.getHealth() < 10, "pig hp=" + rootVictim.getHealth());
+                check("Tide Disaster's fish swarm chases down its target", !swarmVictim.isAlive() || swarmVictim.getHealth() < 10, "pig hp=" + swarmVictim.getHealth());
             }
             case 340 -> check("Tsuchigumo's web melts away after a few seconds", !level.getBlockState(webPos).is(Blocks.COBWEB), "");
-            case 360 -> check("Mahito regenerates when left alone", flesh.getHealth() > 110, "hp 100 -> " + flesh.getHealth());
+            case 360 -> check("Flesh Disaster regenerates when left alone", flesh.getHealth() > 110, "hp 100 -> " + flesh.getHealth());
             case 420 -> {
                 check("Glutton's ground slam hurts what's near it", !slamVictim.isAlive() || slamVictim.getHealth() < 10, "pig hp=" + slamVictim.getHealth());
                 check("Finger Bearer's beam hits from range", !beamVictim.isAlive() || beamVictim.getHealth() < 10, "pig hp=" + beamVictim.getHealth());
@@ -1344,14 +1344,14 @@ public final class SelfTest {
                 // Maximum: Uzumaki
                 d.spirits.clear();
                 for (int i = 0; i < 5; i++) d.spirits.add("fly_head");
-                d.spirits.add("jogo");
+                d.spirits.add("cinder_disaster");
                 d.energy = d.maxEnergy();
                 csmHusk = spawn(EntityType.HUSK, 10);
                 Sorcery.tryUse(player, 3);
                 check("with nothing out, B at Special Grade begins Maximum: Uzumaki", d.uzumaki > 0, "");
                 for (int i = 0; i < com.jacob.jjk.innate.SpiritManipulation.uzumakiTicks(); i++) com.jacob.jjk.innate.SpiritManipulation.tick(player, d);
                 check("Uzumaki tears through what's in front", csmHusk.isDeadOrDying() || csmHusk.getHealth() < csmHusk.getMaxHealth(), "husk hp " + csmHusk.getHealth());
-                check("it uses up every lesser curse, keeping the Special Grade one", d.spirits.equals(java.util.List.of("jogo")), "stored " + d.spirits);
+                check("it uses up every lesser curse, keeping the Special Grade one", d.spirits.equals(java.util.List.of("cinder_disaster")), "stored " + d.spirits);
                 csmHusk.discard();
                 // how many can be held, by grade
                 check("curses held: 10 / 15 / 20 / 25 / 35 by grade", com.jacob.jjk.innate.SpiritManipulation.capacity(0) == 10 && com.jacob.jjk.innate.SpiritManipulation.capacity(1) == 15
@@ -2690,7 +2690,7 @@ public final class SelfTest {
                 check("a heavy one does", !com.jacob.jjk.domain.Domains.casting(grove), "hp " + grove.getHealth() + "/" + grove.getMaxHealth());
                 check("and the player who broke it gets the quest milestone", com.jacob.jjk.quest.Milestones.requested(player, "curse_sign_broken"), "");
                 grove.discard();
-                // Dagon opens its domain on a husk
+                // the Tide Disaster opens its domain on a husk
                 cdCurse = add(CurseType.TIDE_DISASTER, -60.5, 60.5, 0, true);
                 cdCurse.setHealth(cdCurse.getMaxHealth() * 0.4f);
                 cdHusk = spawn(EntityType.HUSK, 0);
@@ -2704,7 +2704,7 @@ public final class SelfTest {
             case 2665 -> {
                 var a = com.jacob.jjk.domain.Domains.owned(cdCurse);
                 var arena = level.getServer().getLevel(com.jacob.jjk.domain.Domains.DIM);
-                check("the Dagon's domain closes over them", a != null && a.inside, "");
+                check("the Tide Disaster's domain closes over them", a != null && a.inside, "");
                 var c = arena == null ? null : arena.getEntity(cdCurse.getUUID());
                 check("the curse is taken into its own domain", c instanceof CurseEntity ce && ce.isAlive(), "");
                 var h = arena == null ? null : arena.getEntity(cdHusk.getUUID());
@@ -3231,11 +3231,11 @@ public final class SelfTest {
                 hit.accept(helper, cinder.getMaxHealth() * 0.10f);
                 hit.accept(idler, 1f);
                 for (int i = 0; i < 60 && cinder.isAlive(); i++) hit.accept(player, cinder.getMaxHealth());
-                check("(the Jogo went down)", !cinder.isAlive(), "hp " + cinder.getHealth());
+                check("(the Cinder Disaster went down)", !cinder.isAlive(), "hp " + cinder.getHealth());
                 var heart = new net.minecraft.world.item.ItemStack(com.jacob.jjk.curse.BossRewards.CINDER_HEART.get());
                 check("the killer gets the boss's trophy", player.getInventory().contains(heart), "");
                 check("so does everyone else who really fought it", helper.getInventory().contains(heart), "");
-                check("but not someone who only scratched it", !idler.getInventory().contains(heart) && !Sorcery.data(idler).bossesBeaten.contains("jogo"), "");
+                check("but not someone who only scratched it", !idler.getInventory().contains(heart) && !Sorcery.data(idler).bossesBeaten.contains("cinder_disaster"), "");
                 check("each fighter gets their own calamity cores", player.getInventory().countItem(com.jacob.jjk.armor.CursedArmor.CORE.get()) >= 2
                         && helper.getInventory().countItem(com.jacob.jjk.armor.CursedArmor.CORE.get()) >= 2, "");
                 check("and a relic on the first kill", java.util.stream.Stream.of(ModItems.PLAYFUL_CLOUD, ModItems.INVERTED_SPEAR, ModItems.KAMUTOKE, ModItems.SPLIT_SOUL_KATANA,

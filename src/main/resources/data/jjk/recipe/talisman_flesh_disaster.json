@@ -14,11 +14,11 @@
       "item": "jjk:calamity_core"
     },
     "T": {
-      "item": "minecraft:moss_block"
+      "item": "minecraft:rotten_flesh"
     }
   },
   "result": {
-    "id": "jjk:talisman_hanami",
+    "id": "jjk:talisman_flesh_disaster",
     "count": 1
   }
 }

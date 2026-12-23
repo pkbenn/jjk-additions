@@ -143,7 +143,7 @@ public final class QuestBookTest {
 
     /**
      * The two milestones the self-test's fake player can't reach, because they need a player taken into the domain
-     * dimension: Dagon closes its domain over the player, the player opens their own inside it (the real
+     * dimension: a Tide Disaster closes its domain over the player, the player opens their own inside it (the real
      * keypress handler), the more refined domain wins, the curse's domain shatters and the player is put back outside.
      */
     static void startClash(ServerPlayer p) {
@@ -165,10 +165,10 @@ public final class QuestBookTest {
         clashCurse.setNoAi(true);
         level.addFreshEntity(clashCurse);
         boolean ok = com.jacob.jjk.domain.Domains.castCurse(clashCurse, com.jacob.jjk.domain.DomainType.HORIZON_OF_THE_CAPTIVATING_SKANDHA);
-        if (!ok) fail("domain clash: Dagon wouldn't cast");
+        if (!ok) fail("domain clash: the Tide Disaster wouldn't cast");
         clashTicks = 0;
         clashCast = false;
-        LOG.info("QUESTTEST clash: Dagon signing");
+        LOG.info("QUESTTEST clash: Tide Disaster signing");
     }
 
     /** Hits until it dies, the way a player's attacks would. False if it wouldn't die. */
