@@ -481,7 +481,7 @@ public final class BatchFour {
         AABB box = p.getBoundingBox().inflate(BATTO_RADIUS, 1.5, BATTO_RADIUS);
         LivingEntity best = null;
         double bd = BATTO_RADIUS * BATTO_RADIUS;
-        for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, box, e -> foe(p, e) && (e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player || e instanceof CurseEntity))) {
+        for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, box, e -> foe(p, e) && !com.jacob.jjk.curse.CursedMob.hidden(e, Sorcery.data(p).sixEyes) && (e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player || e instanceof CurseEntity))) {
             double dd = e.distanceToSqr(p);
             if (dd < bd) {
                 bd = dd;

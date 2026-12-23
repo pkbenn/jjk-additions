@@ -454,7 +454,7 @@ public final class SorcererHud {
 
         int cx = g.guiWidth() / 2;
         int cy = g.guiHeight() / 2 + 12;
-        String name = target.getDisplayName().getString();
+        String name = (com.jacob.jjk.curse.CursedMob.hidden(target, false) && !com.jacob.jjk.curse.CursedMob.hidden(target, true) ? target.getType().getDescription() : target.getDisplayName()).getString();
         String hp = String.format("❤ %.1f / %.1f", target.getHealth(), target.getMaxHealth());
         String dist = String.format("%.0fm", Math.sqrt(player.distanceToSqr(target)));
         Font font = mc.font;

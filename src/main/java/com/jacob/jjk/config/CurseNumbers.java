@@ -227,6 +227,17 @@ public final class CurseNumbers {
         add("nure_onna.coilDamage", 1, "Each second in her coils.");
         add("overtime_salaryman.towerChance", 0.06, "Chance each minute, at night, that he turns up near a player inside a company tower.");
         add("overtime_salaryman.memoDamage", 5, "His paperwork.");
+        add("cursedMobs.swapChance", 0.12, "Chance that an ordinary mob spawning naturally turns up as its cursed version instead. 0 = never.");
+        add("cursedMobs.gatePlayerGrade", 2, "Grade 2 and stronger ones only near a player of at least this grade (0 = Grade 4, 1 = Grade 3, 2 = Grade 2, 3 = Grade 1, 4 = Special Grade)...");
+        add("cursedMobs.gateBlocks", 1500, "...or at least this far from world spawn.");
+        add("cursedMobs.concealSeconds", 15, "Seconds without a target before it goes back into hiding.");
+        add("cursedMobs.sixEyesSee", 1, "1 = the Six Eyes see through the hiding. 0 = nobody does.");
+        add("wailer.fuseSeconds", 1.5, "How long it screams before it bursts.");
+        add("wailer.blastDamage", 6, "The burst. It never breaks a block.");
+        add("wailer.blastRadius", 4, "Blocks.");
+        add("wailer.cloudSeconds", 6, "How long the cloud stays.");
+        add("wailer.cloudRadius", 4, "Blocks.");
+        add("wailer.cloudDrain", 0.08, "Share of your maximum cursed energy the cloud takes each second you stand in it.");
     }
 
     private static void add(String key, double def, String comment) {

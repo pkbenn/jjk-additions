@@ -60,7 +60,9 @@ public enum CurseType {
     FRAMEBOUND_HEIR("framebound_heir", "Framebound Heir", 4, 250, true, 1.0f, 3.0f, 1f, 0.8f, 0xD8CFC0, 0x5A1230, FrameboundHeirEntity::new, FrameboundHeirEntity::createAttributes),
     QUICKSILVER_ALCHEMIST("quicksilver_alchemist", "Quicksilver Alchemist", 4, 260, true, 0.8f, 2.7f, 1f, 0.6f, 0xB8C4CC, 0x3A2E5A, QuicksilverAlchemistEntity::new, QuicksilverAlchemistEntity::createAttributes),
     // Special Grade, but no boss: see isBoss
-    STORMWAKE_LEVIATHAN("stormwake_leviathan", "Stormwake Leviathan", 4, 220, true, 1.8f, 1.6f, 1f, 1.4f, 0x33485A, 0xD8803A, StormwakeLeviathanEntity::new, StormwakeLeviathanEntity::createAttributes);
+    STORMWAKE_LEVIATHAN("stormwake_leviathan", "Stormwake Leviathan", 4, 220, true, 1.8f, 1.6f, 1f, 1.4f, 0x33485A, 0xD8803A, StormwakeLeviathanEntity::new, StormwakeLeviathanEntity::createAttributes),
+    // ordinary mobs' bodies: see CursedMob. They replace natural spawns of the mob they look like (CursedSwaps)
+    WAILER("wailer", "Wailer", 1, 11, true, 0.6f, 1.7f, 1f, 0.5f, 0x8E9A92, 0x7A4FD0, WailerEntity::new, WailerEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 

@@ -159,7 +159,7 @@ public final class CeSense {
             ServerLevel sl = p.serverLevel();
             for (Entity e : sl.getEntities(p, p.getBoundingBox().inflate(r), e -> true)) {
                 int k = kindOf(e);
-                if (k < 0) continue;
+                if (k < 0 || com.jacob.jjk.curse.CursedMob.hidden(e, d.sixEyes)) continue;
                 if (k == CURSE && e instanceof CurseEntity c && Sorcery.data(p).innate == Innate.CURSED_SPIRIT_MANIPULATION
                         && Sorcery.data(p).restriction != Restriction.PHYSICAL
                         && com.jacob.jjk.innate.SpiritManipulation.absorbProblem(p, Sorcery.data(p), c) == null) k = ABSORBABLE;

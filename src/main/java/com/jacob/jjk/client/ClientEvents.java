@@ -39,7 +39,7 @@ public final class ClientEvents {
             var mcg = net.minecraft.client.Minecraft.getInstance();
             if (mcg.player != null && mcg.level != null && mcg.player.tickCount % 4 == 0 && com.jacob.jjk.tool.ToolEvents.wearingGlasses(mcg.player)) {
                 for (var c : mcg.level.getEntitiesOfClass(com.jacob.jjk.curse.CurseEntity.class, mcg.player.getBoundingBox().inflate(24))) {
-                    com.jacob.jjk.client.fx.ClientFx.curseSight(c);
+                    if (!com.jacob.jjk.curse.CursedMob.hidden(c, ClientData.sixEyes)) com.jacob.jjk.client.fx.ClientFx.curseSight(c);
                 }
             }
         }

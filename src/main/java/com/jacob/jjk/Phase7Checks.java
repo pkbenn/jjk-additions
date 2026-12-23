@@ -69,6 +69,7 @@ final class Phase7Checks {
         STATED.put(CurseType.NURE_ONNA, new int[]{560, 26, 3});
         STATED.put(CurseType.OVERTIME_SALARYMAN, new int[]{300, 18, 2});
         STATED.put(CurseType.STORMWAKE_LEVIATHAN, new int[]{1500, 30, 4});
+        STATED.put(CurseType.WAILER, new int[]{120, 10, 1});
     }
 
     // ---------------------------------------------------------------- a real survival player (fake ones can't be hurt or ride)
@@ -123,7 +124,7 @@ final class Phase7Checks {
             if (c.getMaxHealth() != s[0] || hp(c) != s[0] || Math.round(melee) != s[1] || e.getKey().grade != s[2]) wrong.add(e.getKey().id + " " + c.getMaxHealth() + "/" + melee);
             c.discard();
         }
-        check("all 20 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 20, "wrong: " + wrong);
+        check("all 21 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 21, "wrong: " + wrong);
 
         // nothing takes more than 60% of anyone's health in a second
         var low = fake(level, "burst");

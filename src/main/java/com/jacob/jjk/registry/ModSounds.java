@@ -76,6 +76,8 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CURSE_HURT = reg("curse_hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> CURSE_DEATH = reg("curse_death");
     public static final DeferredHolder<SoundEvent, SoundEvent> CURSE_SEALED = reg("curse_sealed");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CURSE_REVEAL = reg("curse_reveal");
+    public static final DeferredHolder<SoundEvent, SoundEvent> WAILER_CRY = reg("wailer_cry");
     public static final DeferredHolder<SoundEvent, SoundEvent> DOLL_WAIL = reg("doll_wail");
     public static final DeferredHolder<SoundEvent, SoundEvent> EYE_CHARGE = reg("eye_charge");
     public static final DeferredHolder<SoundEvent, SoundEvent> EYE_BEAM = reg("eye_beam");

@@ -560,6 +560,25 @@
       }
     ]
   },
+  "curse_reveal": {
+    "subtitle": "subtitles.jjk.curse_reveal",
+    "sounds": [
+      {
+        "name": "jjk:curse/curse_reveal_1"
+      },
+      {
+        "name": "jjk:curse/curse_reveal_2"
+      }
+    ]
+  },
+  "wailer_cry": {
+    "subtitle": "subtitles.jjk.wailer_cry",
+    "sounds": [
+      {
+        "name": "jjk:curse/wailer_cry"
+      }
+    ]
+  },
   "doll_wail": {
     "subtitle": "subtitles.jjk.doll_wail",
     "sounds": [

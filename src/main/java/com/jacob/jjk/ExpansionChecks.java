@@ -42,6 +42,7 @@ public final class ExpansionChecks {
         rivals(level);
         trophies(level);
         leviathan(level);
+        CursedMobChecks.run(level);
     }
 
     /** Special Grade without anything of a boss, and its beam is half a Granite Blast. */
@@ -49,7 +50,7 @@ public final class ExpansionChecks {
         CurseType type = CurseType.STORMWAKE_LEVIATHAN;
         CurseEntity c = Phase7Checks.curse(level, type, 2.5, 0.5);
         boolean boss = type.isBoss() || BossRewards.isBoss(type) || com.jacob.jjk.world.Respawns.TALISMANS.containsKey(type) || com.jacob.jjk.curse.BossArena.special(c);
-        check("the Stormwake Leviathan is Special Grade, last in the list, and no boss", !boss && type.isSpecial() && type.ordinal() == CurseType.values().length - 1, "");
+        check("the Stormwake Leviathan is Special Grade and no boss", !boss && type.isSpecial(), "");
         CurseEntity prey = Phase7Checks.curse(level, CurseType.CINDER_DISASTER, 12.5, 0.5);
         prey.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
         ServerPlayer p = sorcerer(level, "leviathan", Innate.CURSED_SPIRIT_MANIPULATION, 4);
