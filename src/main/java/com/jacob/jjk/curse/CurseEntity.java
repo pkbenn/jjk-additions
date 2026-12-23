@@ -54,7 +54,7 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
     protected CurseEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.xpReward = 5 + curseType().grade * 5;
-        this.bossBar = curseType().isSpecial()
+        this.bossBar = curseType().isBoss()
                 ? new ServerBossEvent(getDisplayName(), bossColor(), BossEvent.BossBarOverlay.NOTCHED_10)
                 : null;
     }

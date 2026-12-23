@@ -48,7 +48,7 @@ public final class Respawns {
 
     static {
         for (CurseType t : CurseType.values())
-            if (t.isSpecial()) TALISMANS.put(t, ModItems.ITEMS.register("talisman_" + t.id, () -> new Talisman(t, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant())));
+            if (t.isBoss()) TALISMANS.put(t, ModItems.ITEMS.register("talisman_" + t.id, () -> new Talisman(t, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant())));
     }
 
     public static final DeferredItem<Item> CURSE_LURE = ModItems.ITEMS.register("curse_lure",
@@ -121,7 +121,7 @@ public final class Respawns {
     public static AABB clearedBossSite(ServerLevel sl, BlockPos at) {
         Site s = site(sl, at);
         if (s == null || s.kind == SiteKind.GATE || bossOf(s.kind, s.variant) == null || sealHolds(sl, s.box)) return null;
-        return sl.getEntitiesOfClass(CurseEntity.class, s.box, c -> c.isAlive() && c.curseType().isSpecial()).isEmpty() ? s.box : null;
+        return sl.getEntitiesOfClass(CurseEntity.class, s.box, c -> c.isAlive() && c.curseType().isBoss()).isEmpty() ? s.box : null;
     }
 
     /** The boss whose site this is, or null. */
@@ -165,7 +165,7 @@ public final class Respawns {
             if (sl.getDifficulty() == Difficulty.PEACEFUL) return "Nothing answers on Peaceful.";
             if (sealHolds(sl, t.box)) return "Its seal still holds it: break the seal first.";
             for (CurseEntity c : sl.getEntitiesOfClass(CurseEntity.class, t.box, c -> c.isAlive() && !c.isServant())) {
-                if (c.curseType().isSpecial()) return c.curseType().displayName + " is still here.";
+                if (c.curseType().isBoss()) return c.curseType().displayName + " is still here.";
                 if (c.getTarget() instanceof Player) return "A fight is still going on here.";
             }
         }

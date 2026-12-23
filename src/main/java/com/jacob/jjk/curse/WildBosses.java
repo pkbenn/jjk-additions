@@ -88,7 +88,7 @@ public final class WildBosses {
             sl.addFreshEntity(e);
             if (sl.getEntity(e.getUUID()) != e) return null;
             e.setTarget(p);
-            if (t.isSpecial()) announce(sl, e);
+            if (t.isBoss()) announce(sl, e);
             return e;
         }
         return null;
@@ -127,7 +127,7 @@ public final class WildBosses {
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
         if (event.getEntity().tickCount % 100 != 0 || !(event.getEntity() instanceof CurseEntity c) || !(c.level() instanceof ServerLevel sl)) return;
-        if (!c.curseType().isSpecial() || !c.getPersistentData().getBoolean(VISITOR) || !sl.dimensionType().hasSkyLight() || !sl.isDay()) return;
+        if (!c.curseType().isBoss() || !c.getPersistentData().getBoolean(VISITOR) || !sl.dimensionType().hasSkyLight() || !sl.isDay()) return;
         if (sl.getGameTime() - BossArena.state(c).combat > CurseNumbers.get("wild.leaveMinutes") * 1200) c.discard();
     }
 

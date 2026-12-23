@@ -68,6 +68,7 @@ final class Phase7Checks {
         STATED.put(CurseType.GAKI, new int[]{128, 10, 1});
         STATED.put(CurseType.NURE_ONNA, new int[]{560, 26, 3});
         STATED.put(CurseType.OVERTIME_SALARYMAN, new int[]{300, 18, 2});
+        STATED.put(CurseType.STORMWAKE_LEVIATHAN, new int[]{1500, 30, 4});
     }
 
     // ---------------------------------------------------------------- a real survival player (fake ones can't be hurt or ride)
@@ -122,7 +123,7 @@ final class Phase7Checks {
             if (c.getMaxHealth() != s[0] || hp(c) != s[0] || Math.round(melee) != s[1] || e.getKey().grade != s[2]) wrong.add(e.getKey().id + " " + c.getMaxHealth() + "/" + melee);
             c.discard();
         }
-        check("all 19 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 19, "wrong: " + wrong);
+        check("all 20 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 20, "wrong: " + wrong);
 
         // nothing takes more than 60% of anyone's health in a second
         var low = fake(level, "burst");
@@ -348,6 +349,7 @@ final class Phase7Checks {
     static int heldFor;
 
     static void plan(ServerLevel level) {
+        level.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());   // a stray Fly Head's bite would count as the move under test
         level.getServer().setDifficulty(net.minecraft.world.Difficulty.HARD, true);   // the worst case: hits on players are half as big again
         level.getServer().tickRateManager().requestGameToSprint(20000);
         // a little base round the fight: if any move broke, placed or lit a block, this would show it
@@ -439,7 +441,7 @@ final class Phase7Checks {
         t += 235;
 
         mounts(level, t);
-        t += 60;
+        t += 68;
 
         // a boss that came for someone doesn't wait on their grave
         at(t, () -> {
@@ -497,7 +499,7 @@ final class Phase7Checks {
         ServerPlayer[] friend = new ServerPlayer[1];
         at(t, () -> friend[0] = player(level, "live_friend"));
         int i = 1;
-        for (CurseType type : List.of(CurseType.PACK_OX, CurseType.SKY_RAY, CurseType.ROC_WINGED_CURSE, CurseType.RAINBOW_SERPENT, CurseType.CLOTH_WRAITH)) {
+        for (CurseType type : List.of(CurseType.PACK_OX, CurseType.SKY_RAY, CurseType.ROC_WINGED_CURSE, CurseType.RAINBOW_SERPENT, CurseType.CLOTH_WRAITH, CurseType.STORMWAKE_LEVIATHAN)) {
             at(t + i++ * 8, () -> {
                 home(level);
                 friend[0].teleportTo(13.5, 201, 8.5);
@@ -529,8 +531,8 @@ final class Phase7Checks {
                 m.discard();
             });
         }
-        at(t + 55, () -> {
-            check("each mount can be mounted, shared, steered without rubber-banding, and dismounted", bad.isEmpty() && good.size() == 5, "ok: " + good + ", wrong: " + bad);
+        at(t + 63, () -> {
+            check("each mount can be mounted, shared, steered without rubber-banding, and dismounted", bad.isEmpty() && good.size() == 6, "ok: " + good + ", wrong: " + bad);
             leave(friend[0]);
         });
     }

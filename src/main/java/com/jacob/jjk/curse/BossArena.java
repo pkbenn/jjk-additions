@@ -69,12 +69,12 @@ public final class BossArena {
     }
 
     public static boolean special(Entity e) {
-        return e instanceof CurseEntity c && c.curseType().isSpecial();
+        return e instanceof CurseEntity c && c.curseType().isBoss();
     }
 
     /** A wild Special Grade (not someone's servant). */
     public static boolean boss(Entity e) {
-        return e instanceof CurseEntity c && c.curseType().isSpecial() && !c.isServant();
+        return e instanceof CurseEntity c && c.curseType().isBoss() && !c.isServant();
     }
 
     // ---------------------------------------------------------------- the arena, saved on the boss
@@ -252,7 +252,7 @@ public final class BossArena {
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post event) {
-        if (event.getEntity() instanceof CurseEntity c && !c.level().isClientSide && c.tickCount % 20 == 0 && c.curseType().isSpecial())
+        if (event.getEntity() instanceof CurseEntity c && !c.level().isClientSide && c.tickCount % 20 == 0 && c.curseType().isBoss())
             tick(c, c.level().getGameTime(), ((ServerLevel) c.level()).players());
     }
 

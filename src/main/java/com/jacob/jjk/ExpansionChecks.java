@@ -42,6 +42,7 @@ public final class ExpansionChecks {
         rivals(level);
         trophies(level);
         renamed(level);
+        leviathan(level);
     }
 
     /** A world saved before the four curses were renamed: everything that held an old id still finds its curse. */
@@ -68,6 +69,26 @@ public final class ExpansionChecks {
         for (String now : CurseType.RENAMED.values())
             if (!back.spirits.contains(now) || !back.bossesBeaten.contains(now) || back.exorcised.getOrDefault(now, 0) != 3) wrong.add("player record " + now);
         check("worlds saved with the old curse names still load", wrong.isEmpty(), "lost: " + wrong);
+    }
+
+    /** Special Grade without anything of a boss, and its beam is half a Granite Blast. */
+    private static void leviathan(ServerLevel level) {
+        CurseType type = CurseType.STORMWAKE_LEVIATHAN;
+        CurseEntity c = Phase7Checks.curse(level, type, 2.5, 0.5);
+        boolean boss = type.isBoss() || BossRewards.isBoss(type) || com.jacob.jjk.world.Respawns.TALISMANS.containsKey(type) || com.jacob.jjk.curse.BossArena.special(c);
+        check("the Stormwake Leviathan is Special Grade, last in the list, and no boss", !boss && type.isSpecial() && type.ordinal() == CurseType.values().length - 1, "");
+        CurseEntity prey = Phase7Checks.curse(level, CurseType.CINDER_DISASTER, 12.5, 0.5);
+        prey.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
+        ServerPlayer p = sorcerer(level, "leviathan", Innate.CURSED_SPIRIT_MANIPULATION, 4);
+        c.serve(p);   // (wild curses don't hurt each other)
+        float before = prey.getHealth();
+        EnergyDischarge.shoot(c, c.getEyePosition(), prey.getBoundingBox().getCenter().subtract(c.getEyePosition()), 0.5, 0.35);
+        for (int i = 0; i < 20; i++) EnergyDischarge.fly();
+        float dealt = before - prey.getHealth();
+        check("its beam does half of a full Granite Blast", Math.abs(dealt - 241.5) < 2, "dealt " + dealt);
+        c.discard();
+        prey.discard();
+        Phase7Checks.leave(p);
     }
 
     static ServerPlayer sorcerer(ServerLevel level, String name, Innate innate, int grade) {

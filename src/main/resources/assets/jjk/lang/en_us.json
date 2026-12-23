@@ -509,5 +509,7 @@
   "block.jjk.colony_barrier": "Colony Barrier",
   "item.jjk.shed_cocoon_husk": "Shed Cocoon Husk",
   "item.jjk.sphere_of_living_metal": "Sphere of Living Metal",
-  "item.jjk.spent_cannon_core": "Spent Cannon Core"
+  "item.jjk.spent_cannon_core": "Spent Cannon Core",
+  "entity.jjk.stormwake_leviathan": "Stormwake Leviathan",
+  "item.jjk.stormwake_leviathan_spawn_egg": "Stormwake Leviathan Spawn Egg"
 }

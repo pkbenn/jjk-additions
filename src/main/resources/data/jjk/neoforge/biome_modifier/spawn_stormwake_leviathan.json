@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#jjk:stormwake_spawns",
+  "spawners": {
+    "type": "jjk:stormwake_leviathan",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

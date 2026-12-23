@@ -62,7 +62,7 @@ public final class CurseScaling {
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onIncoming(LivingIncomingDamageEvent event) {
-        if (event.getSource().getEntity() instanceof CurseEntity) {
+        if (event.getSource().getEntity() instanceof CurseEntity && !com.jacob.jjk.innate.EnergyDischarge.isBlast(event.getSource())) {   // (a Granite Blast's number is final)
             event.setAmount(event.getAmount() * (float) ServerConfig.get(ServerConfig.CURSE_DAMAGE_MULT, 2.0));
         }
     }

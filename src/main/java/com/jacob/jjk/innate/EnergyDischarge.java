@@ -168,7 +168,11 @@ public final class EnergyDischarge {
     }
 
     static void hurt(ServerPlayer p, LivingEntity e, float dmg) {
-        if (e instanceof Player) dmg = Math.min(dmg, e.getMaxHealth() * num("playerCap"));
+        hurt(p, e, dmg, num("playerCap"));
+    }
+
+    private static void hurt(LivingEntity p, LivingEntity e, float dmg, float playerCap) {
+        if (e instanceof Player) dmg = Math.min(dmg, e.getMaxHealth() * playerCap);
         DamageSource s = JjkDamage.tag(JjkDamage.technique(p, p));
         BLASTS.add(s);
         e.hurt(s, dmg);
@@ -176,20 +180,21 @@ public final class EnergyDischarge {
 
     /** A Granite Blast in the air. */
     static final class Shot {
-        final ServerPlayer owner;
+        final LivingEntity owner;
         final ServerLevel level;
         final Vec3 dir;
-        final float dmg, charge;
+        final float dmg, charge, playerCap;
         Vec3 at;
         double left;
 
-        Shot(ServerPlayer owner, float dmg, float charge) {
+        Shot(LivingEntity owner, Vec3 from, Vec3 dir, float dmg, float charge, float playerCap) {
             this.owner = owner;
-            this.level = owner.serverLevel();
-            this.dir = owner.getLookAngle();
-            this.at = owner.getEyePosition();
+            this.level = (ServerLevel) owner.level();
+            this.dir = dir;
+            this.at = from;
             this.dmg = dmg;
             this.charge = charge;
+            this.playerCap = playerCap;
             this.left = grow("range", charge);
         }
     }
@@ -197,11 +202,18 @@ public final class EnergyDischarge {
     private static final List<Shot> SHOTS = new ArrayList<>();
 
     static void shoot(ServerPlayer p, float dmg, float k) {
-        Shot s = new Shot(p, dmg, k);
+        Shot s = new Shot(p, p.getEyePosition(), p.getLookAngle(), dmg, k, num("playerCap"));
         SHOTS.add(s);
         Tech.sound(p, ModSounds.RED_BLAST.get(), 1.2f + k, 1.3f - 0.5f * k);
         p.push(-s.dir.x * (0.15 + 0.5 * k), 0.05, -s.dir.z * (0.15 + 0.5 * k));
         p.hurtMarked = true;
+    }
+
+    /** A curse fires a fully charged Granite Blast, at a share of what a sorcerer of its grade would do. */
+    public static void shoot(com.jacob.jjk.curse.CurseEntity c, Vec3 from, Vec3 dir, double share, double playerCap) {
+        float full = damage(c.grade(), num("tapEnergy") + num("drainPerSecond") * num("fullSeconds"), 1);
+        SHOTS.add(new Shot(c, from, dir.normalize(), (float) (full * share), 1, (float) playerCap));
+        c.level().playSound(null, c.getX(), c.getY(), c.getZ(), ModSounds.RED_BLAST.get(), c.getSoundSource(), 2.2f, 0.8f);
     }
 
     @SubscribeEvent
@@ -223,7 +235,9 @@ public final class EnergyDischarge {
         if (blocked) to = wall.getLocation();
         double width = num("shotWidth"), best = Double.MAX_VALUE;
         LivingEntity hit = null;
-        for (LivingEntity e : s.level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(width + 1), e -> Aim.valid(s.owner, e))) {
+        AABB path = new AABB(from, to).inflate(width + 1);
+        for (LivingEntity e : s.owner instanceof com.jacob.jjk.curse.CurseEntity c ? c.victims(path)
+                : s.level.getEntitiesOfClass(LivingEntity.class, path, e -> Aim.valid((ServerPlayer) s.owner, e))) {
             AABB box = e.getBoundingBox().inflate(width);
             Vec3 touch = box.contains(from) ? from : box.clip(from, to).orElse(null);
             if (touch != null && touch.distanceToSqr(from) < best) {
@@ -235,9 +249,9 @@ public final class EnergyDischarge {
         Fx.at(s.level, FxType.GRANITE_BEAM, from, to.subtract(from), (float) width);
         s.left -= num("shotSpeed");
         s.at = to;
-        if (hit != null) hurt(s.owner, hit, s.dmg);
+        if (hit != null) hurt(s.owner, hit, s.dmg, s.playerCap);
         if (hit == null && !blocked && s.left > 0) return false;
-        com.jacob.jjk.domain.Domains.impact(s.level, to, width + 1, 15 + 35 * s.charge, s.owner);
+        com.jacob.jjk.domain.Domains.impact(s.level, to, width + 1, 15 + 35 * s.charge, s.owner instanceof ServerPlayer p ? p : null);
         return true;
     }
 

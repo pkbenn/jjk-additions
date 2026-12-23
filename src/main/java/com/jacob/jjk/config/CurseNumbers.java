@@ -199,6 +199,12 @@ public final class CurseNumbers {
         add("roc_winged_curse.gustDamage", 5, "Its wing beat.");
         add("rainbow_serpent.coilSeconds", 7, "How long it squeezes.");
         add("rainbow_serpent.coilDamage", 1, "Each second in its coils.");
+        add("stormwake_leviathan.ramDamage", 11, "Its ram: straight through where you stood.");
+        add("stormwake_leviathan.ramBlocks", 14, "How far it rams.");
+        add("stormwake_leviathan.beamShare", 0.5, "Its beam's damage, as a share of a full Granite Blast fired by a Special Grade sorcerer.");
+        add("stormwake_leviathan.beamPlayerCap", 0.35, "The most its beam can take from a player, as a share of their maximum health. (A sorcerer's Granite Blast: discharge.playerCap.)");
+        add("stormwake_leviathan.beamWarnSeconds", 3, "How long it charges, with its line of fire showing.");
+        add("stormwake_leviathan.beamCooldownSeconds", 25, "Seconds between beams. (A sorcerer's Granite Blast: 12 to charge, 5 to rest.)");
         add("cloth_wraith.wrapSeconds", 8, "How long it stays round your face.");
         add("cloth_wraith.wrapDamage", 0.5, "Each second.");
         add("pack_ox.chargeDamage", 7, "Its charge.");

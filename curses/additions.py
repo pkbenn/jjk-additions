@@ -1344,8 +1344,94 @@ def quicksilver_alchemist():
     return m
 
 
+def stormwake_leviathan():
+    """A sea-serpent for the sky, our own design: slate scales, copper sails, a line of sea-green lights down each flank.
+    The head is carried low and the sails start behind the riders, so whoever sits on its neck sees over it."""
+    m = Model("stormwake_leviathan", 751)
+    HIDE = M((54, 78, 96), (30, 46, 62), ("mottle", {"cell": 8, "amount": 0.8}), ("scales", {"size": 5, "dark": 0.68}), noise=0.09)
+    BELLY = M((206, 196, 166), (168, 154, 124), ("bands", {"period": 5, "dark": 0.78}))
+    SAIL = M((214, 124, 62), (150, 70, 44), ("bands", {"period": 4, "dark": 0.7, "vertical": True}), MOT, edge=0.1)
+    HORN = M((226, 214, 188), (150, 132, 108), ("bands", {"period": 6, "dark": 0.82}))
+    SEA = (96, 240, 190)
+
+    def lights(n):
+        d = [("glowspot", (i + 0.5) / n, 0.46, 0.07, SEA) for i in range(n)]
+        return {"west": d, "east": d}
+
+    body = m.bone("body", None, [0, 10, 0])
+    t = body.bone("torso", [0, 10, 0])
+    t.cube((-10, 3, -10), (20, 14, 22), HIDE, decals=lights(3))
+    t.cube((-8.6, 1.4, -9), (17.2, 1.8, 20), BELLY)
+    for s, n in SIDES:   # the big swimming fins: three spars and the web between them
+        f = t.bone(f"fin_{n}", [9.6 * s, 7, -4], rot=[0, -18 * s, -14 * s])
+        for q in range(3):
+            f.cube((xo(s, 9, 20 - q * 4), 6.6, -5 + q * 5), (20 - q * 4, 1.4, 1.6), HORN)
+        f.cube((xo(s, 9, 17), 7, -4), (17, 0.6, 12), SAIL)
+    head = t.bone("head", [0, 9, -10])
+    k = head.bone("skull", [0, 9, -10])
+    k.cube((-7, 4.4, -24), (14, 9, 15), HIDE, decals={"west": [eye(0.34, 0.34, 0.17, SEA, pupil="slit")], "east": [eye(0.66, 0.34, 0.17, SEA, pupil="slit")]})
+    k.cube((-5, 5, -34), (10, 6, 11), HIDE)
+    k.cube((-3.6, 5.4, -40), (7.2, 4, 7), HIDE)
+    k.cube((-4.6, 4, -37), (9.2, 1.4, 20), TEETH)
+    for s, n in SIDES:
+        k.cube((4.6 * s - 1.4, 12.6, -23), (2.8, 1.8, 11), HORN)   # brows
+        h = k.bone(f"horn_{n}", [5 * s, 12, -12], rot=[-8, 16 * s, 0])   # swept straight back
+        h.cube((5 * s - 1.3, 11, -13), (2.6, 2.6, 13), HORN)
+        g = k.bone(f"gill_{n}", [7 * s, 8, -11], rot=[0, -34 * s, 0])
+        g.cube((xo(s, 6.6, 10), 3.6, -11), (10, 8, 0.8), SAIL)
+        b = k.bone(f"barbel_{n}", [3 * s, 5, -37], rot=[20, 24 * s, 0])
+        b.cube((3 * s - 0.5, 4.4, -36), (1, 1, 17), SAIL)
+    jaw = k.bone("jaw", [0, 5, -12], rot=[-7, 0, 0])
+    jaw.cube((-5.6, 1.2, -36), (11.2, 3, 24), BELLY)
+    jaw.cube((-4.4, 4, -35.4), (8.8, 1.2, 18), TEETH_UP)
+    pts = [(0, 10, 11), (0, 10, 30), (0, 10, 49), (0, 10, 68), (0, 10, 87), (0, 10, 105), (0, 10, 122), (0, 10, 138), (0, 10, 152)]
+    dims = [(20, 14), (19, 13.6), (18, 13), (16, 12), (13.6, 10.6), (11, 9), (8, 7.4), (5.4, 5.4)]
+    ch = chain(t, "seg", pts, dims, HIDE)
+    for i, c in enumerate(ch):
+        w, h = dims[i]
+        z, ln = pts[i][2], pts[i + 1][2] - pts[i][2]
+        c.cubes[0].decals = lights(3)
+        c.cube((-w * 0.43, 10 - h / 2 - 1.4, z), (w * 0.86, 1.6, ln), BELLY)
+        if i >= 2:   # (the riders sit on the first two)
+            up = [0, 0, 7, 11, 12, 10, 8, 5][i]
+            c.cube((-0.5, 10 + h / 2 - 0.4, z + 1), (1, up, ln - 3), SAIL, rot=[-10, 0, 0])
+            c.cube((-0.9, 10 + h / 2 - 0.4, z), (1.8, up + 2, 1.8), HORN, rot=[-22, 0, 0])
+        if i in (3, 5):
+            for s, n in SIDES:
+                f = c.bone(f"fin{i}_{n}", [w / 2 * s, 8, z + 4], rot=[0, -34 * s, -16 * s])
+                f.cube((xo(s, w / 2 - 0.6, 11), 7.6, z + 1), (11, 0.7, 8), SAIL)
+    for c, bend in zip(ch, (0, -7, -9, 8, 16, 6, -14, -16)):   # at rest it already lies in a wave
+        c.rot = [bend, 0, 0]
+    for sgn, n in ((1, "top"), (-1, "low")):   # a sickle fluke
+        f = ch[-1].bone(f"fluke_{n}", [0, 10, 149], rot=[34 * sgn, 0, 0])
+        f.cube((-0.5, 8, 148), (1, 4, 24), HORN)
+        f.cube((-0.3, 10 if sgn > 0 else 1, 151), (0.6, 9, 17), SAIL)
+    sway(m, "seg", 8, 3.0, 8, ph=0.13)
+    sway(m, "seg", 8, 3.0, 3, start=2, ph=0.13, axis=0)
+    for a in (m.anims["idle"], m.anims["walk"]):
+        a.wave("skull", amp=(2, 4, 0), phase=0.2)
+        a.wave("jaw", amp=(3, 0, 0), cycles=2)
+        for s, n in SIDES:
+            a.wave("fin_" + n, amp=(0, 0, 16 * s), cycles=1)
+            a.wave("gill_" + n, amp=(0, 8 * s, 0), cycles=2)
+            a.wave("barbel_" + n, amp=(10, 6, 0), cycles=1, phase=0.2 * s)
+    at = m.anim("attack", 0.6, loop=False)
+    at.rot("skull", {0: [0, 0, 0], 0.2: [20, 0, 0], 0.34: [-12, 0, 0], 0.6: [0, 0, 0]})
+    at.rot("jaw", {0: [0, 0, 0], 0.2: [-42, 0, 0], 0.34: [6, 0, 0], 0.6: [0, 0, 0]})
+    r = m.anim("ram", 1.5, loop=False)   # it draws back, folds its fins and goes
+    r.pos("body", {0: [0, 0, 0], 0.6: [0, 0, 9], 0.8: [0, 0, -4], 1.5: [0, 0, 0]})
+    for s, n in SIDES:
+        r.rot("fin_" + n, {0: [0, 0, 0], 0.7: [0, -58 * s, 0], 1.3: [0, -58 * s, 0], 1.5: [0, 0, 0]})
+    b = m.anim("beam", 3.5, loop=False)
+    b.rot("jaw", {0: [0, 0, 0], 0.5: [-26, 0, 0], 2.8: [-34, 0, 0], 3.0: [-48, 0, 0], 3.5: [0, 0, 0]})
+    b.rot("skull", {0: [0, 0, 0], 2.8: [8, 0, 0], 3.02: [-10, 0, 0], 3.5: [0, 0, 0]})
+    for s, n in SIDES:
+        b.rot("gill_" + n, {0: [0, 0, 0], 0.6: [0, 30 * s, 0], 3.0: [0, 34 * s, 0], 3.5: [0, 0, 0]})
+    return m
+
+
 ALL = [courtesan, pox_mother, gashadokuro, quake_catfish, falling_daruma, hollow_worm, sky_ray, roc, rainbow_serpent, cloth_wraith,
-       pack_ox, hasshaku, tenome, kunekune, okiku, paper_lantern, gaki, nure_onna, salaryman, framebound_heir, quicksilver_alchemist]
+       pack_ox, hasshaku, tenome, kunekune, okiku, paper_lantern, gaki, nure_onna, salaryman, framebound_heir, quicksilver_alchemist, stormwake_leviathan]
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources/assets/jjk")
 
 if __name__ == "__main__":
