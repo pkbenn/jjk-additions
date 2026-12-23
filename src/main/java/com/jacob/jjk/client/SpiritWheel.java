@@ -109,7 +109,7 @@ public final class SpiritWheel {
         int w = 120, x = g.guiWidth() / 2 - w / 2, y = g.guiHeight() / 2 + 22;
         g.fill(x - 1, y - 1, x + w + 1, y + 6, 0xCC000000);
         g.fill(x, y, x + (int) (w * f), y + 5, f >= 1 ? 0xFFFFD0FF : 0xFFA040E0);
-        float secs = (1 - f) * HOLD_MS / 1000f;
+        float secs = (1 - f) * holdMs() / 1000f;
         g.drawCenteredString(mc.font, String.format("Releasing all %d curses  %.1fs", ClientData.spirits.length, secs), g.guiWidth() / 2, y + 9, 0xFFE0C8FF);
     }
 

@@ -37,7 +37,8 @@ final class ExpansionChecks {
     }
 
     static ServerPlayer sorcerer(ServerLevel level, String name, Innate innate, int grade) {
-        ServerPlayer p = Phase7Checks.fake(level, name);
+        ServerPlayer p = Phase7Checks.player(level, name);   // (a fake one can't be hurt)
+        p.moveTo(10.5, 201, 8.5, 0, 0);
         var d = Sorcery.data(p);
         d.innate = innate;
         d.xp = Grades.XP_REQUIRED[grade];

@@ -1376,7 +1376,7 @@ public final class SelfTest {
                 com.jacob.jjk.innate.SpiritManipulation.mass(player, 2);
                 check("finishing early releases nothing yet (the server keeps the time)", com.jacob.jjk.innate.SpiritManipulation.out(player).isEmpty() && d.spirits.size() == 12, "");
                 com.jacob.jjk.innate.SpiritManipulation.mass(player, 1);
-                com.jacob.jjk.innate.SpiritManipulation.CHARGING.put(player.getUUID(), level.getGameTime() - com.jacob.jjk.innate.SpiritManipulation.MASS_TICKS);
+                com.jacob.jjk.innate.SpiritManipulation.CHARGING.put(player.getUUID(), level.getGameTime() - com.jacob.jjk.innate.SpiritManipulation.massTicks());
                 com.jacob.jjk.innate.SpiritManipulation.mass(player, 2);
                 check("after ten seconds every curse comes out at once (past the usual limit)", com.jacob.jjk.innate.SpiritManipulation.out(player).size() == 12 && d.spirits.isEmpty(),
                         "out " + com.jacob.jjk.innate.SpiritManipulation.out(player).size() + " stored " + d.spirits.size());
