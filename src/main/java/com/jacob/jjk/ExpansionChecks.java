@@ -41,6 +41,33 @@ public final class ExpansionChecks {
         beasts(level);
         rivals(level);
         trophies(level);
+        renamed(level);
+    }
+
+    /** A world saved before the four curses were renamed: everything that held an old id still finds its curse. */
+    private static void renamed(ServerLevel level) {
+        List<String> wrong = new ArrayList<>();
+        var data = new com.jacob.jjk.sorcery.SorcererData();
+        CurseType.RENAMED.forEach((old, now) -> {
+            var mob = new net.minecraft.nbt.CompoundTag();
+            mob.putString("id", "jjk:" + old);
+            var e = EntityType.create(mob, level).orElse(null);
+            if (!(e instanceof CurseEntity c) || !c.curseType().id.equals(now)) wrong.add("saved mob " + old);
+            for (String item : new String[]{old + "_spawn_egg", "talisman_" + old}) {
+                var tag = new net.minecraft.nbt.CompoundTag();
+                tag.putString("id", "jjk:" + item);
+                tag.putInt("count", 1);
+                if (net.minecraft.world.item.ItemStack.parseOptional(level.registryAccess(), tag).isEmpty()) wrong.add("saved item " + item);
+            }
+            data.spirits.add(old);
+            data.bossesBeaten.add(old);
+            data.exorcised.put(old, 3);
+        });
+        var back = new com.jacob.jjk.sorcery.SorcererData();
+        back.deserializeNBT(level.registryAccess(), data.serializeNBT(level.registryAccess()));
+        for (String now : CurseType.RENAMED.values())
+            if (!back.spirits.contains(now) || !back.bossesBeaten.contains(now) || back.exorcised.getOrDefault(now, 0) != 3) wrong.add("player record " + now);
+        check("worlds saved with the old curse names still load", wrong.isEmpty(), "lost: " + wrong);
     }
 
     static ServerPlayer sorcerer(ServerLevel level, String name, Innate innate, int grade) {

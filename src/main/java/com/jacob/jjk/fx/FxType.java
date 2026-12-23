@@ -29,8 +29,8 @@ public enum FxType {
     ERUPTION,        // pos = ground point, param = radius: a fire column bursting out of the ground
     GAZE_BEAM,       // pos = start, dir, param = length: Hundred-Eye's stare
     WEB_SHOT,        // pos = start, dir, param = length: Tsuchigumo's web
-    BLADE_SLASH,     // pos = centre, dir = facing, param = radius: Flesh Disaster's blade arc
-    ROOT_SPIKE,      // pos = ground point: one spike of a Grove Disaster root line
+    BLADE_SLASH,     // pos = centre, dir = facing, param = radius: Mahito's blade arc
+    ROOT_SPIKE,      // pos = ground point: one spike of Hanami's root line
     FLASH_STEP,      // on player, pos = start, dir = dash direction, param = distance
     CRUSH_CHARGE,    // on player: power drawn into the fist
     CRUSH_HIT,       // pos = impact point, dir = punch direction

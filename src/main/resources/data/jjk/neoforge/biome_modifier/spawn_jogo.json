@@ -1,8 +1,8 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "#jjk:tide_disaster_spawns",
+  "biomes": "#jjk:jogo_spawns",
   "spawners": {
-    "type": "jjk:tide_disaster",
+    "type": "jjk:jogo",
     "weight": 1,
     "minCount": 1,
     "maxCount": 1

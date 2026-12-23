@@ -114,7 +114,7 @@ public final class DomainEffects {
                     var cur = v.getEffect(ModEffects.TRANSFIGURED);
                     float dmg = 2 + (cur == null ? 0 : cur.getAmplifier() * 1.5f);
                     if (owner instanceof ServerPlayer sp) IdleTransfiguration.soulHit(sp, v, dmg, 1);
-                    else {   // the Flesh Disaster's hand on your soul
+                    else {   // Mahito's hand on your soul
                         v.hurt(hit(owner), dmg);
                         int lvl = ModEffects.transfigure(v, owner, 1);
                         v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, lvl, false, false));

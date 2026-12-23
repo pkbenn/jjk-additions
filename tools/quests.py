@@ -275,8 +275,10 @@ chapter('grade_1', 'Grade 1: Domains', 'minecraft:nether_star', ['Domain Expansi
 ])
 
 # ================================================================ Special Grade
-DISASTERS = [('cinder_disaster', 'Cinder Disaster', 'minecraft:blaze_powder'), ('grove_disaster', 'Grove Disaster', 'minecraft:oak_sapling'),
-             ('tide_disaster', 'Tide Disaster', 'minecraft:heart_of_the_sea'), ('flesh_disaster', 'Flesh Disaster', 'minecraft:rotten_flesh'),
+# The first name only makes the quest id: it stays the pre-0.61 one so that finished quests stay finished.
+RENAMED = {'cinder_disaster': 'jogo', 'grove_disaster': 'hanami', 'tide_disaster': 'dagon', 'flesh_disaster': 'mahito'}
+DISASTERS = [('cinder_disaster', 'Jogo', 'minecraft:blaze_powder'), ('grove_disaster', 'Hanami', 'minecraft:oak_sapling'),
+             ('tide_disaster', 'Dagon', 'minecraft:heart_of_the_sea'), ('flesh_disaster', 'Mahito', 'minecraft:rotten_flesh'),
              ('finger_bearer', 'Finger Bearer', 'jjk:sukuna_finger'), ('rika', 'Rika', 'jjk:rika_ring')]
 sg = [Q('sign', 'Break the Sign', 0, -2, icon='minecraft:shield', deps=['grade_1/special_grade'],
         subtitle='Don\'t let it close',
@@ -288,7 +290,7 @@ sg = [Q('sign', 'Break the Sign', 0, -2, icon='minecraft:shield', deps=['grade_1
         ).milestone('survived_curse_domain', 'Survive a curse\'s domain').xp(25)]
 for i, (eid, name, icon) in enumerate(DISASTERS):
     sg.append(Q(eid, name, 3 + (i % 3) * 2.5, -1.5 if i < 3 else 1.5, icon=icon, deps=['grade_1/special_grade'])
-              .kill('jjk:' + eid).give('jjk:calamity_core', 1))
+              .kill('jjk:' + RENAMED.get(eid, eid)).give('jjk:calamity_core', 1))
 sg.append(Q('infinity', 'Infinity', 11.5, -3, icon='minecraft:heart_of_the_sea', deps=['grade_1/special_grade'], optional=True, shape='circle',
             subtitle='The space that never closes',
             desc=['&bLimitless only.&r Press &eZ&r to raise Infinity: attacks stop just short of you and projectiles hang in the air. It drains cursed energy every second, and every blow it stops costs energy too.',

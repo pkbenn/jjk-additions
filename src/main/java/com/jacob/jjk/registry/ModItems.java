@@ -68,6 +68,9 @@ public final class ModItems {
         for (var t : com.jacob.jjk.curse.CurseType.values()) {
             EGGS.put(t, ITEMS.register(t.id + "_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.CURSES.get(t), t.eggPrimary, t.eggSecondary, new Item.Properties())));
         }
+        com.jacob.jjk.curse.CurseType.RENAMED.forEach((old, now) -> {
+            for (String s : new String[]{"%s_spawn_egg", "talisman_%s"}) ITEMS.addAlias(JJKMod.id(s.formatted(old)), JJKMod.id(s.formatted(now)));
+        });
     }
 
     private ModItems() {}
