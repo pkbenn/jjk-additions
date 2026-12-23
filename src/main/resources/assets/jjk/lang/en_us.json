@@ -526,5 +526,14 @@
   "item.jjk.watcher_spawn_egg": "Watcher Spawn Egg",
   "entity.jjk.undertow": "Undertow",
   "item.jjk.undertow_spawn_egg": "Undertow Spawn Egg",
-  "effect.jjk.marrow_mark": "Marrow Mark"
+  "effect.jjk.marrow_mark": "Marrow Mark",
+  "entity.jjk.black_sheep": "Black Sheep",
+  "item.jjk.black_sheep_spawn_egg": "Black Sheep Spawn Egg",
+  "entity.jjk.gorger": "Gorger",
+  "item.jjk.gorger_spawn_egg": "Gorger Spawn Egg",
+  "entity.jjk.brood_mother": "Brood Mother",
+  "item.jjk.brood_mother_spawn_egg": "Brood Mother Spawn Egg",
+  "entity.jjk.sleepless": "Sleepless",
+  "item.jjk.sleepless_spawn_egg": "Sleepless Spawn Egg",
+  "effect.jjk.webbed": "Webbed"
 }

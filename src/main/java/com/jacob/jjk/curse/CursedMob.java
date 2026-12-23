@@ -46,7 +46,8 @@ public abstract class CursedMob extends SkilledCurse {
     /** The mob whose body each one wears. */
     public static final Map<CurseType, EntityType<? extends Mob>> BODIES = Map.of(
             CurseType.WAILER, EntityType.CREEPER, CurseType.MARROW_ARCHER, EntityType.SKELETON, CurseType.ROT_HOUND, EntityType.WOLF,
-            CurseType.HOLLOW_VILLAGER, EntityType.VILLAGER, CurseType.WATCHER, EntityType.ENDERMAN, CurseType.UNDERTOW, EntityType.DROWNED);
+            CurseType.HOLLOW_VILLAGER, EntityType.VILLAGER, CurseType.WATCHER, EntityType.ENDERMAN, CurseType.UNDERTOW, EntityType.DROWNED,
+            CurseType.BLACK_SHEEP, EntityType.SHEEP, CurseType.GORGER, EntityType.SLIME, CurseType.BROOD_MOTHER, EntityType.SPIDER, CurseType.SLEEPLESS, EntityType.PHANTOM);
 
     public EntityType<? extends Mob> base() {
         return BODIES.get(curseType());
@@ -65,6 +66,12 @@ public abstract class CursedMob extends SkilledCurse {
         targetSelector.addGoal(1, new HurtByTargetGoal(this, CurseEntity.class));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false,
                 t -> HeavenlyBody.visibleToCurse(this, t) && (!concealed() || t instanceof Player p && reason.test(p))));
+    }
+
+    /** "You may not rest now, there are monsters nearby" would give a disguise away. */
+    @Override
+    public boolean isPreventingPlayerRest(Player p) {
+        return !(disguised() && concealed());
     }
 
     @Override

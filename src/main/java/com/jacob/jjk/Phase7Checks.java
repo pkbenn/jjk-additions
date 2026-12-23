@@ -75,6 +75,10 @@ final class Phase7Checks {
         STATED.put(CurseType.HOLLOW_VILLAGER, new int[]{128, 10, 1});
         STATED.put(CurseType.WATCHER, new int[]{480, 28, 3});
         STATED.put(CurseType.UNDERTOW, new int[]{300, 18, 2});
+        STATED.put(CurseType.BLACK_SHEEP, new int[]{32, 5, 0});
+        STATED.put(CurseType.GORGER, new int[]{124, 10, 1});
+        STATED.put(CurseType.BROOD_MOTHER, new int[]{300, 18, 2});
+        STATED.put(CurseType.SLEEPLESS, new int[]{280, 18, 2});
     }
 
     // ---------------------------------------------------------------- a real survival player (fake ones can't be hurt or ride)
@@ -129,7 +133,7 @@ final class Phase7Checks {
             if (c.getMaxHealth() != s[0] || hp(c) != s[0] || Math.round(melee) != s[1] || e.getKey().grade != s[2]) wrong.add(e.getKey().id + " " + c.getMaxHealth() + "/" + melee);
             c.discard();
         }
-        check("all 26 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 26, "wrong: " + wrong);
+        check("all 30 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 30, "wrong: " + wrong);
 
         // nothing takes more than 60% of anyone's health in a second
         var low = fake(level, "burst");
@@ -385,7 +389,7 @@ final class Phase7Checks {
                 at(t, () -> {
                     home(level);
                     foe = (CurseEntity) ModEntities.CURSES.get(type).get().create(level);
-                    foe.moveTo(close ? 14.5 : 16.5, type == CurseType.SKY_RAY || type == CurseType.ROC_WINGED_CURSE ? 203 : 201, 8.5, 90, 0);
+                    foe.moveTo(close ? 14.5 : 16.5, type == CurseType.SKY_RAY || type == CurseType.ROC_WINGED_CURSE || type == CurseType.SLEEPLESS ? 203 : 201, 8.5, 90, 0);
                     if (!leap) foe.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(0);   // only the move itself counts here
                     foe.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0);
                     level.addFreshEntity(foe);

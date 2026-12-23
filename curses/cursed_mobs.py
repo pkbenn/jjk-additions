@@ -247,16 +247,121 @@ def undertow(part, side, f):
         f.art(1, 3, ["t.t.t.", "t.t.t.", "t.t.t.", "..t..."], key)
 
 
+SHEEP_LEGS = [(-3, 12, 7), (3, 12, 7), (-3, 12, -5), (3, 12, -5)]
+
+
+@mob("black_sheep", ["sheep/sheep"], 64, 32, [
+    ("head", (0, 0), (6, 6, 8), (-3, -4, -6), (0, 6, -8), 0), ("body", (28, 8), (8, 16, 6), (-4, -10, -7), (0, 5, 2), 1.5708)] + [
+    (f"leg:{i}", (0, 16), (4, 12, 4), (-2, 0, -2), p, 0) for i, p in enumerate(SHEEP_LEGS)])
+def black_sheep(part, side, f):
+    f.patches([(44, 34, 40), (58, 46, 50), (30, 24, 32)], 0.35)
+    key = {"K": INK, "R": ((120, 16, 26), (220, 40, 40)), "B": BONE}
+    if part == "head" and side == "front":
+        f.art(0, 1, ["KK..KK",
+                     "KR..RK",
+                     "K....K",
+                     "KBKKBK",
+                     "BKBBKB"], key)
+    if part == "leg" and side not in ("top", "bottom"):
+        f.art(0, 9, ["K.KK", "KKKK", "KKKK"], key)
+
+
+@mob("black_sheep_fur", ["sheep/sheep_fur"], 64, 32, [
+    ("head", (0, 0), (6, 6, 6), (-3, -4, -4), (0, 6, -8), 0, 0.6), ("body", (28, 8), (8, 16, 6), (-4, -10, -7), (0, 5, 2), 1.5708, 1.75)] + [
+    (f"leg:{i}", (0, 16), (4, 6, 4), (-2, 0, -2), p, 0, 0.5) for i, p in enumerate(SHEEP_LEGS)])
+def black_sheep_fur(part, side, f):   # half its wool has gone black
+    f.patches([(26, 20, 30), (36, 28, 42), (18, 14, 22), (46, 38, 52)], 0.5, 4)
+
+
+@mob("gorger", ["slime/slime"], 64, 32, [
+    ("inner", (0, 16), (6, 6, 6), (-3, 17, -3), (0, 0, 0), 0), ("inner:r", (32, 0), (2, 2, 2), (-3.25, 18, -3.5), (0, 0, 0), 0),
+    ("inner:l", (32, 4), (2, 2, 2), (1.25, 18, -3.5), (0, 0, 0), 0), ("jelly", (0, 0), (8, 8, 8), (-4, 16, -4), (0, 0, 0), 0)])
+def gorger(part, side, f):   # only the jelly: a slime's own eyes look out through it
+    if part == "inner":
+        return
+    f.patches([(66, 96, 44), (54, 78, 40)], 0.18)
+    f.veins(1, (74, 26, 54), 4)
+    key = {"K": INK, "B": BONE, "b": SHADE, "R": (112, 26, 44), "r": ((120, 24, 50), (60, 8, 20))}
+    if side == "front":   # all mouth
+        f.art(0, 4, ["K......K",
+                     "KBKBBKBK",
+                     "KRrrrrRK",
+                     ".BKBBKB."], key)
+    if side in ("left", "right"):
+        f.art(0 if side == "left" else 5, 4, ["K..", "BKB", "RRK", "KB."] if side == "left" else ["..K", "BKB", "KRR", ".BK"], key)
+
+
+@mob("brood_mother", ["spider/spider"], 64, 32, [
+    ("head", (32, 4), (8, 8, 8), (-4, -4, -8), (0, 15, -3), 0), ("thorax", (0, 0), (6, 6, 6), (-3, -3, -3), (0, 15, 0), 0),
+    ("abdomen", (0, 12), (10, 8, 12), (-5, -4, -6), (0, 15, 9), 0)] + [
+    (f"leg:{i}", (18, 0), (16, 2, 2), (-15 if i % 2 else -1, -1, -1), (-4 if i % 2 else 4, 15, 2 - i // 2),
+     ((1 if i % 2 else -1) * (0.785, 0.393, -0.393, -0.785)[i // 2], (-1 if i % 2 else 1) * (0.785, 0.581, 0.581, 0.785)[i // 2])) for i in range(8)])
+def brood_mother(part, side, f):
+    key = {"K": INK, "V": ((70, 30, 110), (150, 80, 220)), "B": BONE, "b": SHADE, "R": (128, 24, 40), "r": (88, 18, 32)}
+    f.patches([(58, 36, 62), (44, 28, 48)], 0.16)
+    if part == "head" and side == "front":
+        f.art(0, 1, [".V....V.",
+                     "........",
+                     "KVK..KVK",
+                     ".K.VV.K.",
+                     "...KK...",
+                     ".BB..BB.",
+                     ".Bb..bB."], key)
+    if part == "abdomen" and side == "top":   # what she carries on her back
+        f.art(1, 1, ["..BB....", ".BbBB.BB", ".BBbB.Bb", "..BB.BB.", "...RR...", "..RrrR..", "..RrrR..", "...RR...", ".BB..BB.", ".bB..Bb."], key)
+    if part == "abdomen" and side in ("left", "right", "back"):
+        f.art(1, 2, [".R....R.", "RrR..RrR", ".R....R."], key)
+    if part == "leg" and side != "left" and side != "right":
+        for x in (3, 4, 9, 10):
+            f.dot(x, 0, BONE)
+            f.dot(x, 1, SHADE)
+
+
+@mob("sleepless", ["phantom"], 64, 64, [
+    ("body", (0, 8), (5, 3, 9), (-3, -2, -8), (0, 0, 0), -0.1), ("head", (0, 0), (7, 3, 5), (-4, -2, -5), (0, 1, -7), 0.2),
+    ("tail", (3, 20), (3, 2, 6), (-2, 0, 0), (0, -2, 1), -0.1), ("tip", (4, 29), (1, 1, 6), (-1, 0, 0), (0, -1.5, 7), -0.2),
+    ("wing", (23, 12), (6, 2, 9), (0, 0, 0), (2, -2, -8), 0), ("wing:r", (23, 12), (6, 2, 9), (-6, 0, 0), (-3, -2, -8), 0),
+    ("outer", (16, 24), (13, 1, 9), (0, 0, 0), (8, -2, -8), 0), ("outer:r", (16, 24), (13, 1, 9), (-13, 0, 0), (-9, -2, -8), 0)])
+def sleepless(part, side, f):
+    key = {"K": INK, "W": ((206, 196, 214), (50, 46, 60)), "R": ((150, 16, 50), (130, 20, 40)), "p": (74, 34, 92)}
+    if part == "outer":   # (its torn edge stays torn: only the solid front of the wing)
+        if side in ("top", "bottom"):
+            for x in range(1, f.w, 3):
+                f.dot(x, 8, key["p"])
+                f.dot(x, 7, key["p"])
+        return
+    f.patches([(40, 40, 78), (54, 36, 86)], 0.2)
+    if part == "head" and side == "front":   # wide open, both of them
+        f.art(0, 0, ["WWK.KWW", "WRK.KRW", "KBKBKBK"], {**key, "B": BONE})
+    if part == "body" and side == "top":   # and more down its back
+        f.art(1, 0, [".p.", "WRW", ".p.", "...", "WRW", ".p.", "...", "WRW", ".p."], key)
+    if part == "wing" and side in ("top", "bottom"):
+        f.art(1, 3, [".pp.", "WRRW", "WRRW", ".pp."], key)
+
+
 # ------------------------------------------------------------------------------------------------ pictures of them
 
-def rot(p, pitch):
-    c, s = np.cos(pitch), np.sin(pitch)
-    return np.stack([p[..., 0], p[..., 1] * c - p[..., 2] * s, p[..., 1] * s + p[..., 2] * c], -1)
+def rot(p, turn):
+    """A pitch, or a spider leg's (yaw, roll)."""
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
+    if isinstance(turn, tuple):
+        (cy, sy), (cr, sr) = [(np.cos(a), np.sin(a)) for a in turn]
+        x, z = x * cy + z * sy, z * cy - x * sy
+        x, y = x * cr - y * sr, x * sr + y * cr
+    else:
+        c, s = np.cos(turn), np.sin(turn)
+        y, z = y * c - z * s, y * s + z * c
+    return np.stack([x, y, z], -1)
 
 
-def view(name, yaw, cursed=True, size=420, tilt=0.18):
+LOOK = {"watcher": (52, 2), "brood_mother": (46, 15), "sleepless": (48, 0), "gorger": (18, 20), "black_sheep": (38, 12)}   # (how much fits in the picture, and its middle)
+
+
+def view(name, yaw, cursed=True, size=420, tilt=0.18, over=None):
     """Every texel of every face, thrown at the screen and kept where it's nearest."""
     base, w, h, boxes, _ = MOBS[name]
+    if name in ("brood_mother", "sleepless"):
+        tilt = 0.6
     with zipfile.ZipFile(GAME) as z:   # only for the picture: the game's own skin, under ours
         under = Image.new("RGBA", (w * S, h * S))
         for b in base:
@@ -265,31 +370,38 @@ def view(name, yaw, cursed=True, size=420, tilt=0.18):
     if cursed:
         under.alpha_composite(skin)
     tex = [np.asarray(under).astype(float), np.asarray(glow).astype(float) * cursed]
-    img, dep = np.full((size, size, 3), (38.0, 40, 46)), np.full((size, size), -1e9)
-    k = size / (52 if name == "watcher" else 36)
-    for _, uv, (bw, bh, bd), corner, pivot, pitch in boxes:
+    img, dep = over or (np.full((size, size, 3), (38.0, 40, 46)), np.full((size, size), -1e9))
+    wide, middle = LOOK.get(name.replace("_fur", ""), (36, 9))
+    k = size / wide
+    for _, uv, (bw, bh, bd), corner, pivot, pitch, *fat in boxes:
         for side, (u, v, fw, fh) in faces(uv, (bw, bh, bd)).items():
-            ss = 12
+            ss = int(k * 1.7) + 1
             a, b = np.meshgrid((np.arange(int(fw * S * ss)) + 0.5) / S / ss, (np.arange(int(fh * S * ss)) + 0.5) / S / ss)
             z = np.zeros_like(a)
             p = {"front": (a, b, z), "back": (bw - a, b, z + bd), "right": (z, b, bd - a), "left": (z + bw, b, a),
                  "top": (a, z, bd - b), "bottom": (a, z + bh, bd - b)}[side]
-            p = rot(np.stack(p, -1) + corner, pitch) + pivot
+            p = np.stack(p, -1)
+            if fat:
+                p = (p - np.array([bw, bh, bd]) / 2) * (1 + 2 * fat[0] / np.array([bw, bh, bd])) + np.array([bw, bh, bd]) / 2
+            p = rot(p + corner, pitch) + pivot
             px, py = ((u + a) * S).astype(int), ((v + b) * S).astype(int)
             col = tex[0][py, px]
             shade = {"front": 0.95, "back": 0.75, "top": 1.0, "bottom": 0.5}.get(side, 0.8)
             rgb = np.clip(col[..., :3] * shade + tex[1][py, px, :3], 0, 255)
-            x, y, zz = p[..., 0], p[..., 1] - (2 if name == "watcher" else 9), p[..., 2]
+            x, y, zz = p[..., 0], p[..., 1] - middle, p[..., 2]
             cx, cz = x * np.cos(yaw) - zz * np.sin(yaw), x * np.sin(yaw) + zz * np.cos(yaw)
             cy, near = y * np.cos(tilt) - cz * np.sin(tilt), -(y * np.sin(tilt) + cz * np.cos(tilt))
             X, Y = (size / 2 - cx * k).astype(int), (size / 2 + cy * k).astype(int)
+            jelly = col[..., 3] < 220
             ok = (col[..., 3] > 25) & (X >= 0) & (X < size) & (Y >= 0) & (Y < size)
-            X, Y, near, rgb = X[ok], Y[ok], near[ok], rgb[ok]
+            X, Y, near, rgb, jelly = X[ok], Y[ok], near[ok], rgb[ok], jelly[ok]
             order = np.argsort(near)
-            X, Y, near, rgb = X[order], Y[order], near[order], rgb[order]
+            X, Y, near, rgb, jelly = X[order], Y[order], near[order], rgb[order], jelly[order]
             front = near > dep[Y, X]
-            img[Y[front], X[front]] = rgb[front]
+            img[Y[front], X[front]] = np.where(jelly[front][:, None], img[Y[front], X[front]] * 0.45 + rgb[front] * 0.55, rgb[front])
             dep[Y[front], X[front]] = near[front]
+    if name + "_fur" in MOBS:
+        return view(name + "_fur", yaw, cursed, size, tilt, (img, dep))
     return Image.fromarray(img.astype(np.uint8))
 
 
@@ -298,7 +410,7 @@ if __name__ == "__main__":
         skin, glow = paint(n)
         skin.save(os.path.join(OUT, n + ".png"))
         glow.save(os.path.join(OUT, n + "_glow.png"))
-        if len(sys.argv) > 2:
+        if len(sys.argv) > 2 and not n.endswith("_fur"):
             views = [view(n, 0.6, False)] + [view(n, a) for a in (0, 0.6, 2.4)]   # the ordinary one first
             sheet = Image.new("RGB", (sum(i.width for i in views), views[0].height))
             for i, im in enumerate(views):

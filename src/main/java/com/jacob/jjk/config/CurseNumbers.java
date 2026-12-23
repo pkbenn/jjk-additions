@@ -249,7 +249,7 @@ public final class CurseNumbers {
         add("rot_hound.packMax", 5, "Hounds in a pack, at most.");
         add("rot_hound.howlSeconds", 10, "Speed and Strength for the rest of the pack after the leader howls.");
         add("rot_hound.howlCooldown", 20, "Seconds between howls.");
-        add("hollow_villager.chance", 0.05, "Chance that a villager placed with a new village is one (never more than one a village).");
+        add("hollow_villager.chance", 0.05, "Chance for each villager placed with a village, or already living in one, that a Hollow Villager is among them (never more than one a village).");
         add("hollow_villager.backBlocks", 5, "Turn your back on it this close and it stops pretending.");
         add("watcher.blinkSeconds", 6, "Seconds between its jumps to right behind you.");
         add("watcher.strikeDelay", 0.75, "Seconds after a jump before it can hit.");
@@ -257,6 +257,18 @@ public final class CurseNumbers {
         add("undertow.breakDamage", 6, "Damage to it that makes it let go.");
         add("undertow.grabCooldown", 10, "Seconds between grabs.");
         add("undertow.dragSpeed", 0.15, "Blocks a tick it drags you down.");
+        add("black_sheep.reactBlocks", 8, "Hit or shear any sheep this close to one and it comes for you.");
+        add("gorger.eatBlocks", 4, "Dropped items this close get eaten. They all drop again when its last piece dies.");
+        add("gorger.stomach", 54, "Stacks it can hold; full, it leaves the rest alone.");
+        add("brood_mother.ceilingBlocks", 16, "How high a cave ceiling it will wait on.");
+        add("brood_mother.dropBlocks", 3, "Walk this close to right below it and it drops.");
+        add("brood_mother.landDamage", 9, "Landing on or right next to you.");
+        add("brood_mother.webDamage", 2, "A web that hits.");
+        add("brood_mother.webSeconds", 3, "No techniques for this long after a web hits.");
+        add("brood_mother.webCooldown", 9, "Seconds between webs.");
+        add("sleepless.liftBlocks", 15, "How high it carries you.");
+        add("sleepless.carrySeconds", 5, "Seconds until it drops you. Break its grip first and you float down.");
+        add("sleepless.grabCooldown", 12, "Seconds between grabs.");
     }
 
     private static void add(String key, double def, String comment) {

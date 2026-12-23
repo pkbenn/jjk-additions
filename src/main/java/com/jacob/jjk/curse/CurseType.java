@@ -67,7 +67,11 @@ public enum CurseType {
     ROT_HOUND("rot_hound", "Rot Hound", 0, 4, true, 0.6f, 0.85f, 1f, 0.5f, 0x9C9C84, 0xAAFF5A, RotHoundEntity::new, RotHoundEntity::createAttributes),
     HOLLOW_VILLAGER("hollow_villager", "Hollow Villager", 1, 12, true, 0.6f, 1.95f, 1f, 0.5f, 0x6A5444, 0x0C0812, HollowVillagerEntity::new, HollowVillagerEntity::createAttributes),
     WATCHER("watcher", "Watcher", 3, 50, true, 0.6f, 2.9f, 1f, 0.5f, 0x17101E, 0xFF285A, WatcherEntity::new, WatcherEntity::createAttributes),
-    UNDERTOW("undertow", "Undertow", 2, 22, true, 0.6f, 1.95f, 1f, 0.5f, 0x2A5A5E, 0x6EF0FF, UndertowEntity::new, UndertowEntity::createAttributes);
+    UNDERTOW("undertow", "Undertow", 2, 22, true, 0.6f, 1.95f, 1f, 0.5f, 0x2A5A5E, 0x6EF0FF, UndertowEntity::new, UndertowEntity::createAttributes),
+    BLACK_SHEEP("black_sheep", "Black Sheep", 0, 3, true, 0.9f, 1.3f, 1f, 0.7f, 0xE6E6E6, 0x1A1420, BlackSheepEntity::new, BlackSheepEntity::createAttributes),
+    GORGER("gorger", "Gorger", 1, 12, true, 2.08f, 2.08f, 1f, 1f, 0x5FA04E, 0x4A1430, GorgerEntity::new, GorgerEntity::createAttributes),
+    BROOD_MOTHER("brood_mother", "Brood Mother", 2, 25, true, 1.4f, 0.9f, 1f, 0.8f, 0x342D27, 0xE8E2CE, BroodMotherEntity::new, BroodMotherEntity::createAttributes),
+    SLEEPLESS("sleepless", "Sleepless", 2, 22, true, 0.9f, 0.5f, 1f, 0.75f, 0x43518A, 0xF4ECFA, SleeplessEntity::new, SleeplessEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 

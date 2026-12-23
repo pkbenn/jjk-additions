@@ -124,6 +124,7 @@ public final class SpiritManipulation {
     public static String absorbProblem(ServerPlayer p, SorcererData d, CurseEntity c) {
         CurseType t = c.curseType();
         if (c.isServant()) return "That curse already serves someone";
+        if (c instanceof com.jacob.jjk.curse.GorgerEntity g && !g.whole()) return "That's only a piece of one";   // JJK Additions
         if (!t.absorbable) return t.displayName + " can't be absorbed";
         if (t.grade > d.grade()) return t.displayName + " is too strong to take in (" + Grades.NAMES[t.grade] + ")";
         if (c.getHealth() > c.getMaxHealth() * ABSORB_AT) return "Weaken it first";

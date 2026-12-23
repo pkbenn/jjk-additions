@@ -119,12 +119,6 @@ public class HollowVillagerEntity extends CursedMob {
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
 
-    /** "You may not rest now, there are monsters nearby" would give it away. */
-    @Override
-    public boolean isPreventingPlayerRest(Player p) {
-        return !concealed();
-    }
-
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);

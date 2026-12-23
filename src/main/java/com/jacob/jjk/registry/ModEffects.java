@@ -33,6 +33,9 @@ public final class ModEffects {
     /** JJK Additions: an arrow of the Marrow Archer's found you. Every curse hits you harder (see CurseScaling). */
     public static final DeferredHolder<MobEffect, MobEffect> MARROW_MARK = EFFECTS.register("marrow_mark", () -> new MobEffect(MobEffectCategory.HARMFUL, 0x96202C) {});
 
+    /** JJK Additions: a Brood Mother's web round your hands: no techniques, no domain (see Sorcery.tryUse). */
+    public static final DeferredHolder<MobEffect, MobEffect> WEBBED = EFFECTS.register("webbed", () -> new MobEffect(MobEffectCategory.HARMFUL, 0xE8E2CE) {});
+
     /** Corruption: what Calamity armour does to its wearer. Amplifier 0-2 = hungry, whispering, withering. */
     public static final DeferredHolder<MobEffect, MobEffect> CORRUPTION = EFFECTS.register("corruption",
             () -> new MobEffect(net.minecraft.world.effect.MobEffectCategory.HARMFUL, 0x4A1060) {});

@@ -1,9 +1,12 @@
 package com.jacob.jjk;
 
 import com.jacob.jjk.config.CurseNumbers;
+import com.jacob.jjk.curse.BlackSheepEntity;
+import com.jacob.jjk.curse.BroodMotherEntity;
 import com.jacob.jjk.curse.CurseType;
 import com.jacob.jjk.curse.CursedMob;
 import com.jacob.jjk.curse.CursedSwaps;
+import com.jacob.jjk.curse.GorgerEntity;
 import com.jacob.jjk.curse.HollowVillagerEntity;
 import com.jacob.jjk.curse.MarrowArcherEntity;
 import com.jacob.jjk.curse.RotHoundEntity;
@@ -17,6 +20,7 @@ import com.jacob.jjk.sorcery.Innate;
 import com.jacob.jjk.sorcery.JjkDamage;
 import com.jacob.jjk.sorcery.Sorcery;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -24,6 +28,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.animal.Sheep;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
@@ -31,6 +37,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.event.EventHooks;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static com.jacob.jjk.AdditionsChecks.check;
 import static com.jacob.jjk.AdditionsChecks.spawn;
@@ -46,6 +55,9 @@ final class CursedMobChecks {
         villager(level);
         watcher(level);
         undertow(level);
+        sheep(level);
+        gorger(level);
+        brood(level);
     }
 
     /** How many of these spawns turned into their cursed version. Nothing is left behind. */
@@ -193,7 +205,7 @@ final class CursedMobChecks {
 
     private static void villager(ServerLevel level) {
         Villager v = spawn(level, EntityType.VILLAGER, 9.5);
-        HollowVillagerEntity h = CursedSwaps.hollow(level, v);
+        HollowVillagerEntity h = CursedSwaps.hollow(level, v, true);
         h.setNoAi(true);
         boolean plain = v.isRemoved() && h.concealed() && h.disguised() && h.isPersistenceRequired() && h.getName().getString().equals(EntityType.VILLAGER.getDescription().getString());
         ServerPlayer p = ExpansionChecks.sorcerer(level, "trader", Innate.CURSED_SPIRIT_MANIPULATION, 2);
@@ -206,6 +218,10 @@ final class CursedMobChecks {
         h.interact(p, InteractionHand.MAIN_HAND);
         check("a Hollow Villager passes for one until you turn your back up close or ask to trade", plain && !facing && away && !far && !h.concealed() && h.getTarget() == p,
                 "plain " + plain + ", facing " + facing + ", back turned " + away + ", from afar " + far + ", revealed by trading " + !h.concealed());
+        Villager kept = spawn(level, EntityType.VILLAGER, 9.5);
+        CursedSwaps.hollow(level, kept, false).discard();
+        check("in a village that's already there it's one more, and no villager goes", kept.isAlive() && !kept.isRemoved(), "");
+        kept.discard();
         var villages = CursedSwaps.Villages.of(level);
         long key = level.getRandom().nextLong();
         check("one to a village, ever", villages.take(key) && !villages.take(key), "");
@@ -240,6 +256,104 @@ final class CursedMobChecks {
         check("an Undertow's grab ends once you've done " + CurseNumbers.get("undertow.breakDamage") + " damage to it", held && still && !Snares.held(p), "held " + held + ", after a scratch " + still + ", after a real hit " + Snares.held(p));
         u.discard();
         Phase7Checks.leave(p);
+    }
+
+    private static void sheep(ServerLevel level) {
+        ServerPlayer p = ExpansionChecks.sorcerer(level, "shearer", Innate.CURSED_SPIRIT_MANIPULATION, 2);
+        BlackSheepEntity b = Phase7Checks.curse(level, CurseType.BLACK_SHEEP, 12.5, 8.5);
+        Sheep far = spawn(level, EntityType.SHEEP, 30.5), near = spawn(level, EntityType.SHEEP, 9.5);
+        far.hurt(level.damageSources().playerAttack(p), 1);
+        boolean calm = b.concealed() && b.disguised() && !b.isPreventingPlayerRest(p);
+        near.hurt(level.damageSources().playerAttack(p), 1);
+        check("a Black Sheep sits still until someone hurts a sheep within 8 blocks", calm && !b.concealed() && b.getTarget() == p, "calm " + calm + ", then " + b.getTarget());
+        b.discard();
+        far.discard();
+        near.discard();
+        int flocks = 0, late = 0;
+        for (int i = 0; i < 600; i++) {
+            Sheep s = EntityType.SHEEP.create(level);
+            s.moveTo(8.5, 201, 8.5, 0, 0);
+            var group = EventHooks.finalizeMobSpawn(s, level, level.getCurrentDifficultyAt(s.blockPosition()), MobSpawnType.NATURAL, null);
+            if (s.isSpawnCancelled()) flocks++;
+            Sheep next = EntityType.SHEEP.create(level);
+            next.moveTo(8.5, 201, 8.5, 0, 0);
+            EventHooks.finalizeMobSpawn(next, level, level.getCurrentDifficultyAt(s.blockPosition()), MobSpawnType.NATURAL, group);
+            if (next.isSpawnCancelled()) late++;
+        }
+        level.getEntitiesOfClass(BlackSheepEntity.class, new AABB(8, 200, 8, 9, 203, 9).inflate(2)).forEach(BlackSheepEntity::discard);
+        check("at most one Black Sheep a flock", flocks > 5 && flocks < 65 && late == 0, flocks + " of 600 flocks, " + late + " second ones");
+        Phase7Checks.leave(p);
+    }
+
+    private static ItemEntity drop(ServerLevel level, GorgerEntity g, ItemStack s) {
+        ItemEntity i = new ItemEntity(level, g.getX() + 2, g.getY() + 0.5, g.getZ(), s);
+        level.addFreshEntity(i);
+        return i;
+    }
+
+    /** Everything lying around there, counted and picked up. */
+    private static int lying(ServerLevel level, AABB box) {
+        int n = 0;
+        for (ItemEntity i : level.getEntitiesOfClass(ItemEntity.class, box)) {
+            if (i.getItem().is(Items.DIAMOND) || i.getItem().is(Items.NETHERITE_INGOT)) n += i.getItem().getCount();
+            i.discard();
+        }
+        return n;
+    }
+
+    private static void gorger(ServerLevel level) {
+        GorgerEntity g = Phase7Checks.curse(level, CurseType.GORGER, 12.5, 8.5);
+        AABB box = g.getBoundingBox().inflate(12);
+        lying(level, box);
+        drop(level, g, new ItemStack(Items.DIAMOND, 7));
+        drop(level, g, new ItemStack(Items.NETHERITE_INGOT, 3));
+        g.eat();
+        boolean ate = g.stomach().size() == 2 && lying(level, box) == 0 && g.isPersistenceRequired();
+        // saved and loaded: nothing lost
+        CompoundTag tag = new CompoundTag();
+        g.saveWithoutId(tag);
+        GorgerEntity back = (GorgerEntity) g.getType().create(level);
+        back.load(tag);
+        boolean saved = back.stomach().stream().mapToInt(ItemStack::getCount).sum() == 10;
+        int killed = 0, early = 0;
+        String health = "";
+        List<GorgerEntity> left = new ArrayList<>(List.of(g));
+        while (!left.isEmpty() && killed < 40) {
+            GorgerEntity next = left.get(0);
+            health += (int) next.getMaxHealth() + " ";
+            next.setHealth(0);
+            next.remove(net.minecraft.world.entity.Entity.RemovalReason.KILLED);
+            killed++;
+            left = level.getEntitiesOfClass(GorgerEntity.class, box);
+            left.forEach(x -> x.setNoAi(true));
+            if (!left.isEmpty()) early += lying(level, box);
+        }
+        int all = lying(level, box);
+        check("a Gorger keeps what it eats through saving and splitting, and its last piece drops it all", ate && saved && killed >= 7 && early == 0 && all == 10,
+                "ate " + ate + ", saved " + saved + ", pieces killed " + killed + " (health " + health.trim() + "), dropped early " + early + ", at the end " + all);
+        g = Phase7Checks.curse(level, CurseType.GORGER, 12.5, 8.5);
+        drop(level, g, new ItemStack(Items.DIAMOND, 5));
+        g.eat();
+        g.discard();
+        all = lying(level, box);
+        check("and leaves it behind if it goes any other way", all == 5, all + " of 5");
+    }
+
+    private static void brood(ServerLevel level) {
+        for (int x = 8; x < 17; x++) for (int z = 4; z < 13; z++) level.setBlock(new BlockPos(x, 209, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        ServerPlayer p = ExpansionChecks.sorcerer(level, "caver", Innate.CURSED_SPIRIT_MANIPULATION, 2);
+        BroodMotherEntity b = Phase7Checks.curse(level, CurseType.BROOD_MOTHER, 12.5, 8.5);
+        boolean up = b.climb(level) && b.hanging() && b.getY() > 207 && b.getY() + b.getBbHeight() <= 209;
+        face(p, 12.5, 201, 9.5, 0);
+        boolean under = b.below(p);
+        face(p, 12.5, 201, 13.5, 0);
+        boolean away = b.below(p);
+        b.use("web", p);
+        check("a Brood Mother waits on the ceiling for someone to walk under it", up && under && !away, "up " + up + " at " + b.getY() + ", under it " + under + ", five blocks off " + away);
+        check("its web stops techniques", p.hasEffect(ModEffects.WEBBED) && !Sorcery.canAct(p, Sorcery.data(p)), "");
+        b.discard();
+        Phase7Checks.leave(p);
+        for (int x = 8; x < 17; x++) for (int z = 4; z < 13; z++) level.removeBlock(new BlockPos(x, 209, z), false);
     }
 
     private CursedMobChecks() {}

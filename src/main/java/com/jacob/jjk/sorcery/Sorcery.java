@@ -167,7 +167,7 @@ public final class Sorcery {
     /** Free to work an innate technique right now (no stun, sentence, takeover, sign, burnout or cutscene in the way)? Quietly, no messages. */
     public static boolean canAct(ServerPlayer p, SorcererData d) {
         return !p.isSpectator() && p.isAlive() && !com.jacob.jjk.cine.Cinematics.inCutscene(p) && !com.jacob.jjk.tool.BatchFour.confiscated(p)
-                && d.takeoverTicks <= 0 && d.qteTechnique < 0 && !Stun.isStunned(p) && d.restriction != Restriction.PHYSICAL
+                && d.takeoverTicks <= 0 && d.qteTechnique < 0 && !Stun.isStunned(p) && !p.hasEffect(com.jacob.jjk.registry.ModEffects.WEBBED) && d.restriction != Restriction.PHYSICAL
                 && !com.jacob.jjk.domain.Domains.burntOut(p, d) && !com.jacob.jjk.domain.Domains.casting(p)
                 && !(p.getVehicle() instanceof com.jacob.jjk.puppet.MechEntity);
     }
@@ -193,6 +193,10 @@ public final class Sorcery {
         if (Rct.active(p)) Rct.stop(p, null);   // can't channel and cast at once
         if (p.getVehicle() instanceof com.jacob.jjk.puppet.MechEntity mech && id >= 0 && id <= 4) {   // piloting: the keys work the mech
             if (id <= 3) mech.pilotKey(p, id);
+            return;
+        }
+        if (p.hasEffect(com.jacob.jjk.registry.ModEffects.WEBBED)) {   // JJK Additions: no hands, no signs (healing still works)
+            bar(p, "Your hands are webbed (" + (p.getEffect(com.jacob.jjk.registry.ModEffects.WEBBED).getDuration() + 19) / 20 + "s)", ChatFormatting.GRAY);
             return;
         }
         if (id == 4) {   // X: Domain Expansion, or Simple Domain
