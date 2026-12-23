@@ -68,7 +68,9 @@ public final class WildBosses {
         for (Player p : players) {
             if (!Kenjaku.atRisk(p) || Sorcery.data(p).grade() < CurseNumbers.get("wild.minGrade") || r.nextDouble() >= chance || anyNear(sl, p)) continue;
             CurseEntity e = appear(sl, p, pool.get(r.nextInt(pool.size())), 24);
-            if (e != null) return e;
+            if (e == null) continue;
+            Surprise.came(p);
+            return e;
         }
         return null;
     }
@@ -111,16 +113,17 @@ public final class WildBosses {
         ServerLevel ow = server.overworld();
         boolean night = Kenjaku.night(ow);
         if (night && !wasNight) {
-            roll(ow, ow.players(), ow.random, CurseNumbers.get("wild.nightVisitChance"));
-            for (ServerPlayer p : List.copyOf(ow.players())) HasshakuSamaEntity.nightfall(ow, p);
+            roll(ow, Surprise.due(ow.players()), ow.random, CurseNumbers.get("wild.nightVisitChance"));
+            CalamityBeastEntity.nightfall(ow, ow.random);
+            for (ServerPlayer p : Surprise.due(ow.players())) HasshakuSamaEntity.nightfall(ow, p);
         }
         wasNight = night;
         int now = server.getTickCount();
         if (now % 1200 == 0) OvertimeSalarymanEntity.haunt(ow);
-        if (now % 100 == 0) for (ServerLevel sl : server.getAllLevels()) rise(sl, sl.players());
+        if (now % 100 == 0) for (ServerLevel sl : server.getAllLevels()) rise(sl, Surprise.due(sl.players()));
         if (now % (int) Math.max(20, CurseNumbers.get("wild.dimensionRollMinutes") * 1200) != 0) return;
         for (ServerLevel sl : server.getAllLevels())
-            if (sl.dimension() == Level.NETHER || sl.dimension() == Level.END) roll(sl, sl.players(), sl.random, CurseNumbers.get("wild.dimensionChance"));
+            if (sl.dimension() == Level.NETHER || sl.dimension() == Level.END) roll(sl, Surprise.due(sl.players()), sl.random, CurseNumbers.get("wild.dimensionChance"));
     }
 
     /** A night visitor goes with the dark once nobody has fought it for a while. */
@@ -182,6 +185,8 @@ public final class WildBosses {
                 CurseEntity e = appear(sl, p, CurseType.GASHADOKURO, 14);
                 if (e == null) continue;
                 DEAD.remove(k);
+                Surprise.came(p);
+                com.jacob.jjk.world.Respawns.markCalled(e);   // a mob farm raised it: it pays like a rematch
                 return e;
             }
         }

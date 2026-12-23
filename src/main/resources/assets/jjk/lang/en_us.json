@@ -535,5 +535,11 @@
   "item.jjk.brood_mother_spawn_egg": "Brood Mother Spawn Egg",
   "entity.jjk.sleepless": "Sleepless",
   "item.jjk.sleepless_spawn_egg": "Sleepless Spawn Egg",
+  "entity.jjk.fallen_idol": "Fallen Idol",
+  "item.jjk.fallen_idol_spawn_egg": "Fallen Idol Spawn Egg",
+  "entity.jjk.mourner": "Mourner",
+  "item.jjk.mourner_spawn_egg": "Mourner Spawn Egg",
+  "entity.jjk.calamity_beast": "Calamity Beast",
+  "item.jjk.calamity_beast_spawn_egg": "Calamity Beast Spawn Egg",
   "effect.jjk.webbed": "Webbed"
 }

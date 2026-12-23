@@ -71,7 +71,11 @@ public enum CurseType {
     BLACK_SHEEP("black_sheep", "Black Sheep", 0, 3, true, 0.9f, 1.3f, 1f, 0.7f, 0xE6E6E6, 0x1A1420, BlackSheepEntity::new, BlackSheepEntity::createAttributes),
     GORGER("gorger", "Gorger", 1, 12, true, 2.08f, 2.08f, 1f, 1f, 0x5FA04E, 0x4A1430, GorgerEntity::new, GorgerEntity::createAttributes),
     BROOD_MOTHER("brood_mother", "Brood Mother", 2, 25, true, 1.4f, 0.9f, 1f, 0.8f, 0x342D27, 0xE8E2CE, BroodMotherEntity::new, BroodMotherEntity::createAttributes),
-    SLEEPLESS("sleepless", "Sleepless", 2, 22, true, 0.9f, 0.5f, 1f, 0.75f, 0x43518A, 0xF4ECFA, SleeplessEntity::new, SleeplessEntity::createAttributes);
+    SLEEPLESS("sleepless", "Sleepless", 2, 22, true, 0.9f, 0.5f, 1f, 0.75f, 0x43518A, 0xF4ECFA, SleeplessEntity::new, SleeplessEntity::createAttributes),
+    FALLEN_IDOL("fallen_idol", "Fallen Idol", 3, 55, true, 1.4f, 2.7f, 1f, 0.7f, 0xCFC3B4, 0x5A2A78, FallenIdolEntity::new, FallenIdolEntity::createAttributes),
+    MOURNER("mourner", "Mourner", 3, 50, true, 4f, 4f, 1f, 1.5f, 0xE4E2EA, 0x1A1424, MournerEntity::new, MournerEntity::createAttributes),
+    // Special Grade, but no boss: see isBoss
+    CALAMITY_BEAST("calamity_beast", "Calamity Beast", 4, 230, true, 1.95f, 2.2f, 1f, 1.1f, 0x4A4440, 0xE02838, CalamityBeastEntity::new, CalamityBeastEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 
@@ -113,9 +117,9 @@ public enum CurseType {
         return grade == 4;
     }
 
-    /** A boss bar, an arena, a talisman, an announcement: every Special Grade but the Stormwake Leviathan. */
+    /** A boss bar, an arena, a talisman, an announcement: every Special Grade but these two. */
     public boolean isBoss() {
-        return isSpecial() && this != STORMWAKE_LEVIATHAN;
+        return isSpecial() && this != STORMWAKE_LEVIATHAN && this != CALAMITY_BEAST;
     }
 
     /** The ids four curses had before 0.61. Worlds, stored curses, boss records and configs still hold them. */

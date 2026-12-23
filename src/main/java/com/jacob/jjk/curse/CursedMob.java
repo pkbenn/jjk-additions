@@ -44,10 +44,12 @@ public abstract class CursedMob extends SkilledCurse {
     }
 
     /** The mob whose body each one wears. */
-    public static final Map<CurseType, EntityType<? extends Mob>> BODIES = Map.of(
-            CurseType.WAILER, EntityType.CREEPER, CurseType.MARROW_ARCHER, EntityType.SKELETON, CurseType.ROT_HOUND, EntityType.WOLF,
-            CurseType.HOLLOW_VILLAGER, EntityType.VILLAGER, CurseType.WATCHER, EntityType.ENDERMAN, CurseType.UNDERTOW, EntityType.DROWNED,
-            CurseType.BLACK_SHEEP, EntityType.SHEEP, CurseType.GORGER, EntityType.SLIME, CurseType.BROOD_MOTHER, EntityType.SPIDER, CurseType.SLEEPLESS, EntityType.PHANTOM);
+    public static final Map<CurseType, EntityType<? extends Mob>> BODIES = Map.ofEntries(
+            Map.entry(CurseType.WAILER, EntityType.CREEPER), Map.entry(CurseType.MARROW_ARCHER, EntityType.SKELETON), Map.entry(CurseType.ROT_HOUND, EntityType.WOLF),
+            Map.entry(CurseType.HOLLOW_VILLAGER, EntityType.VILLAGER), Map.entry(CurseType.WATCHER, EntityType.ENDERMAN), Map.entry(CurseType.UNDERTOW, EntityType.DROWNED),
+            Map.entry(CurseType.BLACK_SHEEP, EntityType.SHEEP), Map.entry(CurseType.GORGER, EntityType.SLIME), Map.entry(CurseType.BROOD_MOTHER, EntityType.SPIDER),
+            Map.entry(CurseType.SLEEPLESS, EntityType.PHANTOM), Map.entry(CurseType.FALLEN_IDOL, EntityType.IRON_GOLEM), Map.entry(CurseType.MOURNER, EntityType.GHAST),
+            Map.entry(CurseType.CALAMITY_BEAST, EntityType.RAVAGER));
 
     public EntityType<? extends Mob> base() {
         return BODIES.get(curseType());

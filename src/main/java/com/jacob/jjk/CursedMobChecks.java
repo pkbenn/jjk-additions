@@ -1,19 +1,7 @@
 package com.jacob.jjk;
 
 import com.jacob.jjk.config.CurseNumbers;
-import com.jacob.jjk.curse.BlackSheepEntity;
-import com.jacob.jjk.curse.BroodMotherEntity;
-import com.jacob.jjk.curse.CurseType;
-import com.jacob.jjk.curse.CursedMob;
-import com.jacob.jjk.curse.CursedSwaps;
-import com.jacob.jjk.curse.GorgerEntity;
-import com.jacob.jjk.curse.HollowVillagerEntity;
-import com.jacob.jjk.curse.MarrowArcherEntity;
-import com.jacob.jjk.curse.RotHoundEntity;
-import com.jacob.jjk.curse.Snares;
-import com.jacob.jjk.curse.UndertowEntity;
-import com.jacob.jjk.curse.WailerEntity;
-import com.jacob.jjk.curse.WatcherEntity;
+import com.jacob.jjk.curse.*;
 import com.jacob.jjk.registry.ModEffects;
 import com.jacob.jjk.sorcery.CeSense;
 import com.jacob.jjk.sorcery.Innate;
@@ -58,6 +46,12 @@ final class CursedMobChecks {
         sheep(level);
         gorger(level);
         brood(level);
+        idol(level);
+        mourner(level);
+        beast(level);
+        rewards(level);
+        surprise(level);
+        quietBiomes(level);
     }
 
     /** How many of these spawns turned into their cursed version. Nothing is left behind. */
@@ -354,6 +348,130 @@ final class CursedMobChecks {
         b.discard();
         Phase7Checks.leave(p);
         for (int x = 8; x < 17; x++) for (int z = 4; z < 13; z++) level.removeBlock(new BlockPos(x, 209, z), false);
+    }
+
+    private static void idol(ServerLevel level) {
+        ServerPlayer p = ExpansionChecks.sorcerer(level, "slammed", Innate.CURSED_SPIRIT_MANIPULATION, 4);
+        FallenIdolEntity f = Phase7Checks.curse(level, CurseType.FALLEN_IDOL, 12.5, 8.5);
+        double r = CurseNumbers.get("fallen_idol.slamBlocks");
+        face(p, f.getX() + r - 0.5, 201, f.getZ(), 0);
+        float full = p.getHealth();
+        f.use("slam", p);
+        boolean in = p.getHealth() < full;
+        p.setHealth(full);
+        p.invulnerableTime = 0;
+        face(p, f.getX() + r + 1, 201, f.getZ(), 0);
+        f.use("slam", p);
+        boolean out = p.getHealth() == full;
+        f.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        f.knockback(3, 1, 0);
+        check("a Fallen Idol's slam reaches " + r + " blocks and no further, and nothing knocks it back", in && out && f.getDeltaMovement().horizontalDistance() < 0.001,
+                "inside " + in + ", outside unhurt " + out + ", moved " + f.getDeltaMovement());
+        boolean stood = CursedSwaps.settle(level, f, new BlockPos(20, 201, 8), 6);
+        check("it finds open ground to stand on", stood && f.getY() == 201 && level.noCollision(f), "at " + f.blockPosition());
+        check("no Fallen Idol where there's no village", CursedSwaps.idol(level, new BlockPos(8, 201, 8)) == null, "");
+        f.discard();
+        Phase7Checks.leave(p);
+    }
+
+    private static void mourner(ServerLevel level) {
+        MournerEntity m = Phase7Checks.curse(level, CurseType.MOURNER, 12.5, 8.5);
+        CurseEntity near = Phase7Checks.curse(level, CurseType.TENOME, 20.5, 8.5), far = Phase7Checks.curse(level, CurseType.TENOME, 34.5, 8.5), boss = Phase7Checks.curse(level, CurseType.POX_MOTHER, 20.5, 5.5);
+        for (CurseEntity c : List.of(m, near, far, boss)) c.setHealth(c.getMaxHealth() / 2);
+        m.cry();
+        float got = near.getHealth() / near.getMaxHealth() - 0.5f;
+        check("a Mourner's cry heals the curses within 16 blocks, not itself and not a boss", Math.abs(got - CurseNumbers.get("mourner.cryHeal")) < 0.01
+                && far.getHealth() == far.getMaxHealth() / 2 && boss.getHealth() == boss.getMaxHealth() / 2 && m.getHealth() == m.getMaxHealth() / 2, "healed " + got);
+        for (CurseEntity c : List.of(m, near, far, boss)) c.discard();
+        int ghasts = swapped(level, EntityType.GHAST, MobSpawnType.NATURAL, 200);   // (nobody here is Grade 2 and this is near spawn)
+        check("ghasts stay ghasts until someone is ready for a Mourner", ghasts == 0, ghasts + " of 200");
+    }
+
+    private static void beast(ServerLevel level) {
+        CalamityBeastEntity b = Phase7Checks.curse(level, CurseType.CALAMITY_BEAST, 12.5, 8.5);
+        b.setNoAi(false);
+        var place = List.of(net.minecraft.world.level.block.Blocks.OAK_LEAVES, net.minecraft.world.level.block.Blocks.WHEAT, net.minecraft.world.level.block.Blocks.OAK_PLANKS, net.minecraft.world.level.block.Blocks.GLASS);
+        level.setBlock(new BlockPos(14, 200, 8), net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState(), 3);
+        for (int i = 0; i < 4; i++) level.setBlock(new BlockPos(i == 1 ? 14 : 13, i == 1 ? 201 : 202, i == 1 ? 8 : 6 + i), place.get(i).defaultBlockState(), 2);
+        b.trample(b.getBoundingBox().inflate(3));
+        String left = "";
+        for (int i = 0; i < 4; i++) left += level.getBlockState(new BlockPos(i == 1 ? 14 : 13, i == 1 ? 201 : 202, i == 1 ? 8 : 6 + i)).isAir() ? "-" : "x";
+        check("a Calamity Beast breaks leaves and crops, not planks, glass or the ground", left.equals("--xx") && level.getBlockState(new BlockPos(14, 200, 8)).is(net.minecraft.world.level.block.Blocks.FARMLAND), left);
+        level.removeBlock(new BlockPos(13, 202, 8), false);
+        level.removeBlock(new BlockPos(13, 202, 9), false);
+        level.setBlock(new BlockPos(14, 200, 8), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        level.getEntitiesOfClass(ItemEntity.class, b.getBoundingBox().inflate(8)).forEach(ItemEntity::discard);
+        b.discard();
+        long day = level.getDayTime();
+        level.setDayTime(14000);
+        CalamityBeastEntity night = CalamityBeastEntity.arrive(level, new BlockPos(20, 201, 8));
+        boolean second = CalamityBeastEntity.arrive(level, new BlockPos(20, 201, 8)) == null;
+        boolean stays = night != null && night.isPersistenceRequired();
+        if (night != null) {
+            night.setNoAi(true);
+            for (int i = 0; i < 21; i++) night.tick();
+            stays &= !night.isRemoved();
+            level.setDayTime(24000 + 1000);
+            for (int i = 0; i < 21; i++) night.tick();
+        }
+        check("one at a time, there all night, gone at dawn", second && stays && night.isRemoved(), "second refused " + second + ", stayed " + stays);
+        level.setDayTime(day);
+        check("it is no boss: no bar, no arena, no talisman", !CurseType.CALAMITY_BEAST.isBoss() && !BossRewards.isBoss(CurseType.CALAMITY_BEAST) && !BossArena.special(b), "");
+        BlockPos at = CalamityBeastEntity.plains(level.getServer().overworld(), level.random), spawn = level.getServer().overworld().getSharedSpawnPos();
+        double out = at == null ? 0 : Math.hypot(at.getX() - spawn.getX(), at.getZ() - spawn.getZ());
+        check("its plains are at least 1,500 blocks out", at == null || out >= CurseNumbers.get("calamity_beast.spawnBlocks"), at == null ? "no plains in this world" : (int) out + " blocks");
+    }
+
+    private static int cores(ServerPlayer p) {
+        int n = 0;
+        for (ItemStack s : p.getInventory().items) if (s.is(com.jacob.jjk.armor.CursedArmor.CORE.get())) n += s.getCount();
+        return n;
+    }
+
+    private static void rewards(ServerLevel level) {
+        List<String> open = new ArrayList<>();
+        for (CurseType t : CurseType.values()) if (t.isSpecial() != com.jacob.jjk.registry.ModEntities.type(t).is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) open.add(t.id);
+        check("every Special Grade, and nothing else of ours, is on the boss list other mods read (goop won't digest them)", open.isEmpty(), open.toString());
+        ServerPlayer p = AdditionsChecks.fake(level, "rematch");
+        CurseEntity b = Phase7Checks.curse(level, CurseType.POX_MOTHER, 20.5, 8.5);
+        BossRewards.testRewards = true;
+        BossRewards.reward(CurseType.POX_MOTHER, b, p);
+        int wild = cores(p), full = com.jacob.jjk.world.Respawns.xp(b, 100);
+        com.jacob.jjk.world.Respawns.markCalled(b);
+        for (int i = 0; i < 5; i++) BossRewards.reward(CurseType.POX_MOTHER, b, p);
+        int after = cores(p), half = com.jacob.jjk.world.Respawns.xp(b, 100);
+        BossRewards.testRewards = false;
+        check("a boss found in the world pays 2 or 3 cores, a called-back one none and half the XP", wild >= 2 && wild <= 3 && after == wild && full == 100 && half == 50,
+                "cores " + wild + " then " + after + ", XP " + full + " then " + half);
+        b.discard();
+    }
+
+    private static void surprise(ServerLevel level) {
+        ServerPlayer p = AdditionsChecks.fake(level, "surprised");
+        boolean first = Surprise.due(p);
+        Surprise.came(p);
+        boolean again = Surprise.due(p);
+        CompoundTag kept = p.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
+        long now = level.getServer().overworld().getGameTime();
+        kept.putLong("slap_last_surprise", now - 24000);
+        boolean later = Surprise.due(p);
+        kept.putLong("slap_last_surprise", now + 50);
+        check("one surprise visitor per player every 20 minutes", first && !again && later && Surprise.due(p), "first " + first + ", right after " + again + ", 20 minutes on " + later);
+    }
+
+    /** Where nothing (or next to nothing) else spawns, curses would be all there is. */
+    private static void quietBiomes(ServerLevel level) {
+        var biomes = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
+        String found = "";
+        int plains = 0;
+        for (var key : List.of(net.minecraft.world.level.biome.Biomes.MUSHROOM_FIELDS, net.minecraft.world.level.biome.Biomes.DEEP_DARK, net.minecraft.world.level.biome.Biomes.WARPED_FOREST,
+                net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY, net.minecraft.world.level.biome.Biomes.PLAINS))
+            for (var s : biomes.getOrThrow(key).getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap())
+                if (EntityType.getKey(s.type).getNamespace().equals(JJKMod.MODID)) {
+                    if (key == net.minecraft.world.level.biome.Biomes.PLAINS) plains++;
+                    else found += key.location().getPath() + ":" + EntityType.getKey(s.type).getPath() + " ";
+                }
+        check("no curses of our own in the Deep Dark, on mushroom islands, or in the warped forest and soul sand valley; plenty on the plains", found.isEmpty() && plains > 15, plains + " kinds on the plains; " + found);
     }
 
     private CursedMobChecks() {}

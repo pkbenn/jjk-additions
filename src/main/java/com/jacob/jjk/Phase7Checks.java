@@ -79,6 +79,9 @@ final class Phase7Checks {
         STATED.put(CurseType.GORGER, new int[]{124, 10, 1});
         STATED.put(CurseType.BROOD_MOTHER, new int[]{300, 18, 2});
         STATED.put(CurseType.SLEEPLESS, new int[]{280, 18, 2});
+        STATED.put(CurseType.FALLEN_IDOL, new int[]{560, 28, 3});
+        STATED.put(CurseType.MOURNER, new int[]{480, 24, 3});
+        STATED.put(CurseType.CALAMITY_BEAST, new int[]{1500, 36, 4});
     }
 
     // ---------------------------------------------------------------- a real survival player (fake ones can't be hurt or ride)
@@ -133,7 +136,7 @@ final class Phase7Checks {
             if (c.getMaxHealth() != s[0] || hp(c) != s[0] || Math.round(melee) != s[1] || e.getKey().grade != s[2]) wrong.add(e.getKey().id + " " + c.getMaxHealth() + "/" + melee);
             c.discard();
         }
-        check("all 30 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 30, "wrong: " + wrong);
+        check("all 33 new curses spawn at their stated grade, health and damage", wrong.isEmpty() && STATED.size() == 33, "wrong: " + wrong);
 
         // nothing takes more than 60% of anyone's health in a second
         var low = fake(level, "burst");
@@ -381,7 +384,7 @@ final class Phase7Checks {
             List<String> skills = new ArrayList<>();
             CurseEntity probe = (CurseEntity) ModEntities.CURSES.get(type).get().create(level);
             if (probe instanceof SkilledCurse s) skills.addAll(s.skillNames());
-            skills.removeAll(List.of("emerge", "land"));
+            skills.removeAll(List.of("emerge", "land", "cry"));
             for (String skill : skills) {
                 boolean count = type == CurseType.OKIKU;
                 boolean close = type == CurseType.TENOME || type == CurseType.NURE_ONNA || skill.equals("swallow");   // these only reach two or three blocks

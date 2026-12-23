@@ -39,7 +39,7 @@ import java.util.function.Supplier;
 
 /**
  * JJK Additions: what the Phase 7 curses share. A list of telegraphed skills picked by range and cooldown, optional
- * flight, body hitboxes for the big ones, and two promises: none of them ever breaks, places or lights a block, and
+ * flight, body hitboxes for the big ones, and two promises: none of them ever breaks, places or lights a block (but for the Calamity Beast: leaves and crops), and
  * their techniques only hurt players, whatever fights for players, and whatever they're already fighting, so nobody's
  * villagers or animals die to a stray stomp.
  */

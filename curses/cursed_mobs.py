@@ -339,6 +339,129 @@ def sleepless(part, side, f):
         f.art(1, 3, [".pp.", "WRRW", "WRRW", ".pp."], key)
 
 
+@mob("fallen_idol", ["iron_golem/iron_golem"], 128, 128, [
+    ("head", (0, 0), (8, 10, 8), (-4, -12, -5.5), (0, -7, -2), 0), ("nose", (24, 0), (2, 4, 2), (-1, -5, -7.5), (0, -7, -2), 0),
+    ("body", (0, 40), (18, 12, 11), (-9, -2, -6), (0, -7, 0), 0), ("waist", (0, 70), (9, 5, 6), (-4.5, 10, -3), (0, -7, 0), 0, 0.5),
+    ("arm:r", (60, 21), (4, 30, 6), (-13, -2.5, -3), (0, -7, 0), 0), ("arm:l", (60, 58), (4, 30, 6), (9, -2.5, -3), (0, -7, 0), 0),
+    ("leg:r", (37, 0), (6, 16, 5), (-3.5, -3, -3), (-4, 11, 0), 0), ("leg:l", (60, 0), (6, 16, 5), (-3.5, -3, -3), (5, 11, 0), 0)])
+def fallen_idol(part, side, f):
+    key = {"K": INK, "V": ((84, 34, 128), (150, 70, 220)), "v": (58, 28, 86), "B": BONE}
+    f.patches([(108, 98, 100), (88, 80, 86), (126, 112, 106)], 0.3, 4)   # weathered, and the vines on it dead
+    if side not in ("top", "bottom"):
+        f.veins({"body": 3, "arm": 3, "leg": 2}.get(part, 0), INK, 6)   # cracks
+    if part == "head" and side == "front":
+        f.art(0, 3, ["K......K",
+                     ".KK..KK.",
+                     "KVK..KVK",
+                     ".KV..VK.",
+                     "..V..V..",
+                     "..v..v..",
+                     "..v....."], key)
+    if part == "body" and side == "front":   # split open, with something lit inside
+        f.art(5, 0, ["...K....",
+                     "..KVK...",
+                     "...KVK..",
+                     "..KVVK..",
+                     ".KVVVVK.",
+                     "KVVKKVVK",
+                     ".KVVVVK.",
+                     "..KVVK..",
+                     "...KVK..",
+                     "..KVK...",
+                     "...K...."], key)
+    if part == "arm" and side not in ("top", "bottom"):   # fists black from it
+        for x in range(f.w):
+            for y in range(30 - int(f.rng.integers(5, 10)), 30):
+                f.dot(x, y, INK if f.rng.random() < 0.75 else key["v"])
+
+
+GHAST_ARMS = [(((i % 3 - i // 3 % 2 * 0.5 + 0.25) - 1) * 5, 24.6, (i // 3 - 1) * 5) for i in range(9)]
+
+
+@mob("mourner", ["ghast/ghast"], 64, 32, [("body", (0, 0), (16, 16, 16), (-8, -8, -8), (0, 17.6, 0), 0)] + [
+    (f"arm:{i}", (0, 0), (2, 11, 2), (-1, 0, -1), p, 0.4) for i, p in enumerate(GHAST_ARMS)])
+def mourner(part, side, f):
+    key = {"K": INK, "g": (58, 50, 72), "V": ((60, 30, 96), (110, 60, 170)), "T": ((44, 26, 70), (56, 34, 90))}
+    if part == "arm":   # (shares its bit of the sheet with nothing: the body starts right of it)
+        if side not in ("top", "bottom"):
+            for y in range(5, 11):
+                f.dot(0, y, INK if y > 7 else key["g"])
+                f.dot(1, y, INK if y > 6 else key["g"])
+        return
+    f.patches([(178, 172, 190), (160, 152, 176)], 0.22, 4)
+    if side == "front":   # what a ghast looks like it's crying, it's crying: down past the mouth, which stays the game's own
+        f.art(2, 6, [".KKK...KKK..",
+                     ".TKT...TKT..",
+                     ".T.V...V.T..",
+                     ".T.T...T.T..",
+                     ".K.T...T.K..",
+                     "...T...T....",
+                     "...K...K....",
+                     "...K...K....",
+                     ".......K...."], key)
+    if side in ("left", "right", "back"):
+        f.veins(3, key["g"], 6)
+        f.art(3, 4, ["K..K", "gKKg", ".gg."], key)
+        f.art(9, 9, ["K..K", "gKKg", ".gg."], key)
+    if side == "top":   # a veil
+        for y in range(16):
+            for x in range(16):
+                if y < 13 and (x + y) % 2 == 0 or y < 9:
+                    f.dot(x, y, INK if f.rng.random() < 0.7 else key["g"])
+    if side in ("left", "right", "back"):
+        for x in range(16):
+            for y in range(int(f.rng.integers(1, 4))):
+                f.dot(x, y, INK)
+
+
+@mob("calamity_beast", ["illager/ravager"], 128, 128, [
+    ("neck", (68, 73), (10, 10, 18), (-5, -1, -18), (0, -7, 5.5), 0), ("head", (0, 0), (16, 20, 16), (-8, -20, -14), (0, 9, -11.5), 0),
+    ("nose", (0, 0), (4, 8, 4), (-2, -6, -18), (0, 9, -11.5), 0), ("horn:r", (74, 55), (2, 14, 4), (-10, -28, -10), (0, 9, -11.5), 0),
+    ("horn:l", (74, 55), (2, 14, 4), (8, -28, -10), (0, 9, -11.5), 0), ("mouth", (0, 36), (16, 3, 16), (-8, -2, -14), (0, 9, -11.5), 0),
+    ("body", (0, 55), (14, 16, 20), (-7, -10, -7), (0, 1, 2), 1.5708), ("rump", (0, 91), (12, 13, 18), (-6, 6, -7), (0, 1, 2), 1.5708)] + [
+    (f"hind:{i}", (96, 0), (8, 37, 8), (-4, 0, -4), p, 0) for i, p in enumerate([(-8, -13, 18), (8, -13, 18)])] + [
+    (f"fore:{i}", (64, 0), (8, 37, 8), (-4, 0, -4), p, 0) for i, p in enumerate([(-8, -13, -5), (8, -13, -5)])])
+def calamity_beast(part, side, f):
+    key = {"K": INK, "R": ((150, 20, 36), (220, 40, 50)), "r": ((104, 16, 30), (90, 14, 24)), "B": BONE, "b": SHADE}
+    if part == "nose":
+        return
+    f.patches([(44, 30, 36), (60, 34, 40), (32, 24, 30)], 0.25, 4)
+    if part == "head" and side == "front":   # a ravager's own eyes, burning, and two more pairs
+        f.art(0, 8, ["................",
+                     ".KRK........KRK.",
+                     "..KK........KK..",
+                     "................",
+                     ".KKKK......KKKK.",
+                     ".KRRRK....KRRRK.",
+                     "..KKK......KKK..",
+                     "..r..........r..",
+                     ".r............r.",
+                     "BKBKB......BKBKB",
+                     "bKbKb......bKbKb"], key)
+    if part == "head" and side in ("left", "right"):
+        f.art(3, 6, ["..KKK...", ".KRRRK..", "..KKK...", "...r....", "..r.....", "..r.r...", "....r..."], key)
+    if part == "horn" and side not in ("top", "bottom"):
+        for y in range(5):
+            for x in range(f.w):
+                f.dot(x, y, INK if y < 3 or (x + y) % 2 else key["r"][0])
+    if part in ("body", "rump") and side not in ("top", "bottom"):   # the hide has split over whatever is under it
+        for x0 in range(2, f.w - 3, 7):
+            y = int(f.rng.integers(1, 4))
+            x = x0
+            while y < f.h - 2:
+                f.dot(x - 1, y, INK)
+                f.dot(x, y, *key["R" if f.rng.random() < 0.6 else "r"])
+                f.dot(x + 1, y, INK)
+                y += 1
+                x += int(f.rng.choice([-1, 0, 0, 1]))
+    if part in ("hind", "fore") and side not in ("top", "bottom"):
+        f.veins(2, key["r"][0], 7)
+        for x in range(8):
+            for y in range(37 - int(f.rng.integers(3, 8)), 37):
+                f.dot(x, y, INK)
+        f.art(0, 35, ["B.BB.BB.", "B.BB.BB."], key)
+
+
 # ------------------------------------------------------------------------------------------------ pictures of them
 
 def rot(p, turn):
@@ -354,7 +477,8 @@ def rot(p, turn):
     return np.stack([x, y, z], -1)
 
 
-LOOK = {"watcher": (52, 2), "brood_mother": (46, 15), "sleepless": (48, 0), "gorger": (18, 20), "black_sheep": (38, 12)}   # (how much fits in the picture, and its middle)
+LOOK = {"watcher": (52, 2), "brood_mother": (46, 15), "sleepless": (48, 0), "gorger": (18, 20), "black_sheep": (38, 12),
+        "fallen_idol": (50, 4), "mourner": (38, 20), "calamity_beast": (62, 4)}   # (how much fits in the picture, and its middle)
 
 
 def view(name, yaw, cursed=True, size=420, tilt=0.18, over=None):

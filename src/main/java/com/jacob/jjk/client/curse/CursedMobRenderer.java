@@ -2,10 +2,13 @@ package com.jacob.jjk.client.curse;
 
 import com.jacob.jjk.JJKMod;
 import com.jacob.jjk.curse.BroodMotherEntity;
+import com.jacob.jjk.curse.CalamityBeastEntity;
 import com.jacob.jjk.curse.CurseType;
 import com.jacob.jjk.curse.CursedMob;
+import com.jacob.jjk.curse.FallenIdolEntity;
 import com.jacob.jjk.curse.GorgerEntity;
 import com.jacob.jjk.curse.HollowVillagerEntity;
+import com.jacob.jjk.curse.MournerEntity;
 import com.jacob.jjk.curse.WailerEntity;
 import com.jacob.jjk.curse.WatcherEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -28,9 +31,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.Ravager;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.npc.Villager;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -92,6 +98,23 @@ public class CursedMobRenderer<T extends CursedMob> extends EntityRenderer<T> {
                 return !w.concealed();
             }
         };
+        if (e instanceof FallenIdolEntity f) return new IronGolem(EntityType.IRON_GOLEM, e.level()) {
+            @Override
+            public int getAttackAnimationTick() {
+                return f.swing();
+            }
+        };
+        if (e instanceof CalamityBeastEntity b) return new Ravager(EntityType.RAVAGER, e.level()) {
+            @Override
+            public int getAttackTick() {
+                return b.biteTick();
+            }
+
+            @Override
+            public int getRoarTick() {
+                return b.roarTick();
+            }
+        };
         return e.base().create(e.level());
     }
 
@@ -127,6 +150,7 @@ public class CursedMobRenderer<T extends CursedMob> extends EntityRenderer<T> {
         for (EquipmentSlot slot : EquipmentSlot.values()) s.setItemSlot(slot, e.getItemBySlot(slot));
         if (s instanceof Mob m) m.setAggressive(e.isAggressive());
         if (s instanceof Wolf w) w.setRemainingPersistentAngerTime(e.concealed() ? 0 : 1);   // (an angry wolf's face and tail)
+        if (s instanceof Ghast g && e instanceof MournerEntity m) g.setCharging(m.crying());   // (its other face)
         if (s instanceof Villager v && e instanceof HollowVillagerEntity h) v.setVillagerData(h.look());
         if (e.tickCount - s.tickCount > 20 || e.tickCount < s.tickCount) s.tickCount = e.tickCount - 1;
         while (s.tickCount < e.tickCount) {

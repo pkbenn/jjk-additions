@@ -175,7 +175,7 @@ public final class Respawns {
         if (!t.box.contains(at)) at = p.position();
         Entity e = CurseSealBlockEntity.spawn(sl, t.type, at);
         if (e == null || sl.getEntity(e.getUUID()) == null) return name + " didn't answer (it couldn't be placed here). Nothing was used up.";
-        e.getPersistentData().putBoolean(CALLED_BACK, true);
+        markCalled(e);
         if (e instanceof CurseEntity c) {
             if (com.jacob.jjk.curse.WildBosses.home(t.type) != null) BossArena.setLeash(c, c.position());
             else BossArena.setArena(c, t.box, c.position());
@@ -223,9 +223,14 @@ public final class Respawns {
         e.getPersistentData().putBoolean(LURED, true);
     }
 
-    /** Kill XP for a curse: half for a lured one. */
+    /** Players brought it here themselves: half XP, no cores, modest loot. */
+    public static void markCalled(Entity boss) {
+        boss.getPersistentData().putBoolean(CALLED_BACK, true);
+    }
+
+    /** Kill XP for a curse: half for one that was lured or called back. */
     public static int xp(Entity curse, int xp) {
-        return curse.getPersistentData().getBoolean(LURED) ? (int) Math.round(xp * ServerConfig.get(ServerConfig.LURE_XP_MULT, 0.5)) : xp;
+        return curse.getPersistentData().getBoolean(LURED) || calledBack(curse) ? (int) Math.round(xp * ServerConfig.get(ServerConfig.LURE_XP_MULT, 0.5)) : xp;
     }
 
     /** Whether a dead Finger Bearer drops its finger: always for one out of its own seal, rarely for one called back. */

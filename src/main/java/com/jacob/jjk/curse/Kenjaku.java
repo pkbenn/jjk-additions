@@ -130,10 +130,10 @@ public final class Kenjaku {
         int every = (int) Math.max(20, Math.round(ServerConfig.get(ServerConfig.KENJAKU_TAKEOVER_MINUTES, 10) * 1200));
         ServerLevel ow = server.overworld();
         boolean night = night(ow);
-        if (night && !wasNight) hunt(ow, ow.players(), ow.random, ServerConfig.get(ServerConfig.KENJAKU_HUNT_CHANCE, 0.005));
+        if (night && !wasNight) hunt(ow, Surprise.due(ow.players()), ow.random, ServerConfig.get(ServerConfig.KENJAKU_HUNT_CHANCE, 0.005));
         wasNight = night;
         if (server.getTickCount() % every != 0) return;
-        for (ServerLevel sl : server.getAllLevels()) takeover(sl, sl.players(), sl.random, ServerConfig.get(ServerConfig.KENJAKU_TAKEOVER_CHANCE, 0.02));
+        for (ServerLevel sl : server.getAllLevels()) takeover(sl, Surprise.due(sl.players()), sl.random, ServerConfig.get(ServerConfig.KENJAKU_TAKEOVER_CHANCE, 0.02));
     }
 
     static boolean wasNight = true;   // (no hunt on the server's first tick, even at night)
@@ -160,6 +160,7 @@ public final class Kenjaku {
             sl.addFreshEntity(k);
             if (sl.getEntity(k.getUUID()) != k) return null;
             k.reveal(p);
+            Surprise.came(p);
             for (ServerPlayer o : sl.getEntitiesOfClass(ServerPlayer.class, k.getBoundingBox().inflate(64)))
                 o.sendSystemMessage(net.minecraft.network.chat.Component.literal("<Kenjaku> " + p.getGameProfile().getName()
                         + ". I've been watching you grow. Let's see what that body can do.").withStyle(net.minecraft.ChatFormatting.DARK_RED));
@@ -183,7 +184,9 @@ public final class Kenjaku {
             k.setPersistenceRequired();
             BossArena.setArena(k, box, at);   // the site is his now
             sl.addFreshEntity(k);
-            return sl.getEntity(k.getUUID()) == k ? k : null;
+            if (sl.getEntity(k.getUUID()) != k) return null;
+            Surprise.came(p);
+            return k;
         }
         return null;
     }

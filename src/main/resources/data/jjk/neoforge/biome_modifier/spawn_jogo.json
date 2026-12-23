@@ -1,6 +1,18 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "#jjk:jogo_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#jjk:jogo_spawns",
+      {
+        "type": "neoforge:not",
+        "value": [
+          "minecraft:warped_forest",
+          "minecraft:soul_sand_valley"
+        ]
+      }
+    ]
+  },
   "spawners": {
     "type": "jjk:jogo",
     "weight": 1,

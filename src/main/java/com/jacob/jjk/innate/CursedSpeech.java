@@ -99,7 +99,7 @@ public final class CursedSpeech {
     static float backlash(ServerPlayer p, SorcererData d, LivingEntity t) {
         float m = Math.max(1f, Math.min(3f, t.getMaxHealth() / Math.max(1f, p.getMaxHealth())));
         if (t instanceof CurseEntity c && c.curseType().isSpecial()) m += 1f;
-        if (t instanceof com.jacob.jjk.shadows.MahoragaEntity || t.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) m += 1f;
+        else if (t instanceof com.jacob.jjk.shadows.MahoragaEntity || t.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) m += 1f;
         if (t instanceof ServerPlayer tp) m += Math.max(0, Sorcery.data(tp).grade() - d.grade()) * 0.5f;
         return m;
     }

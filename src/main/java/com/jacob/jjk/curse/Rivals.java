@@ -20,7 +20,7 @@ public final class Rivals {
     public static void onServerTick(ServerTickEvent.Post event) {
         if (event.getServer().getTickCount() % 1200 != 0) return;
         for (ServerPlayer p : event.getServer().getPlayerList().getPlayers())
-            if (Kenjaku.atRisk(p) && p.getRandom().nextDouble() < CurseNumbers.get("rival.chancePerMinute")) come(p);
+            if (Kenjaku.atRisk(p) && Surprise.due(p) && p.getRandom().nextDouble() < CurseNumbers.get("rival.chancePerMinute")) come(p);
     }
 
     /** Out in the open in the Overworld (under a tree counts, a cave or a house doesn't). */
@@ -38,6 +38,7 @@ public final class Rivals {
         }
         r.setPersistenceRequired();
         r.greet(p);
+        Surprise.came(p);
         return r;
     }
 

@@ -67,9 +67,9 @@ public class OvertimeSalarymanEntity extends SkilledCurse {
     static void haunt(ServerLevel sl) {
         if (!Kenjaku.night(sl)) return;
         for (ServerPlayer p : sl.players())
-            if (Kenjaku.atRisk(p) && inTower(sl, p) && com.jacob.jjk.registry.ModEntities.gradeAllows(CurseType.OVERTIME_SALARYMAN, Sorcery.data(p).grade())
+            if (Kenjaku.atRisk(p) && Surprise.due(p) && inTower(sl, p) && com.jacob.jjk.registry.ModEntities.gradeAllows(CurseType.OVERTIME_SALARYMAN, Sorcery.data(p).grade())
                     && sl.random.nextDouble() < CurseNumbers.get("overtime_salaryman.towerChance")
                     && sl.getEntitiesOfClass(OvertimeSalarymanEntity.class, p.getBoundingBox().inflate(48)).isEmpty())
-                WildBosses.appear(sl, p, CurseType.OVERTIME_SALARYMAN, 8);
+                if (WildBosses.appear(sl, p, CurseType.OVERTIME_SALARYMAN, 8) != null) Surprise.came(p);
     }
 }

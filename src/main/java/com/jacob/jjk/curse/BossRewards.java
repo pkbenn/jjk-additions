@@ -167,21 +167,22 @@ public final class BossRewards {
         if (boon == null) return;
         if (boss.level() instanceof ServerLevel bl) com.jacob.jjk.cine.Cinematics.impact(bl, boss.position().add(0, boss.getBbHeight() / 2, 0), 1f);   // the killing blow
         if (com.jacob.jjk.SelfTest.ENABLED && !testRewards) return;
-        for (ServerPlayer p : fighters(boss, killer)) give(p, type, boon);
+        for (ServerPlayer p : fighters(boss, killer)) give(p, type, boon, com.jacob.jjk.world.Respawns.calledBack(boss));
     }
 
-    static void give(ServerPlayer p, CurseType type, Boon boon) {
+    /** A rematch never pays back the Calamity Core it cost, and past the first kill it pays less than one found in the world. */
+    static void give(ServerPlayer p, CurseType type, Boon boon, boolean rematch) {
         SorcererData d = Sorcery.data(p);
         RandomSource r = p.getRandom();
         boolean first = d.bossesBeaten.add(type.id);
         List<ItemStack> loot = new ArrayList<>();
-        loot.add(new ItemStack(CursedArmor.CORE.get(), 2 + r.nextInt(2)));
-        if (first || r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.toolChance")) {
+        if (!rematch) loot.add(new ItemStack(CursedArmor.CORE.get(), 2 + r.nextInt(2)));
+        if (first || r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get(rematch ? "bossLoot.rematchToolChance" : "bossLoot.toolChance")) {
             loot.add(gradedRelic(r));
         }
         if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_KILL_RATE, 0.1))   // (those two drop fingers of their own)
             loot.add(new ItemStack(ModItems.SUKUNA_FINGER.get()));
-        if (r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rareChance")) loot.add(rare("bossRare", r));
+        if (r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get(rematch && !first ? "bossLoot.rematchRareChance" : "bossLoot.rareChance")) loot.add(rare("bossRare", r));
         if (r.nextDouble() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rebirthSealChance")) loot.add(new ItemStack(ModItems.REBIRTH_SEAL.get()));
         if (type == CurseType.KENJAKU) loot.add(KenjakusChoice.forPlayer(p));   // JJK Additions: a new three every kill
         if (first) {

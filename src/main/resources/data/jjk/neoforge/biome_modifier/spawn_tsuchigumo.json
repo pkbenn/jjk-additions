@@ -1,6 +1,15 @@
 {
   "type": "neoforge:add_spawns",
-  "biomes": "#jjk:dark_places",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#jjk:dark_places",
+      {
+        "type": "neoforge:not",
+        "value": "#neoforge:no_default_monsters"
+      }
+    ]
+  },
   "spawners": {
     "type": "jjk:tsuchigumo",
     "weight": 4,

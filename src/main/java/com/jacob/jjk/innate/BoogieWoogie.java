@@ -43,7 +43,7 @@ public final class BoogieWoogie {
 
     /** What can be swapped: living things (not bosses), dropped items, projectiles in flight. */
     public static boolean swappable(Entity e) {
-        if (e instanceof LivingEntity le) return !le.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES);
+        if (e instanceof LivingEntity le) return e instanceof com.jacob.jjk.curse.CurseEntity || !le.getType().is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES);
         return e instanceof ItemEntity || e instanceof Projectile;
     }
 

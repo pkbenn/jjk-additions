@@ -75,7 +75,9 @@ public class HasshakuSamaEntity extends SkilledCurse {
             return null;
         }
         d.putInt(MARK, left - 1);
-        return WildBosses.appear(sl, p, CurseType.HASSHAKU_SAMA, 18) instanceof HasshakuSamaEntity h ? h : null;
+        if (!(WildBosses.appear(sl, p, CurseType.HASSHAKU_SAMA, 18) instanceof HasshakuSamaEntity h)) return null;
+        Surprise.came(p);
+        return h;
     }
 
     @Override

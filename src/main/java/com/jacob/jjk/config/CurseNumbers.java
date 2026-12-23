@@ -22,6 +22,7 @@ public final class CurseNumbers {
         add("wild.dimensionRollMinutes", 10, "Minutes between the rolls for Grade 1+ players in the Nether and the End.");
         add("wild.dimensionChance", 0.1, "Chance per roll, per player, that one of that dimension's own Special Grades appears nearby.");
         add("wild.minGrade", 3, "Lowest grade they come for: 3 = Grade 1, 4 = Special Grade.");
+        add("wild.surpriseMinutes", 20, "Minutes a player is left alone after something came looking for them: roaming bosses, Kenjaku, Hasshaku-sama, the Salaryman, rivals, and the other SLAP mods' scouts and incidents. 0 = no limit.");
         add("wild.leaveMinutes", 5, "A night visitor leaves after sunrise once it has gone this many real minutes without a fight.");
         add("traps.beats", 3, "Quick-time beats to escape any hold (coffin, coils, jaws, claws...). Alone is always enough.");
         add("traps.beatTicks", 14, "Ticks between beats.");
@@ -78,6 +79,8 @@ public final class CurseNumbers {
         add("golems.truce", 1, "1 = iron golems and wild curses ignore each other completely. 0 = they fight as before.");
         add("bossLoot.toolChance", 1, "Chance that each fighter gets a cursed tool from a Special Grade boss, every kill.");
         add("bossLoot.rareChance", 1, "Chance that each fighter gets one item from bossRare from a Special Grade boss, every kill.");
+        add("bossLoot.rematchToolChance", 0.5, "The same for a boss that was called back with a talisman, once you've beaten that boss before. (A called-back one never drops Calamity Cores.)");
+        add("bossLoot.rematchRareChance", 0.5, "And the same for the item from bossRare.");
         add("bossLoot.lowerToolChance", 0.25, "The strongest curse of a site without a Special Grade: each fighter's chance of a cursed tool.");
         add("bossLoot.lowerRareChance", 0.25, "And of an item from bossRare.");
         add("bossLoot.rebirthSealChance", 0.008, "A separate roll for the Unbound Rebirth Seal, per fighter per Special Grade boss. Never guaranteed. (A boss's finger is 0.01.)");
@@ -269,6 +272,29 @@ public final class CurseNumbers {
         add("sleepless.liftBlocks", 15, "How high it carries you.");
         add("sleepless.carrySeconds", 5, "Seconds until it drops you. Break its grip first and you float down.");
         add("sleepless.grabCooldown", 12, "Seconds between grabs.");
+        add("fallen_idol.chance", 1, "Chance that an abandoned village is generated with one (never more than one).");
+        add("fallen_idol.slamBlocks", 5, "How far its ground slam reaches.");
+        add("fallen_idol.slamDamage", 12, "The slam.");
+        add("fallen_idol.slamCooldown", 8, "Seconds between slams.");
+        add("mourner.cryBlocks", 16, "Its cry heals the curses this close. Never itself, never a boss.");
+        add("mourner.cryHeal", 0.15, "Share of their full health they get back.");
+        add("mourner.cryCooldown", 15, "Seconds between cries.");
+        add("mourner.wispCount", 3, "Wisps it lets go at once.");
+        add("mourner.wispDamage", 4, "Each wisp.");
+        add("mourner.wispSpeed", 0.25, "Blocks a tick. A sprinting player does 0.28.");
+        add("mourner.wispSeconds", 8, "How long a wisp follows you.");
+        add("mourner.wispCooldown", 6, "Seconds between volleys.");
+        add("calamity_beast.nightChance", 0.03, "Chance each night that one gets loose.");
+        add("calamity_beast.spawnBlocks", 1500, "At least this far from world spawn, on plains.");
+        add("calamity_beast.chargeBlocks", 20, "How far it charges.");
+        add("calamity_beast.chargeSpeed", 0.8, "Blocks a tick.");
+        add("calamity_beast.chargeDamage", 14, "Getting run over.");
+        add("calamity_beast.chargeCooldown", 7, "Seconds between charges.");
+        add("calamity_beast.roarBlocks", 7, "How far its roar throws people.");
+        add("calamity_beast.roarPush", 1.6, "How hard.");
+        add("calamity_beast.roarDamage", 4, "The roar.");
+        add("calamity_beast.roarCooldown", 12, "Seconds between roars.");
+        add("calamity_beast.tramples", 1, "1 = it breaks leaves and crops in its way (never with mobGriefing off). 0 = it breaks nothing.");
     }
 
     private static void add(String key, double def, String comment) {
