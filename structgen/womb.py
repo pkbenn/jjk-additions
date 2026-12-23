@@ -159,13 +159,13 @@ def build(seed=23):
     # ------------------------------------------------------------------ alcoves in the walls: caches and cocoons
     for k in range(5):
         a = k * math.tau / 5 + 0.6
-        for depth in range(0, 6):
+        for depth in range(-12, 6):   # from well inside: at floor height the chamber is much narrower than RH, and the alcoves were sealed in rock
             x, z = C + math.cos(a) * (RH - 2 + depth), C + math.sin(a) * (RH - 2 + depth)
+            open_above = S.get(round(x), FLOOR + 4, round(z)) == 'air'
             for y in range(FLOOR + 1, FLOOR + 4):
                 S.air(x, y, z)
-            S.set(x, FLOOR, z, 'soul_soil')
-            for y in (FLOOR + 4,):
-                S.set(x, y, z, flesh(S))
+            if S.get(round(x), FLOOR, round(z)) in (None, 'air') or depth >= 0: S.set(x, FLOOR, z, 'soul_soil')
+            if not open_above: S.set(x, FLOOR + 4, z, flesh(S))
         x, z = round(C + math.cos(a) * (RH + 3)), round(C + math.sin(a) * (RH + 3))
         facing = max([('east', math.cos(a + math.pi)), ('west', -math.cos(a + math.pi)), ('south', math.sin(a + math.pi)), ('north', -math.sin(a + math.pi))], key=lambda t: t[1])[0]
         if k in (0, 3):

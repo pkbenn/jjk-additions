@@ -175,6 +175,8 @@ public final class ServerEvents {
         if (killer instanceof CurseEntity c && c.isServant()) killer = c.master();   // and an absorbed curse's kill is its master's
         if (victim instanceof CurseEntity vc && vc.isServant()) return;   // someone's released curse: no XP, no drops
         if (victim instanceof com.jacob.jjk.curse.GorgerEntity g && !g.whole()) return;   // JJK Additions: a Gorger counts once, not once a piece
+        // Middle Management marks a death on its goop blocks (same tick, at HIGHEST): all of it turns to goop, so no XP and no boss rewards.
+        if (victim.getPersistentData().contains("middlemanagement_goop_death") && victim.getPersistentData().getLong("middlemanagement_goop_death") == victim.level().getGameTime()) return;
         boolean stored = com.jacob.jjk.curse.Kenjaku.stored(victim);   // JJK Additions: Kenjaku's stored copies drop nothing of their own
         boolean boss = !stored && victim instanceof CurseEntity bc && com.jacob.jjk.curse.BossRewards.isBoss(bc.curseType());
         if (boss)   // everyone who fought it gets their own reward, however it died

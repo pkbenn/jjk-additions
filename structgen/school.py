@@ -200,10 +200,8 @@ def build(seed=11):
     for f in FLOORS:   # the central stair hall
         for i in range(4):
             for x in STAIR_X:
-                S.set(x, f + 1 + i, 30 + i, stairs('polished_andesite', 'south'))
-                for y in range(f + 1, f + 1 + i):
-                    S.set(x, y, 30 + i, 'polished_andesite')
-        for z in range(30, 34):
+                S.set(x, f + 1 + i, 30 + i, stairs('polished_andesite', 'south'))   # open underneath: a solid underside walled off the flight below
+        for z in range(30, 33):   # (not 33: that is the top step)
             for x in STAIR_X:
                 S.air(x, f + 4, z)
             S.set(36, f + 5, z, 'iron_bars')
