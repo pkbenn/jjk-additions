@@ -43,6 +43,8 @@ public class CurseSealBlockEntity extends BlockEntity {
     boolean woken;
     final List<UUID> held = new ArrayList<>();
     int idle;
+    /** JJK Additions: an encounter's progress, or null for the older kinds of site. */
+    Encounter encounter;
 
     public CurseSealBlockEntity(BlockPos pos, BlockState state) {
         super(ModWorld.CURSE_SEAL.get(), pos, state);
@@ -51,6 +53,7 @@ public class CurseSealBlockEntity extends BlockEntity {
     public void setup(SiteKind kind, int variant) {
         this.kind = kind;
         this.variant = variant;
+        encounter = kind.encounter() ? new Encounter() : null;
         setChanged();
     }
 
@@ -64,6 +67,10 @@ public class CurseSealBlockEntity extends BlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, CurseSealBlockEntity be) {
         if (!(level instanceof ServerLevel sl) || ++be.idle % 20 != 0) return;
+        if (be.encounter != null) {
+            be.encounter.tick(sl, be, sl.players());
+            return;
+        }
         if (!be.woken) {
             if (sl.random.nextInt(3) == 0)
                 sl.sendParticles(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 1, 0.2, 0.3, 0.2, 0.01);
@@ -146,6 +153,9 @@ public class CurseSealBlockEntity extends BlockEntity {
             }
             case CHAPEL -> out.add(CurseType.RIKA);   // she needs no company
             case GATE -> out.add(CurseType.KENJAKU);   // JJK Additions: he keeps his own company (stored)
+            case COCOON -> out.add(CurseType.FRAMEBOUND_HEIR);
+            case PAVILION -> out.add(CurseType.QUICKSILVER_ALCHEMIST);
+            default -> {}   // (encounters: see Encounter)
         }
         return out;
     }
@@ -157,8 +167,8 @@ public class CurseSealBlockEntity extends BlockEntity {
         CurseEntity head = null;   // JJK Additions: with no Special Grade here, the strongest one pays like a lesser boss
         for (int i = 0; i < roster.size(); i++) {
             CurseType t = roster.get(i);
-            boolean boss = i == 0 && (kind == SiteKind.WOMB || kind == SiteKind.SANCTUM || kind == SiteKind.CHAPEL || kind == SiteKind.GATE);
-            double a = i * Math.PI * 2 / roster.size() + sl.random.nextDouble() * 0.5, rad = kind == SiteKind.CHAPEL || kind == SiteKind.GATE ? 0 : boss ? 2.5 : 4 + sl.random.nextDouble() * 2;
+            boolean boss = i == 0 && t.isSpecial();
+            double a = i * Math.PI * 2 / roster.size() + sl.random.nextDouble() * 0.5, rad = roster.size() == 1 ? 0 : boss ? 2.5 : 4 + sl.random.nextDouble() * 2;
             Vec3 at = c.add(Math.cos(a) * rad, 0, Math.sin(a) * rad);
             Entity e = spawn(sl, t, at);
             if (e != null) held.add(e.getUUID());
@@ -177,9 +187,12 @@ public class CurseSealBlockEntity extends BlockEntity {
             case SANCTUM -> "A Special Grade curse breaks its seal";
             case CHAPEL -> "The ring's seal shatters - the Queen of Curses wakes";
             case GATE -> "The seal was already broken. Someone is here, reading";
+            case COCOON -> "The cocoon splits. What steps out moves one frame at a time";
+            case PAVILION -> "The mercury in the basin stands up and looks at you";
+            default -> "";
         };
         for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, new AABB(worldPosition).inflate(40), p -> true))
-            Sorcery.title(p, Component.literal(kind == SiteKind.SANCTUM || kind == SiteKind.WOMB || kind == SiteKind.CHAPEL ? "SEAL BROKEN" : "").withStyle(ChatFormatting.DARK_RED),
+            Sorcery.title(p, Component.literal(kind != SiteKind.SHRINE && kind != SiteKind.SCHOOL && kind != SiteKind.GATE ? "SEAL BROKEN" : "").withStyle(ChatFormatting.DARK_RED),
                     Component.literal(what).withStyle(ChatFormatting.GRAY));
         setChanged();
     }
@@ -231,7 +244,12 @@ public class CurseSealBlockEntity extends BlockEntity {
         sl.playSound(null, c.x, c.y, c.z, ModSounds.OFFERING.get(), SoundSource.BLOCKS, 2f, 1f);
         sl.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 0.3, c.z, 40, 0.3, 0.6, 0.3, 0.08);
         sl.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, c.x, c.y + 0.5, c.z, 30, 0.4, 0.5, 0.4, 0.2);
-        int xp = clearXp(kind);
+        credit(sl, clearXp(kind), "The site is exorcised - its offering is revealed");
+    }
+
+    /** Pays everyone who helped clear it. */
+    void credit(ServerLevel sl, int xp, String message) {
+        BlockPos p = worldPosition;
         // XP goes to whoever exorcised at least one of its curses with jujutsu. If none of the kills are known (the
         // server restarted part-way), everyone who saw it through shares the credit.
         java.util.Set<UUID> earned = new java.util.HashSet<>();
@@ -247,7 +265,7 @@ public class CurseSealBlockEntity extends BlockEntity {
                 Sorcery.addXp(pl, Sorcery.data(pl), xp);
                 Sorcery.sync(pl);
             }
-            Sorcery.bar(pl, "The site is exorcised - its offering is revealed" + (pays ? "  +" + xp + " XP" : ""), ChatFormatting.GOLD);
+            Sorcery.bar(pl, message + (pays && xp > 0 ? "  +" + xp + " XP" : ""), ChatFormatting.GOLD);
         }
     }
 
@@ -260,6 +278,10 @@ public class CurseSealBlockEntity extends BlockEntity {
             case SANCTUM -> 250;
             case CHAPEL -> 400;
             case GATE -> 300;
+            case COCOON, PAVILION -> 280;
+            case PIT, PLATFORM, PARADE -> 90;
+            case DETENTION, COLONY -> 80;
+            case WAREHOUSE -> 120;
         };
     }
 
@@ -272,6 +294,7 @@ public class CurseSealBlockEntity extends BlockEntity {
         ListTag l = new ListTag();
         for (UUID id : held) l.add(NbtUtils.createUUID(id));
         tag.put("held", l);
+        if (encounter != null) tag.put("encounter", encounter.save());
     }
 
     @Override
@@ -282,6 +305,7 @@ public class CurseSealBlockEntity extends BlockEntity {
         woken = tag.getBoolean("woken");
         held.clear();
         for (Tag t : tag.getList("held", Tag.TAG_INT_ARRAY)) held.add(NbtUtils.loadUUID(t));
+        encounter = kind.encounter() ? Encounter.load(tag.getCompound("encounter")) : null;
     }
 
     /** Test hook. */

@@ -241,7 +241,7 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
         if (!level().isClientSide) {
             Entity by = source.getEntity();
             if (friendlyTo(by)) return false;   // a master's own blows (and their other servants') pass through
-            if (!isCursedEnergy(source)) amount *= MUNDANE_DAMAGE;
+            if (!isCursedEnergy(source)) amount *= mundane();
             else lastPlayerHit = level().getGameTime();
             // curses ignore damage from other curses by default; a servant is fair game, so fight back
             if (by instanceof CurseEntity c && c.isServant() && !friendlyTo(c) && isAlive()) setTarget(c);
@@ -249,6 +249,20 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
         boolean hurt = super.hurt(source, amount);
         if (hurt && !level().isClientSide && isAlive()) flinch(amount);
         return hurt;
+    }
+
+    /** JJK Additions: what a hit with no cursed energy in it is worth. */
+    protected float mundane() {
+        return MUNDANE_DAMAGE;
+    }
+
+    /** JJK Additions: sorcerer XP for beating it, and the grade it counts as. */
+    public int killXp() {
+        return curseType().xp;
+    }
+
+    public int grade() {
+        return curseType().grade;
     }
 
     private long lastFlinch = -100;

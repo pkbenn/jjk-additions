@@ -1,0 +1,9 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "platform",
+  "place": "nether",
+  "biomes": "minecraft:soul_sand_valley",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

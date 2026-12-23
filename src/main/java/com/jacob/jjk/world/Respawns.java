@@ -70,6 +70,9 @@ public final class Respawns {
             case RIKA -> "the Ruined Chapel";
             case KENJAKU -> "the Sealed Gate";
             case SUKUNA -> "Sukuna's Altar (craft one and place it anywhere)";
+            case FRAMEBOUND_HEIR -> "the Hatching Cocoon (crimson forest)";
+            case QUICKSILVER_ALCHEMIST -> "the Floating Pavilion (outer End islands)";
+            case CANNONEER -> "the Overworld (anywhere with room for him)";
             case POX_MOTHER, GASHADOKURO -> "the Nether (anywhere with room for it)";
             case NINE_TAILED_COURTESAN, QUAKE_CATFISH -> "the End (anywhere with room for it)";
             default -> "the " + t.displayName + "'s sanctum";
@@ -101,6 +104,8 @@ public final class Respawns {
             case WOMB -> CurseType.FINGER_BEARER;
             case CHAPEL -> CurseType.RIKA;
             case GATE -> CurseType.KENJAKU;
+            case COCOON -> CurseType.FRAMEBOUND_HEIR;
+            case PAVILION -> CurseType.QUICKSILVER_ALCHEMIST;
             case SANCTUM -> switch (variant) {
                 case 0 -> CurseType.CINDER_DISASTER;
                 case 1 -> CurseType.GROVE_DISASTER;
@@ -134,14 +139,20 @@ public final class Respawns {
     }
 
     static boolean sealHolds(ServerLevel sl, AABB box) {
+        CurseSealBlockEntity s = seal(sl, box);
+        return s != null && !s.woken();
+    }
+
+    /** The seal (or ward) standing in this box, or null. */
+    static CurseSealBlockEntity seal(ServerLevel sl, AABB box) {
         for (int cx = (int) Math.floor(box.minX) >> 4; cx <= (int) Math.floor(box.maxX) >> 4; cx++)
             for (int cz = (int) Math.floor(box.minZ) >> 4; cz <= (int) Math.floor(box.maxZ) >> 4; cz++) {
                 var ch = sl.getChunkSource().getChunkNow(cx, cz);
                 if (ch == null) continue;
                 for (var be : ch.getBlockEntities().values())
-                    if (be instanceof CurseSealBlockEntity seal && !seal.woken() && box.contains(Vec3.atCenterOf(be.getBlockPos()))) return true;
+                    if (be instanceof CurseSealBlockEntity seal && box.contains(Vec3.atCenterOf(be.getBlockPos()))) return seal;
             }
-        return false;
+        return null;
     }
 
     /** Calls the boss back, or says why not (and uses nothing up). An admin skips every check. */
@@ -186,6 +197,14 @@ public final class Respawns {
         if (sl.getDifficulty() == Difficulty.PEACEFUL) return "Nothing answers on Peaceful.";
         if (sealHolds(sl, s.box)) return "Its seal still holds its curses: break the seal first.";
         if (!sl.getEntitiesOfClass(CurseEntity.class, s.box, c -> c.isAlive() && !c.isServant()).isEmpty()) return "Curses still haunt this place.";
+        if (s.kind.encounter()) {   // the ward raises them itself, wave by wave
+            CurseSealBlockEntity ward = seal(sl, s.box);
+            if (ward == null) return "Its ward is gone.";
+            if (!ward.encounter.done) return "Curses still haunt this place.";
+            ward.encounter.rearm(ward);
+            sl.playSound(null, p.getX(), p.getY(), p.getZ(), com.jacob.jjk.registry.ModSounds.SEAL_BREAK.get(), SoundSource.HOSTILE, 2f, 0.8f);
+            return null;
+        }
         List<CurseType> roster = new ArrayList<>(CurseSealBlockEntity.roster(s.kind, s.variant, sl.random));
         if (bossOf(s.kind, s.variant) != null && !roster.isEmpty()) roster.remove(0);
         if (roster.isEmpty()) return "Nothing ordinary haunts this place.";
@@ -198,6 +217,10 @@ public final class Respawns {
         }
         sl.playSound(null, p.getX(), p.getY(), p.getZ(), com.jacob.jjk.registry.ModSounds.SEAL_BREAK.get(), SoundSource.HOSTILE, 2f, 0.8f);
         return null;
+    }
+
+    static void markLured(Entity e) {
+        e.getPersistentData().putBoolean(LURED, true);
     }
 
     /** Kill XP for a curse: half for a lured one. */

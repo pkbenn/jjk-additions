@@ -494,5 +494,20 @@
   "item.jjk.grave_nail": "Grave Nail",
   "item.jjk.giants_vertebra": "Giant's Vertebra",
   "item.jjk.quake_barbel": "Quake Barbel",
-  "effect.jjk.reversed": "Reversed"
+  "effect.jjk.reversed": "Reversed",
+  "entity.jjk.rival_sorcerer": "Rival Sorcerer",
+  "item.jjk.rival_sorcerer_spawn_egg": "Rival Sorcerer Spawn Egg",
+  "entity.jjk.cannoneer": "Cannoneer",
+  "item.jjk.cannoneer_spawn_egg": "Cannoneer Spawn Egg",
+  "entity.jjk.framebound_heir": "Framebound Heir",
+  "item.jjk.framebound_heir_spawn_egg": "Framebound Heir Spawn Egg",
+  "entity.jjk.quicksilver_alchemist": "Quicksilver Alchemist",
+  "item.jjk.quicksilver_alchemist_spawn_egg": "Quicksilver Alchemist Spawn Egg",
+  "item.jjk.talisman_cannoneer": "Summoning Talisman: Cannoneer",
+  "item.jjk.talisman_framebound_heir": "Summoning Talisman: Framebound Heir",
+  "item.jjk.talisman_quicksilver_alchemist": "Summoning Talisman: Quicksilver Alchemist",
+  "block.jjk.colony_barrier": "Colony Barrier",
+  "item.jjk.shed_cocoon_husk": "Shed Cocoon Husk",
+  "item.jjk.sphere_of_living_metal": "Sphere of Living Metal",
+  "item.jjk.spent_cannon_core": "Spent Cannon Core"
 }

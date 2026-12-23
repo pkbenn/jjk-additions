@@ -188,13 +188,13 @@ public final class ServerEvents {
             CurseType ct = curse.curseType();
             d.exorcised.merge(ct.id, 1, Integer::sum);
             if (earned) {
-                int gained = com.jacob.jjk.world.Respawns.xp(curse, com.jacob.jjk.sorcery.Grades.killXp(ct.xp));
+                int gained = com.jacob.jjk.world.Respawns.xp(curse, com.jacob.jjk.sorcery.Grades.killXp(curse.killXp()));
                 Sorcery.addXp(p, d, gained);
-                p.displayClientMessage(Component.literal("Exorcised " + ct.displayName + " (" + ct.gradeName() + ")  +" + gained + " XP")
+                p.displayClientMessage(Component.literal((ct == CurseType.RIVAL_SORCERER ? "Defeated " : "Exorcised ") + ct.displayName + " (" + CurseType.GRADE_NAMES[curse.grade()] + ")  +" + gained + " XP")
                         .withStyle(ChatFormatting.AQUA), true);
             }
             chance = ct == CurseType.FINGER_BEARER ? 1f : ct == CurseType.SUKUNA ? 0 : 0.01f + ct.grade * 0.02f;   // (Sukuna drops his own)
-            if (stored) chance = 0;
+            if (stored || ct == CurseType.RIVAL_SORCERER) chance = 0;   // (a rival drops its own things, never a finger)
             else if (!boss) {   // (a boss's cores, relics and fingers came from BossRewards, per fighter)
                 com.jacob.jjk.tool.ToolEvents.curseDrops(ct, victim);
                 com.jacob.jjk.armor.CursedArmor.curseDrops(ct, victim);
@@ -231,7 +231,7 @@ public final class ServerEvents {
     /** JJK Additions: everyone else who really fought the curse (the boss-reward share of its health, mostly with jujutsu) gets its full XP too. */
     static void shareXp(CurseEntity victim, ServerPlayer killer) {
         if (!(victim.level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
-        int gained = com.jacob.jjk.world.Respawns.xp(victim, com.jacob.jjk.sorcery.Grades.killXp(victim.curseType().xp));
+        int gained = com.jacob.jjk.world.Respawns.xp(victim, com.jacob.jjk.sorcery.Grades.killXp(victim.killXp()));
         for (var e : com.jacob.jjk.sorcery.JjkDamage.dealt(victim).entrySet()) {
             if (e.getValue() < victim.getMaxHealth() * com.jacob.jjk.curse.BossRewards.SHARE) continue;
             ServerPlayer p = sl.getServer().getPlayerList().getPlayer(e.getKey());

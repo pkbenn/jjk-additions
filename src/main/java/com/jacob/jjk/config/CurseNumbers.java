@@ -78,7 +78,6 @@ public final class CurseNumbers {
         add("charge.mechCannonSeconds", 10, "The Cursed Mech's main cannon.");
         add("golems.truce", 1, "1 = iron golems and wild curses ignore each other completely. 0 = they fight as before.");
         add("bossLoot.toolChance", 1, "Chance that each fighter gets a cursed tool from a Special Grade boss, every kill.");
-
         add("bossLoot.rareChance", 1, "Chance that each fighter gets one item from bossRare from a Special Grade boss, every kill.");
         add("bossLoot.lowerToolChance", 0.25, "The strongest curse of a site without a Special Grade: each fighter's chance of a cursed tool.");
         add("bossLoot.lowerRareChance", 0.25, "And of an item from bossRare.");
@@ -89,6 +88,81 @@ public final class CurseNumbers {
         add("bossRare.concealment_barrier", 15, "Weight.");
         add("bossRare.momo_broom", 12, "Weight.");
         add("bossRare.gojo_blindfold", 8, "Weight.");
+
+        // ---- 0.61: rival sorcerers
+        add("rival.minMinutes", 60, "Each player's own play time between two rival sorcerers: at least this many minutes...");
+        add("rival.maxMinutes", 120, "...and at most this many. 0 turns them off.");
+        add("rival.lowerGradeChance", 0.4, "Chance that a rival is one grade below the nearest player instead of the same grade. Never above Grade 1.");
+        add("rival.leaveMinutes", 5, "A rival with nobody to fight leaves after this long.");
+        add("rival.toolShare", 0.5, "Chance that a rival carries (and drops) a cursed tool from rivalTool. The others drop one item from rivalRare.");
+        add("rival.health_grade4", 60, "Health, as the player sees it.");
+        add("rival.health_grade3", 150, "Health.");
+        add("rival.health_grade2", 300, "Health.");
+        add("rival.health_grade1", 540, "Health.");
+        add("rival.melee_grade4", 4, "Plain blows, before armour.");
+        add("rival.melee_grade3", 8, "Plain blows.");
+        add("rival.melee_grade2", 14, "Plain blows.");
+        add("rival.melee_grade1", 20, "Plain blows.");
+        add("rival.power_grade4", 0.15, "Techniques, as a share of Rika's own copies of them.");
+        add("rival.power_grade3", 0.25, "Techniques.");
+        add("rival.power_grade2", 0.35, "Techniques.");
+        add("rival.power_grade1", 0.5, "Techniques.");
+        add("rivalTool.nobara_hammer", 20, "Weights: which cursed tool a rival carries.");
+        add("rivalTool.nanami_blunt_blade", 20, "Weight.");
+        add("rivalTool.slaughter_demon", 20, "Weight.");
+        add("rivalTool.miwa_katana", 15, "Weight.");
+        add("rivalTool.meimei_axe", 10, "Weight.");
+        add("rivalTool.kamo_bow", 10, "Weight.");
+        add("rivalTool.mai_revolver", 5, "Weight.");
+        add("rivalRare.tempered_bone_frame", 25, "Weights: the rare item a rival without a tool drops.");
+        add("rivalRare.maki_glasses", 20, "Weight.");
+        add("rivalRare.momo_broom", 20, "Weight.");
+        add("rivalRare.inventory_curse", 20, "Weight.");
+        add("rivalRare.concealment_barrier", 15, "Weight.");
+
+        // ---- 0.61: three Special Grades (listed damage is doubled by the difficulty multiplier, like every curse's)
+        add("cannoneer.blastDamage", 13, "Granite Blast. Its line is fixed half a second before it fires.");
+        add("cannoneer.blastRange", 40, "Blocks. Walls stop it, and it never breaks one.");
+        add("cannoneer.breakDamage", 50, "One hit this big while he charges breaks the blast and staggers him.");
+        add("cannoneer.quickDamage", 5, "Quick Discharge.");
+        add("cannoneer.splitDamage", 7, "Each beam of the Split Blast, inside its ring.");
+        add("cannoneer.splitBeams", 4, "How many come down.");
+        add("framebound_heir.frameRadius", 18, "Blocks the frame reaches.");
+        add("framebound_heir.frozenSeconds", 1, "How long whoever moved in the frame is stuck.");
+        add("framebound_heir.frameDamage", 4, "And what it does to them.");
+        add("framebound_heir.domainPace", 0.5, "Inside its domain every cooldown is multiplied by this.");
+        add("framebound_heir.dashDamage", 9, "Its dash, along the line shown.");
+        add("framebound_heir.flurryDamage", 3, "Each of three quick blows.");
+        add("quicksilver_alchemist.bladeDamage", 8, "Each of three blades, along the lines shown.");
+        add("quicksilver_alchemist.spikeDamage", 7, "Each spike, inside its ring.");
+        add("quicksilver_alchemist.hornDamage", 10, "Her charge in insect armour.");
+        add("quicksilver_alchemist.armourBelow", 0.6, "Share of her health where the insect armour goes on.");
+        add("quicksilver_alchemist.armourCut", 0.35, "Share of every hit the armour takes.");
+        add("quicksilver_alchemist.sphereBelow", 0.3, "Share of her health where the armour comes off and the Perfect Sphere begins.");
+        add("quicksilver_alchemist.sphereSpeed", 0.17, "Blocks a tick. A walking player does 0.216, a sprinting one 0.28.");
+        add("quicksilver_alchemist.sphereSeconds", 12, "How long it hunts. She stands still the whole time.");
+        add("quicksilver_alchemist.sphereRadius", 0.9, "Blocks.");
+        add("quicksilver_alchemist.sphereShare", 1, "What a touch takes, as a share of maximum health. 1 = it kills. This is the one hit fairness.burstShare does not cap.");
+        add("trophies.huskBelow", 0.3, "Shed Cocoon Husk: closes round you when a hit would leave you under this share of your health.");
+        add("trophies.huskCut", 0.8, "Share of damage it takes while closed (that hit included).");
+        add("trophies.huskSeconds", 3, "How long it stays closed.");
+        add("trophies.huskCooldown", 120, "Seconds before it can close again.");
+        add("trophies.sphereSoak", 10, "Sphere of Living Metal: how much of one hit it swallows.");
+        add("trophies.sphereCooldown", 20, "Seconds to harden again.");
+        add("trophies.coreRange", 12, "Spent Cannon Core: techniques that land from further than this many blocks...");
+        add("trophies.coreBoost", 0.15, "...hit this much harder.");
+
+        // ---- 0.61: encounters in the Nether and the End
+        add("encounters.netherSpacing", 27, "Average chunks between two of the Nether encounters (a Nether fortress is 27). 14 is the closest they can be. New chunks only.");
+        add("encounters.endSpacing", 20, "The same in the outer End islands (an End city is 20).");
+        add("encounters.warehouseShare", 0.5, "How often a spot for a Cursed Warehouse is kept: it's the rare one.");
+        add("encounters.pitToolChance", 0.5, "Chance of a cursed tool in each chest of the Disciplinary Pit. (cursedToolRate and the grade weights apply on top, as in every chest.)");
+        add("encounters.detentionToolChance", 0.5, "Detention Center, each chest.");
+        add("encounters.platformToolChance", 0.4, "Station Platform, each chest.");
+        add("encounters.paradeToolChance", 0.45, "Night Parade Shrine, each chest.");
+        add("encounters.colonyToolChance", 0.65, "Colony Barrier, each chest.");
+        add("encounters.warehouseToolChance", 0.9, "Cursed Warehouse, each chest: the best odds outside a boss.");
+        add("encounters.detentionFingerChance", 0.02, "One of Sukuna's fingers in the Detention Center's yard chest.");
 
         add("nine_tailed_courtesan.copies", 3, "False copies each time she splits (at 75, 50 and 25% health). A copy has six tails, she has nine.");
         add("nine_tailed_courtesan.copySeconds", 20, "How long the copies last. They never deal damage themselves.");

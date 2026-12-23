@@ -28,7 +28,7 @@ public final class ModEntities {
             CURSES.put(t, ENTITIES.register(t.id, () -> {
                 EntityType.Builder<? extends CurseEntity> b = EntityType.Builder.of(t.factory, MobCategory.MONSTER)
                         .sized(t.width, t.height).clientTrackingRange(t.isSpecial() ? 12 : 10);
-                if (t == CurseType.CINDER_DISASTER || t == CurseType.FINGER_BEARER || t == CurseType.POX_MOTHER || t == CurseType.GASHADOKURO || t == CurseType.GAKI) b.fireImmune();
+                if (t == CurseType.CINDER_DISASTER || t == CurseType.FINGER_BEARER || t == CurseType.POX_MOTHER || t == CurseType.GASHADOKURO || t == CurseType.GAKI || t == CurseType.FRAMEBOUND_HEIR) b.fireImmune();
                 return b.build(t.id);
             }));
         }

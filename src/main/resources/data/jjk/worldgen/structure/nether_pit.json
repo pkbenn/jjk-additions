@@ -1,0 +1,9 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "pit",
+  "place": "nether",
+  "biomes": "minecraft:basalt_deltas",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

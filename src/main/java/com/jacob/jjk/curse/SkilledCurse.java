@@ -278,7 +278,7 @@ public abstract class SkilledCurse extends CurseEntity {
             int i = (from + k) % all.size();
             Skill s = all.get(i);
             if (cool[i] > 0 || d < s.min || d > s.max || !ready(s.anim, t) || !hasLineOfSight(t)) continue;
-            cool[i] = s.cooldown + random.nextInt(Math.max(1, s.cooldown / 4));
+            cool[i] = (int) ((s.cooldown + random.nextInt(Math.max(1, s.cooldown / 4))) * pace());
             begin(s, t);
             return;
         }
@@ -292,6 +292,11 @@ public abstract class SkilledCurse extends CurseEntity {
         telegraph(t, s.windup);
         started(s.anim, t);
         if (s.sound != null) playSound(s.sound.get(), 1.3f, getVoicePitch());
+    }
+
+    /** Multiplies every cooldown (below 1 = faster). */
+    protected double pace() {
+        return 1;
     }
 
     /** Extra conditions on a skill. */

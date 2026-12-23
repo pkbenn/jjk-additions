@@ -38,6 +38,7 @@ public class CursedSite extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
+        if (kind.encounter() && !kept(ctx.random())) return Optional.empty();
         int x = ctx.chunkPos().getMiddleBlockX(), z = ctx.chunkPos().getMiddleBlockZ();
         if (place.equals(NETHER)) return nether(ctx, x, z);
         if (place.equals(END)) return end(ctx, x, z);
@@ -63,6 +64,14 @@ public class CursedSite extends Structure {
         }
         if (hi - lo > (kind == SiteKind.WOMB ? 12 : 10)) return Optional.empty();   // too steep to build on
         return at(ctx, new BlockPos(x, Math.round((lo + hi + 2 * y) / 4f), z));   // between the high and low ground, leaning to the middle
+    }
+
+    /** The grid the encounters are laid out on, in chunks (the structure sets): the config thins it out to the spacing asked for. */
+    static final int ENCOUNTER_GRID = 14;
+
+    private boolean kept(net.minecraft.util.RandomSource r) {
+        double want = com.jacob.jjk.config.CurseNumbers.get(place.equals(END) ? "encounters.endSpacing" : "encounters.netherSpacing"), k = ENCOUNTER_GRID / Math.max(ENCOUNTER_GRID, want);
+        return r.nextDouble() < k * k && (kind != SiteKind.WAREHOUSE || r.nextDouble() < com.jacob.jjk.config.CurseNumbers.get("encounters.warehouseShare"));
     }
 
     /** A cavern floor above the lava sea with room for the whole site under the roof, and open on enough sides to be found. */

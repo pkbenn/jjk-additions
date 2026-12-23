@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:end_parade",
+      "weight": 1
+    },
+    {
+      "structure": "jjk:end_colony",
+      "weight": 1
+    },
+    {
+      "structure": "jjk:end_warehouse",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 6,
+    "salt": 734162,
+    "exclusion_zone": {
+      "other_set": "jjk:end_boss_arenas",
+      "chunk_count": 4
+    }
+  }
+}

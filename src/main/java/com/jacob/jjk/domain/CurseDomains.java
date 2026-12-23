@@ -39,6 +39,7 @@ public final class CurseDomains {
             case GROVE_DISASTER -> DomainType.CANOPY_OF_TEN_THOUSAND_ROOTS;
             case FINGER_BEARER -> DomainType.MAW_OF_THE_CHARNEL_PIT;
             case RIKA -> DomainType.CHAPEL_OF_THE_UNBROKEN_PROMISE;
+            case FRAMEBOUND_HEIR -> DomainType.TIME_CELL_MOON_PALACE;   // JJK Additions
             default -> null;
         };
     }

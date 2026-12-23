@@ -43,7 +43,8 @@ public final class WildBosses {
     /** Each roaming boss and the dimension it belongs to (where its talisman works). */
     private static final Map<CurseType, ResourceKey<Level>> HOMES = Map.of(
             CurseType.POX_MOTHER, Level.NETHER, CurseType.GASHADOKURO, Level.NETHER,
-            CurseType.NINE_TAILED_COURTESAN, Level.END, CurseType.QUAKE_CATFISH, Level.END);
+            CurseType.NINE_TAILED_COURTESAN, Level.END, CurseType.QUAKE_CATFISH, Level.END,
+            CurseType.CANNONEER, Level.OVERWORLD);
 
     /** Its home dimension, or null for a boss that has a site of its own instead. */
     public static ResourceKey<Level> home(CurseType t) {

@@ -53,7 +53,12 @@ public enum CurseType {
     PAPER_LANTERN("paper_lantern", "Paper Lantern", 0, 4, true, 0.6f, 0.9f, 1f, 0.3f, 0xE8B060, 0xA02018, PaperLanternEntity::new, PaperLanternEntity::createAttributes),
     GAKI("gaki", "Gaki", 1, 11, true, 0.7f, 1.5f, 1f, 0.4f, 0x7A5648, 0xE07030, GakiEntity::new, GakiEntity::createAttributes),
     NURE_ONNA("nure_onna", "Nure-onna", 3, 52, true, 1.0f, 2.2f, 1f, 0.9f, 0x24403A, 0xC8D8C0, NureOnnaEntity::new, NureOnnaEntity::createAttributes),
-    OVERTIME_SALARYMAN("overtime_salaryman", "Overtime Salaryman", 2, 25, true, 0.6f, 2.0f, 1f, 0.4f, 0x2A2E38, 0xE2D3C0, OvertimeSalarymanEntity::new, OvertimeSalarymanEntity::createAttributes);
+    OVERTIME_SALARYMAN("overtime_salaryman", "Overtime Salaryman", 2, 25, true, 0.6f, 2.0f, 1f, 0.4f, 0x2A2E38, 0xE2D3C0, OvertimeSalarymanEntity::new, OvertimeSalarymanEntity::createAttributes),
+    // JJK Additions 0.61. The rival is a person: its real grade is rolled when it turns up (see RivalSorcererEntity)
+    RIVAL_SORCERER("rival_sorcerer", "Rival Sorcerer", 3, 25, false, 0.6f, 1.8f, 1f, 0.5f, 0x20263A, 0xC8B48A, RivalSorcererEntity::new, RivalSorcererEntity::createAttributes),
+    CANNONEER("cannoneer", "Cannoneer", 4, 250, false, 0.6f, 1.9f, 1f, 0.5f, 0x3A2A22, 0x60D8FF, CannoneerEntity::new, CannoneerEntity::createAttributes),
+    FRAMEBOUND_HEIR("framebound_heir", "Framebound Heir", 4, 250, true, 1.0f, 3.0f, 1f, 0.8f, 0xD8CFC0, 0x5A1230, FrameboundHeirEntity::new, FrameboundHeirEntity::createAttributes),
+    QUICKSILVER_ALCHEMIST("quicksilver_alchemist", "Quicksilver Alchemist", 4, 260, true, 0.8f, 2.7f, 1f, 0.6f, 0xB8C4CC, 0x3A2E5A, QuicksilverAlchemistEntity::new, QuicksilverAlchemistEntity::createAttributes);
 
     public static final String[] GRADE_NAMES = {"Grade 4", "Grade 3", "Grade 2", "Grade 1", "Special Grade"};
 

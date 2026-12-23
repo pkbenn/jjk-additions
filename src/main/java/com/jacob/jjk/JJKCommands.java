@@ -166,7 +166,7 @@ public final class JJKCommands {
                         .then(Commands.literal("puppet_manipulation").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.PUPPET_MANIPULATION))))
                 .then(Commands.literal("site").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
-                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"shrine", "school", "womb", "sanctum", "chapel"}, b))
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(com.jacob.jjk.world.SiteKind.values()).map(k -> k.id), b))
                                 .executes(ctx -> {
                                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                                     var kind = com.jacob.jjk.world.SiteKind.byId(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kind"));

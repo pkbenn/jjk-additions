@@ -15,6 +15,10 @@
     {
       "structure": "jjk:end_gate",
       "weight": 1
+    },
+    {
+      "structure": "jjk:end_pavilion",
+      "weight": 3
     }
   ],
   "placement": {

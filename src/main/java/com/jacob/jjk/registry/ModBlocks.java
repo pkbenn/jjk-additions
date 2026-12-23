@@ -39,6 +39,11 @@ public final class ModBlocks {
     public static final DeferredBlock<com.jacob.jjk.world.CurseSealBlock> CURSE_SEAL = BLOCKS.register("curse_seal",
             () -> new com.jacob.jjk.world.CurseSealBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(-1.0f, 3600000.0f)
                     .noLootTable().noCollission().sound(SoundType.WOOD).pushReaction(PushReaction.BLOCK).lightLevel(s -> 6).noOcclusion()));
+    /** JJK Additions: the Colony Barrier's shell. Its doorway stands open until someone is inside. */
+    public static final DeferredBlock<com.jacob.jjk.world.ColonyBarrierBlock> COLONY_BARRIER = BLOCKS.register("colony_barrier",
+            () -> new com.jacob.jjk.world.ColonyBarrierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(-1.0f, 3600000.0f)
+                    .noLootTable().sound(SoundType.GLASS).pushReaction(PushReaction.BLOCK).noOcclusion().isValidSpawn((s, l, p, e) -> false)
+                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).lightLevel(s -> 6)));
     /** A warded stone that hides the cursed energy around it while its owner is near. */
     public static final DeferredBlock<com.jacob.jjk.world.ConcealmentBarrierBlock> CONCEALMENT_BARRIER = BLOCKS.register("concealment_barrier",
             () -> new com.jacob.jjk.world.ConcealmentBarrierBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(4.0f, 9.0f)

@@ -112,7 +112,7 @@ final class Phase7Checks {
     // ---------------------------------------------------------------- part one
 
     static void now(ServerLevel level) {
-        for (int x = 0; x < 32; x++) for (int z = 0; z < 16; z++) level.setBlock(new BlockPos(x, 200, z), Blocks.STONE.defaultBlockState(), 3);
+        for (int x = 0; x < 48; x++) for (int z = 0; z < 16; z++) level.setBlock(new BlockPos(x, 200, z), Blocks.STONE.defaultBlockState(), 3);
         List<String> wrong = new ArrayList<>();
         for (var e : STATED.entrySet()) {
             CurseEntity c = curse(level, e.getKey(), 8.5, 8.5);
@@ -230,8 +230,8 @@ final class Phase7Checks {
 
     private static void roaming(ServerLevel level) {
         var server = level.getServer();
-        check("the Nether and the End each have two roaming bosses of their own; the Overworld can get all four",
-                WildBosses.of(Level.NETHER).size() == 2 && WildBosses.of(Level.END).size() == 2 && WildBosses.of(Level.OVERWORLD).size() == 4, "");
+        check("the Nether and the End each have two roaming bosses of their own; the Overworld can get them all, and the Cannoneer",
+                WildBosses.of(Level.NETHER).size() == 2 && WildBosses.of(Level.END).size() == 2 && WildBosses.of(Level.OVERWORLD).size() == 5, "");
         var low = fake(level, "wild_low");
         var high = fake(level, "wild_high");
         high.moveTo(4.5, 201, 8.5, 0, 0);
@@ -274,10 +274,11 @@ final class Phase7Checks {
         for (var dim : List.of(Level.NETHER, Level.END)) {
             ServerLevel sl = level.getServer().getLevel(dim);
             String pre = dim == Level.NETHER ? "nether_" : "end_";
-            for (String kind : List.of("sanctum", "womb", "chapel", "gate")) {
+            for (String kind : dim == Level.NETHER ? List.of("sanctum", "womb", "chapel", "gate", "cocoon", "pit", "detention", "platform")
+                    : List.of("sanctum", "womb", "chapel", "gate", "pavilion", "parade", "colony", "warehouse")) {
                 var s = sl.registryAccess().registryOrThrow(Registries.STRUCTURE).get(JJKMod.id(pre + kind));
                 if (s == null) {
-                    check("boss arena " + pre + kind + " loads", false, "");
+                    check("site " + pre + kind + " loads", false, "");
                     continue;
                 }
                 var gen = sl.getChunkSource().getGenerator();
@@ -312,7 +313,7 @@ final class Phase7Checks {
                     built = changed > 200 && seal;
                     detail += ", built one at " + box.getCenter() + ": " + changed + " blocks, seal " + seal;
                 }
-                check("boss arena " + pre + kind + " can generate", built, detail);
+                check("site " + pre + kind + " can generate", built, detail);
             }
         }
     }
@@ -322,7 +323,7 @@ final class Phase7Checks {
     private static final TreeMap<Integer, List<Runnable>> PLAN = new TreeMap<>();
     private static int clock;
 
-    private static void at(int tick, Runnable r) {
+    static void at(int tick, Runnable r) {
         PLAN.computeIfAbsent(tick, k -> new ArrayList<>()).add(r);
     }
 
@@ -348,7 +349,7 @@ final class Phase7Checks {
 
     static void plan(ServerLevel level) {
         level.getServer().setDifficulty(net.minecraft.world.Difficulty.HARD, true);   // the worst case: hits on players are half as big again
-        level.getServer().tickRateManager().requestGameToSprint(8000);
+        level.getServer().tickRateManager().requestGameToSprint(20000);
         // a little base round the fight: if any move broke, placed or lit a block, this would show it
         for (int y = 201; y < 230; y++) for (int x = 0; x < 32; x++) for (int z = 0; z < 16; z++) level.setBlock(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState(), 2);
         for (int z = 1; z < 15; z += 2) {
@@ -407,6 +408,7 @@ final class Phase7Checks {
                 t += 104;
             }
         }
+        t = ExpansionChecks.plan(level, t);
         at(t, () -> {
             LOG.info("TABLE new moves landed on a player standing still (damage out of 400 health, no armour): {}", landed);
             check("every new curse's every move lands on a player who stands still", dud.isEmpty(), "missed: " + dud);
@@ -455,7 +457,7 @@ final class Phase7Checks {
         });
     }
 
-    private static void home(ServerLevel level) {
+    static void home(ServerLevel level) {
         me.stopRiding();
         Snares.release(me);
         clearGrace();

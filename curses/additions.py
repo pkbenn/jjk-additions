@@ -1142,8 +1142,210 @@ def salaryman():
     return m
 
 
+# ================================================================== 0.61: two more Special Grades (original designs)
+
+def framebound_heir():
+    """Something hatched out of a cocoon in a hurry: pale, wet, four-armed, wings of dead film, half still in the husk."""
+    m = Model("framebound_heir", 741)
+    PALE = M((222, 212, 200), (188, 164, 168), MOT, ("veins", {"count": 3, "color": (120, 60, 92)}))
+    WET = M((190, 160, 160), (140, 92, 112), MOT, FIB)
+    HUSK = M((186, 166, 122), (120, 94, 62), ("bands", {"period": 5, "dark": 0.68}), SPK)
+    HUSKD = HUSK.variant(base=(142, 116, 76), alt=(84, 60, 44))
+    FILM = M((44, 26, 38), (74, 34, 58), ("bands", {"period": 6, "dark": 0.45, "vertical": True}), SPK)
+    PANE = M((206, 92, 128), (120, 34, 74), ("mottle", {"cell": 6}), noise=0.16)
+    PORC = M((240, 236, 226), (214, 206, 200), noise=0.03, edge=0.14)
+    CLAW = M((70, 26, 48), (34, 12, 26), FIB)
+    LIT = M((255, 120, 170), (255, 190, 214), ("spots", {"density": 0.08, "glowing": True, "color": (255, 150, 190)}))
+    body = m.bone("body", None, [0, 18, 0])
+    # the husk he never got all the way out of: a banded abdomen curling forward under him, then dragging behind
+    seg = [([0, 19, 1], (11, 8, 10)), ([0, 12.5, 3], (12.4, 8, 11.6)), ([0, 6.6, 6], (11, 7.4, 10)), ([0, 3.6, 12], (8.6, 6, 8)), ([0, 2.4, 18], (6, 4.4, 7)), ([0, 1.7, 23.5], (3.6, 3, 6))]
+    p = body
+    for i, (c, sz) in enumerate(seg):
+        p = p.bone(f"husk{i}", c)
+        p.box(c, sz, HUSK if i % 2 == 0 else HUSKD)
+        if i < 4:
+            p.box([0, c[1], c[2] - sz[2] / 2 + 0.2], (sz[0] * 0.55, sz[1] * 0.8, 1), WET)
+        for s, n in SIDES:   # little useless legs
+            if 0 < i < 5:
+                p.cube((xo(s, sz[0] / 2 - 0.6, 2.8), c[1] - sz[1] / 2 + 0.4, c[2] - 0.6), (2.8, 1, 1.2), CLAW, rot=[0, 0, -28 * s], pivot=[sz[0] / 2 * s, c[1], c[2]])
+    for a in range(5):       # the torn rim of the husk at his waist
+        x = -5 + a * 2.5
+        body.cube((x - 1, 21.4, -4.6 + abs(a - 2) * 0.7), (2, 3 + (a % 2) * 1.6, 0.8), HUSK, rot=[14, 0, (a - 2) * -8], pivot=[x, 21, -4])
+    torso = body.bone("torso", [0, 22, 0], rot=[-8, 0, 0])
+    torso.cube((-3.6, 21.6, -2.6), (7.2, 7, 5.2), WET)
+    torso.cube((-5, 28, -3.2), (10, 8, 6.4), PALE, decals={"north": [("line", [(0.5, 0.08), (0.5, 0.95)], (120, 60, 92), 1), ("line", [(0.16, 0.42), (0.46, 0.5)], (150, 100, 116), 1), ("line", [(0.54, 0.5), (0.84, 0.42)], (150, 100, 116), 1)]})
+    for k in range(3):
+        torso.cube((-3.9, 22.6 + k * 2, -2.9), (7.8, 0.9, 5.8), PALE)
+    torso.cube((-6.6, 34.6, -3), (13.2, 2.6, 6), PALE)
+    for s, n in SIDES:       # two pairs of arms, too long, the lower pair folded like a mantis
+        a = torso.bone("arm_" + n, [6.6 * s, 35.4, 0], rot=[10, 0, 12 * s])
+        a.cube((xo(s, 5.6, 2.6), 25, -1.4), (2.6, 11, 2.8), PALE)
+        f = a.bone("fore_" + n, [6.9 * s, 25.4, 0], rot=[26, 0, -4 * s])
+        f.cube((xo(s, 5.8, 2.2), 14.4, -1.2), (2.2, 11.4, 2.4), PALE)
+        for k in range(4):
+            f.cube((xo(s, 5.6 + k * 0.65, 0.5), 9.6 + (k % 3) * 0.7, -1.1 + k * 0.3), (0.5, 5.2, 0.6), CLAW)
+        b = torso.bone("low_" + n, [5 * s, 30, -1], rot=[52, 0, 20 * s])
+        b.cube((xo(s, 4.2, 1.8), 22, -1.8), (1.8, 8.4, 1.8), WET)
+        g = b.bone("lowf_" + n, [5.1 * s, 22.2, -1], rot=[72, 0, -14 * s])
+        g.cube((xo(s, 4.3, 1.5), 14, -1.7), (1.5, 8.4, 1.5), WET)
+        g.cube((xo(s, 4.7, 0.6), 9.6, -1.5), (0.6, 4.8, 1.2), CLAW)
+    # wings: strips of film, each with its frames still in it. They light up when he counts
+    for s, n in SIDES:
+        for i, (rz, ln) in enumerate(((58, 21), (88, 24), (118, 18))):
+            w = torso.bone(f"wing{i}_{n}", [3.4 * s, 34 - i * 2, 3.2], rot=[0, -22 * s, -rz * s])
+            y0 = 34 - i * 2
+            w.cube((3.4 * s - 2.6, y0, 3), (5.2, ln, 0.5), FILM)
+            for k in range(int(ln // 5)):
+                w.cube((3.4 * s - 1.6, y0 + 2.4 + k * 4.8, 2.7), (3.2, 3.4, 1.1), PANE if (k + i) % 3 else LIT)
+    head = torso.bone("head", [0, 37, 0])
+    k = head.bone("skull", [0, 37, 0], rot=[8, 0, 0])
+    k.cube((-1.6, 35.8, -1.4), (3.2, 2.6, 2.8), WET)
+    k.cube((-3.6, 37.6, -3.6), (7.2, 8, 7.2), PALE)
+    k.cube((-4, 38, -4.5), (8, 7.4, 1.2), PORC, decals={"north": [            # a mask with one long slit, and a hatch-crack across it
+        ("line", [(0.12, 0.44), (0.88, 0.40)], (40, 8, 24), 3), ("line", [(0.2, 0.44), (0.8, 0.41)], (255, 96, 150), 1, {"glowing": True}),
+        ("line", [(0.7, 0.0), (0.58, 0.22), (0.66, 0.38)], (110, 70, 84), 1), ("line", [(0.36, 0.55), (0.3, 0.8), (0.4, 1.0)], (110, 70, 84), 1)]})
+    k.cube((-1.2, 36.6, -4.3), (2.4, 1.6, 1), PORC)
+    for s, n in SIDES:       # feathered antennae, laid back
+        an = k.bone("ant_" + n, [2.4 * s, 45, -2.6], rot=[-34, 0, -26 * s])
+        an.cube((xo(s, 2.1, 0.7), 45, -3), (0.7, 9, 0.7), HUSKD)
+        for j in range(4):
+            an.cube((xo(s, 1.4, 2.2), 47 + j * 1.9, -2.9), (2.2 - j * 0.35, 0.5, 0.5), HUSK)
+    k.cube((-3.8, 44.8, -2), (7.6, 1.6, 6), HUSKD)
+    k.cube((-3, 37, 3.2), (6, 8, 1.6), HUSK.variant(patterns=HUSK.patterns + [hem(2)]))
+    idle, walk = biped(m, 0.9, legs=False, stride=10, bob=0.9)
+    sway(m, "husk", 6, 0.9, 7, start=1)
+    for a in (idle, walk):
+        for s, n in SIDES:
+            for i in range(3):
+                a.wave(f"wing{i}_{n}", amp=(0, 9 * s, 3 * s), phase=i * 0.14)
+            a.wave("low_" + n, amp=(8, 0, 4 * s), phase=0.3)
+            a.wave("ant_" + n, amp=(7, 0, 3 * s), phase=0.1)
+    walk.rot("body", {0: [-10, 0, 0], 0.9: [-10, 0, 0]})
+    swing(m, "arm_r", "arm_l", 0.45)
+    f = m.anim("frame", 1.3, loop=False)      # the wings snap up into a shutter round him, hold, open
+    for s, n in SIDES:
+        for i in range(3):
+            f.rot(f"wing{i}_{n}", {0: [0, 0, 0], 0.35: [0, 46 * s, (26 - i * 16) * s], 1.0: [0, 46 * s, (26 - i * 16) * s], 1.12: [0, -30 * s, -14 * s], 1.3: [0, 0, 0]})
+        f.rot("arm_" + n, {0: [0, 0, 0], 0.4: [96, 0, 26 * s], 1.0: [96, 0, 26 * s], 1.1: [80, 0, -22 * s], 1.3: [0, 0, 0]})
+        f.rot("fore_" + n, {0: [0, 0, 0], 0.4: [50, 0, 0], 1.0: [50, 0, 0], 1.3: [0, 0, 0]})
+    f.rot("skull", {0: [0, 0, 0], 0.4: [-10, 0, 0], 1.0: [-10, 0, 16], 1.3: [0, 0, 0]})
+    d = m.anim("dash", 0.9, loop=False)       # three stills, not a movement
+    d.rot("body", {0: [0, 0, 0], 0.3: [16, 0, 0], 0.31: [-46, 0, 0], 0.7: [-46, 0, 0], 0.9: [0, 0, 0]})
+    for s, n in SIDES:
+        d.rot("arm_" + n, {0: [0, 0, 0], 0.3: [-50, 0, 20 * s], 0.31: [120, 0, 8 * s], 0.7: [120, 0, 8 * s], 0.9: [0, 0, 0]})
+    d.pos("body", {0: [0, 0, 0], 0.3: [0, -3, 3], 0.31: [0, 0, -4], 0.9: [0, 0, 0]})
+    q = m.anim("flurry", 1.2, loop=False)
+    for j, (b, off) in enumerate((("arm_r", 0.3), ("low_l", 0.45), ("arm_l", 0.6), ("low_r", 0.75))):
+        q.rot(b, {0: [0, 0, 0], off: [-30, 0, 0], off + 0.1: [118, 0, 0], off + 0.25: [20, 0, 0], 1.2: [0, 0, 0]})
+    q.rot("torso", {0: [0, 0, 0], 0.4: [-10, 18, 0], 0.6: [-12, -18, 0], 0.8: [-12, 18, 0], 1.2: [0, 0, 0]})
+    return m
+
+
+def quicksilver_alchemist():
+    """Layered robes, a blank mirror for a face, a ring of quicksilver over her head. shell_*: the insect armour, hidden until she wears it."""
+    m = Model("quicksilver_alchemist", 742)
+    ROBE = M((58, 48, 96), (34, 28, 62), FIB, ("spots", {"density": 0.01, "r": (0.6, 1.2), "color": (150, 160, 190)}))
+    L1 = M((150, 162, 190), (112, 122, 156), FIB)
+    L2 = M((210, 204, 216), (176, 168, 190), FIB)
+    L3 = M((112, 58, 98), (74, 34, 68), FIB)
+    HG = M((198, 208, 218), (120, 132, 148), ("bands", {"period": 7, "dark": 0.78}), noise=0.2, edge=0.3)
+    HGL = HG.variant(base=(226, 234, 242), alt=(150, 164, 184), patterns=[("spots", {"density": 0.05, "glowing": True, "color": (236, 246, 255)})])
+    HAIR = M((26, 24, 38), (46, 44, 66), ("fibers", {"amount": 0.3}))
+    SKIN = M((226, 212, 208), (204, 184, 184), noise=0.03)
+    SHELL = M((150, 164, 176), (88, 100, 118), ("scales", {"size": 4, "dark": 0.74}), noise=0.18, edge=0.34)
+    WING = M((206, 224, 236), (160, 186, 210), ("wingveins", {"color": (96, 112, 140)}))
+    body = m.bone("body", None, [0, 15, 0])
+    for w, y, h, mt in ((14, 0, 3, L2), (13.2, 2.4, 3, L1), (12.4, 4.8, 3, L3), (11.6, 7.2, 8, ROBE)):   # five robes, one hem showing under the next
+        body.cube((-w / 2, y, -w / 2 + 0.4), (w, h, w), mt.variant(patterns=mt.patterns + [hem(2)]) if y == 0 else mt)
+    body.cube((-1.8, 0.4, -6.9), (3.6, 14.4, 0.7), L2)
+    body.cube((-5, 0, 6), (10, 2.6, 9), ROBE.variant(patterns=ROBE.patterns + [hem(2)]))
+    body.cube((-4.4, 2.2, 6), (8.8, 1.2, 6), L3)
+    torso = body.bone("torso", [0, 15, 0])
+    torso.cube((-4.2, 14.6, -3), (8.4, 4, 6), HG)
+    torso.cube((-4, 18.2, -2.7), (8, 7.4, 5.4), ROBE)
+    for i, mt in enumerate((L1, L2, L3)):
+        for s, n in SIDES:
+            torso.cube((xo(s, 0.6 + i * 0.7, 0.9), 18.6, -3.1 - (2 - i) * 0.12), (0.9, 7.4, 0.6), mt, rot=[0, 0, 13 * s], pivot=[1.6 * s, 18.6, -3])
+    torso.cube((-5, 24.4, -2.9), (10, 1.6, 5.8), L1)
+    for s, n in SIDES:
+        a = torso.bone("arm_" + n, [4.8 * s, 24.8, 0], rot=[20, 0, 12 * s])
+        a.cube((xo(s, 4, 3), 16.6, -1.8), (3, 8.8, 3.6), ROBE)
+        f = a.bone("fore_" + n, [5.5 * s, 17, 0], rot=[46, 0, -6 * s])
+        f.cube((xo(s, 3.2, 4.6), 6.6, -3.4), (4.6, 11, 7), ROBE.variant(patterns=ROBE.patterns + [hem(2)]))
+        f.cube((xo(s, 3.6, 3.8), 6, -2.8), (3.8, 1, 5.8), L2)
+        f.cube((xo(s, 3.9, 3.2), 5.4, -2.2), (3.2, 1, 4.6), L3)
+        f.cube((xo(s, 4.7, 1.7), 3.2, -1), (1.7, 3.4, 1.6), SKIN)
+        for k in range(3):
+            f.cube((xo(s, 4.6 + k * 0.65, 0.45), 1.2, -0.9 + k * 0.4), (0.45, 2.4, 0.45), HG)
+        sh = torso.bone("shell_arm_" + n, [4.8 * s, 24.8, 0], rot=[20, 0, 12 * s])      # her armour, piece by piece
+        sh.cube((xo(s, 3.4, 5.2), 21.6, -3.2), (5.2, 4.6, 6.4), SHELL)
+        sh.cube((xo(s, 5.2, 4.4), 25, -2.4), (4.4, 1.8, 4.8), SHELL, rot=[0, 0, 24 * s], pivot=[6 * s, 25, 0])
+        sh.cube((xo(s, 8.6, 1), 26.4, -0.6), (1, 4.6, 1.2), HG, rot=[0, 0, -30 * s], pivot=[8.6 * s, 26.4, 0])
+    st = torso.bone("shell_torso", [0, 15, 0])
+    st.cube((-5, 18, -3.9), (10, 7.8, 7.8), SHELL, decals={"north": [("line", [(0.5, 0.0), (0.5, 1.0)], (54, 62, 78), 1), ("glowspot", 0.5, 0.3, 0.12, (150, 220, 255))]})
+    st.cube((-4.6, 13.4, -4), (9.2, 4.8, 8), SHELL)
+    for i, (w, y) in enumerate(((13, 10.4), (14.4, 7), (15.6, 3.4))):
+        st.cube((-w / 2, y, -w / 2 + 0.4), (w, 3.2, w), SHELL)
+    sw = torso.bone("shell_wings", [0, 23, 3.6])
+    for s, n in SIDES:
+        for (rz, rx, ln) in ((38, -14, 17), (74, -8, 14)):
+            sw.cube((1.6 * s - 2.4, 23, 3.6), (4.8, ln, 0.4), WING, rot=[rx, 0, -rz * s], pivot=[1.6 * s, 23, 3.6])
+        sw.cube((xo(s, 0.6, 4.2), 13, 3.4), (4.2, 11, 1.8), SHELL, rot=[-12, 0, -14 * s], pivot=[1.6 * s, 24, 3.6])
+    head = torso.bone("head", [0, 26, 0])
+    k = head.bone("skull", [0, 26, 0])
+    k.cube((-1.3, 25, -1.2), (2.6, 2, 2.4), SKIN)
+    k.cube((-3.4, 26.4, -3.3), (6.8, 7, 6.6), HAIR)
+    k.cube((-3.1, 26.4, -4), (6.2, 6.8, 0.9), HGL, decals={"north": [("line", [(0.18, 0.12), (0.5, 0.02), (0.82, 0.12)], (110, 122, 140), 1), ("glowspot", 0.3, 0.28, 0.12, (255, 255, 255)), ("line", [(0.7, 0.55), (0.6, 0.9)], (150, 162, 180), 1)]})   # nothing on it but you
+    k.cube((-4, 32.4, -3.6), (8, 2, 7.6), HAIR)
+    for s, n in SIDES:
+        k.cube((xo(s, 3.2, 1.6), 20, -3), (1.6, 13, 2), HAIR)
+        k.cube((xo(s, 3.1, 1.9), 22.4, -3.2), (1.9, 1, 2.4), HG)
+    k.cube((-3, 11, 2.8), (6, 22, 1.4), HAIR)
+    k.cube((-1.8, 14, 2.5), (3.6, 1.2, 2), HG)
+    for a in range(4):       # a flat comb of poured metal
+        k.cube((-3 + a * 1.7, 34, 0.4), (0.9, 2.2 + (a in (1, 2)) * 1.4, 0.9), HG)
+    halo = k.bone("halo", [0, 33, 3.6])
+    for i in range(16):
+        a = i * math.tau / 16
+        halo.cube((math.cos(a) * 7.4 - 1.5, 33 + math.sin(a) * 7.4 - 0.6, 3.4), (3, 1.2, 1), HGL if i % 4 == 0 else HG, rot=[0, 0, math.degrees(a) + 90], pivot=[math.cos(a) * 7.4, 33 + math.sin(a) * 7.4, 3.9])
+    for i in range(3):
+        a = math.pi / 2 + i * math.tau / 3
+        halo.cube((math.cos(a) * 9.6 - 0.8, 33 + math.sin(a) * 9.6 - 0.8, 3.1), (1.6, 1.6, 1.6), HGL)
+    hs = head.bone("shell_head", [0, 26, 0])
+    hs.cube((-3.9, 29.8, -4.6), (7.8, 5, 8.4), SHELL, decals={"north": [("line", [(0.1, 0.8), (0.42, 0.62)], (120, 220, 255), 2, {"glowing": True}), ("line", [(0.58, 0.62), (0.9, 0.8)], (120, 220, 255), 2, {"glowing": True})]})
+    hs.cube((-0.8, 34, -5.2), (1.6, 6, 1.8), HG, rot=[-24, 0, 0], pivot=[0, 34, -4])       # a beetle's horn
+    for s, n in SIDES:
+        hs.cube((xo(s, 0.6, 0.8), 38.6, -7), (0.8, 3, 0.9), HG, rot=[-24, 0, -34 * s], pivot=[0, 38.6, -6])
+        hs.cube((xo(s, 2.6, 1.6), 26.6, -4.8), (1.6, 3.6, 2), SHELL)
+    idle, walk = biped(m, 1.4, legs=False, stride=6, bob=0.3)
+    for a, ln in ((idle, 2.4), (walk, 1.4)):
+        a.rot("halo", {0: [0, 0, 0], ln / 2: [0, 0, 60], ln: [0, 0, 120]})   # (three beads: a third of a turn looks like none)
+        a.wave("shell_wings", amp=(5, 0, 0), cycles=3)
+        for s, n in SIDES:
+            a.wave("shell_arm_" + n, amp=(3 if a is idle else 4, 0, 3 * s), phase=0.2 if s > 0 else 0.6)
+    swing(m, "arm_r", None, 0.5)
+    b = m.anim("blades", 0.9, loop=False)
+    for s, n in SIDES:
+        b.rot("arm_" + n, {0: [0, 0, 0], 0.4: [60, 0, 70 * s], 0.6: [104, 0, -8 * s], 0.9: [0, 0, 0]})
+        b.rot("fore_" + n, {0: [0, 0, 0], 0.4: [-30, 0, 0], 0.6: [-20, 0, 0], 0.9: [0, 0, 0]})
+    b.scale("halo", {0: [1, 1, 1], 0.4: [1.5, 1.5, 1], 0.6: [0.8, 0.8, 1], 0.9: [1, 1, 1]})
+    k2 = m.anim("spikes", 0.8, loop=False)
+    k2.rot("arm_r", {0: [0, 0, 0], 0.4: [150, 0, 0], 0.55: [24, 0, 0], 0.8: [0, 0, 0]})
+    k2.rot("torso", {0: [0, 0, 0], 0.4: [10, 0, 0], 0.55: [-34, 0, 0], 0.8: [0, 0, 0]})
+    h = m.anim("horn", 1.0, loop=False)
+    h.rot("body", {0: [0, 0, 0], 0.4: [18, 0, 0], 0.55: [-40, 0, 0], 0.85: [-40, 0, 0], 1.0: [0, 0, 0]})
+    h.rot("shell_wings", {0: [0, 0, 0], 0.4: [-30, 0, 0], 0.55: [20, 0, 0], 1.0: [0, 0, 0]})
+    o = m.anim("sphere", 2.4, loop=False)     # both hands up, and the halo opens as wide as the thing it's making
+    for s, n in SIDES:
+        o.rot("arm_" + n, {0: [0, 0, 0], 0.6: [140, 0, 30 * s], 2.0: [146, 0, 22 * s], 2.2: [84, 0, 6 * s], 2.4: [0, 0, 0]})
+        o.rot("fore_" + n, {0: [0, 0, 0], 0.6: [-34, 0, 0], 2.0: [-34, 0, 0], 2.4: [0, 0, 0]})
+    o.scale("halo", {0: [1, 1, 1], 0.8: [1.7, 1.7, 1], 2.0: [2.1, 2.1, 1], 2.2: [0.5, 0.5, 1], 2.4: [1, 1, 1]})
+    o.rot("halo", {0: [0, 0, 0], 2.4: [0, 0, 360]})
+    return m
+
+
 ALL = [courtesan, pox_mother, gashadokuro, quake_catfish, falling_daruma, hollow_worm, sky_ray, roc, rainbow_serpent, cloth_wraith,
-       pack_ox, hasshaku, tenome, kunekune, okiku, paper_lantern, gaki, nure_onna, salaryman]
+       pack_ox, hasshaku, tenome, kunekune, okiku, paper_lantern, gaki, nure_onna, salaryman, framebound_heir, quicksilver_alchemist]
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources/assets/jjk")
 
 if __name__ == "__main__":

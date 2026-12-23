@@ -73,6 +73,13 @@ public final class BossRewards {
             "Carried: nothing knocks you back.");
     public static final DeferredItem<Item> QUAKE_BARBEL = trophy("quake_barbel",
             "Carried: the ground catches you (no fall damage).");
+    // JJK Additions 0.61
+    public static final DeferredItem<Item> COCOON_HUSK = trophy("shed_cocoon_husk",
+            "Carried: when a hit would leave you nearly dead it closes round you and takes 80% of everything for 3 seconds. Once every 2 minutes.");
+    public static final DeferredItem<Item> LIVING_METAL = trophy("sphere_of_living_metal",
+            "Carried: every 20 seconds it hardens over you and swallows up to 10 damage of the next hit.");
+    public static final DeferredItem<Item> CANNON_CORE = trophy("spent_cannon_core",
+            "Carried: your techniques hit 15% harder from more than 12 blocks away.");
     public static final float TAIL_CHANCE = 0.1f;
 
     static final Map<CurseType, Boon> BOSSES = new EnumMap<>(CurseType.class);
@@ -89,6 +96,9 @@ public final class BossRewards {
         BOSSES.put(CurseType.POX_MOTHER, new Boon(GRAVE_NAIL, 2, 10, 0));
         BOSSES.put(CurseType.GASHADOKURO, new Boon(GIANTS_VERTEBRA, 2, 10, 0));
         BOSSES.put(CurseType.QUAKE_CATFISH, new Boon(QUAKE_BARBEL, 2, 10, 0));
+        BOSSES.put(CurseType.FRAMEBOUND_HEIR, new Boon(COCOON_HUSK, 2, 10, 10));
+        BOSSES.put(CurseType.QUICKSILVER_ALCHEMIST, new Boon(LIVING_METAL, 2, 10, 0));
+        BOSSES.put(CurseType.CANNONEER, new Boon(CANNON_CORE, 2, 20, 0));
         BOSSES.put(CurseType.KENJAKU, new Boon(KenjakusChoice.ITEM, 3, 40, 30));   // JJK Additions: second only to Sukuna; his Choice comes with every kill
     }
 
@@ -244,7 +254,38 @@ public final class BossRewards {
         if (event.getEntity() instanceof Player v && carrying(v, FLESH_EFFIGY)) amount *= 1 - FLESH_CUT;
         Entity by = event.getSource().getEntity();
         if (JjkDamage.credit(by) instanceof ServerPlayer a && a != event.getEntity() && carrying(a, SHRINE_FANG)) amount *= 1 + FANG_BOOST;
+        double far = num("coreRange");   // JJK Additions: Spent Cannon Core
+        if (JjkDamage.credit(by) instanceof ServerPlayer a && a != event.getEntity() && a.distanceToSqr(event.getEntity()) > far * far && carrying(a, CANNON_CORE)) amount *= 1 + (float) num("coreBoost");
         if (amount != event.getAmount()) event.setAmount(amount);
+    }
+
+    static double num(String key) {
+        return com.jacob.jjk.config.CurseNumbers.get("trophies." + key);
+    }
+
+    /** JJK Additions: Shed Cocoon Husk and Sphere of Living Metal. Not against the void or /kill. */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onShielded(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) || event.getNewDamage() <= 0) return;
+        event.setNewDamage(shielded(p, event.getNewDamage(), p.server.overworld().getGameTime()));
+    }
+
+    /** What is left of a hit after the two of them. */
+    public static float shielded(ServerPlayer p, float damage, long now) {
+        var d = p.getPersistentData();
+        if (carrying(p, LIVING_METAL) && now >= d.getLong("jjk_metal_ready")) {
+            d.putLong("jjk_metal_ready", now + Math.round(num("sphereCooldown") * 20));
+            damage = Math.max(0, damage - (float) num("sphereSoak"));
+            p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.CRIT, p.getX(), p.getY() + 1, p.getZ(), 20, 0.4, 0.7, 0.4, 0.1);
+            p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.5f, 1.8f);
+        }
+        if (now >= d.getLong("jjk_husk_until") && now >= d.getLong("jjk_husk_ready") && p.getHealth() - damage < p.getMaxHealth() * num("huskBelow") && carrying(p, COCOON_HUSK)) {
+            d.putLong("jjk_husk_until", now + Math.round(num("huskSeconds") * 20));
+            d.putLong("jjk_husk_ready", now + Math.round(num("huskCooldown") * 20));
+            p.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.WHITE_ASH, p.getX(), p.getY() + 1, p.getZ(), 80, 0.5, 0.8, 0.5, 0.05);
+            p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.TURTLE_EGG_CRACK, SoundSource.PLAYERS, 1.2f, 0.5f);
+        }
+        return now < d.getLong("jjk_husk_until") ? damage * (1 - (float) num("huskCut")) : damage;
     }
 
     /** JJK Additions: Ninth Tail. Only hits from something: starving and the void aren't fooled. */

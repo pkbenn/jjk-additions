@@ -52,7 +52,7 @@ public final class ClientSetup {
         // A body without any cursed energy can't see curses unless they're close (Maki's glasses fix that).
         com.jacob.jjk.curse.CurseEntity.clientHidden = c -> {
             var pl = net.minecraft.client.Minecraft.getInstance().player;
-            return pl != null && ClientData.restriction == com.jacob.jjk.sorcery.Restriction.PHYSICAL.ordinal()
+            return pl != null && !(c instanceof com.jacob.jjk.curse.HumanSorcerer) && ClientData.restriction == com.jacob.jjk.sorcery.Restriction.PHYSICAL.ordinal()   // (people are plain to see)
                     && !com.jacob.jjk.tool.ToolEvents.wearingGlasses(pl)
                     && c.distanceToSqr(pl) > com.jacob.jjk.sorcery.HeavenlyBody.SEE_CURSES_RANGE * com.jacob.jjk.sorcery.HeavenlyBody.SEE_CURSES_RANGE;
         };

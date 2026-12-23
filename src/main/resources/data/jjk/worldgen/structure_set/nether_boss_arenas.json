@@ -15,6 +15,10 @@
     {
       "structure": "jjk:nether_gate",
       "weight": 1
+    },
+    {
+      "structure": "jjk:nether_cocoon",
+      "weight": 3
     }
   ],
   "placement": {

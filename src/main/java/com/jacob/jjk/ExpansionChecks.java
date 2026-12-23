@@ -5,6 +5,10 @@ import com.jacob.jjk.curse.BossRewards;
 import com.jacob.jjk.curse.CurseEntity;
 import com.jacob.jjk.curse.CurseScaling;
 import com.jacob.jjk.curse.CurseType;
+import com.jacob.jjk.curse.QuicksilverAlchemistEntity;
+import com.jacob.jjk.curse.RivalSorcererEntity;
+import com.jacob.jjk.curse.Rivals;
+import com.jacob.jjk.curse.SkilledCurse;
 import com.jacob.jjk.innate.EnergyDischarge;
 import com.jacob.jjk.registry.ModEntities;
 import com.jacob.jjk.registry.ModItems;
@@ -26,7 +30,7 @@ import static com.jacob.jjk.AdditionsChecks.check;
 import static com.jacob.jjk.AdditionsChecks.spawn;
 
 /** JJK Additions: checks for the 0.61 expansion, run with the others. */
-final class ExpansionChecks {
+public final class ExpansionChecks {
     static void run(ServerLevel level) {
         shikigami(level);
         aggro(level);
@@ -34,6 +38,8 @@ final class ExpansionChecks {
         rewards(level);
         discharge(level);
         beasts(level);
+        rivals(level);
+        trophies(level);
     }
 
     static ServerPlayer sorcerer(ServerLevel level, String name, Innate innate, int grade) {
@@ -179,6 +185,191 @@ final class ExpansionChecks {
         for (int i = 0; i < 201; i++) com.jacob.jjk.innate.AuspiciousBeasts.tick(p);
         check("Kirin halves a hit, then some of it comes back", took > 3 && took < 5 && p.getHealth() < mid && p.isAlive(), "took " + took + " of 8, then " + (mid - p.getHealth()));
         Phase7Checks.leave(p);
+    }
+
+    private static void rivals(ServerLevel level) {
+        ServerPlayer p = sorcerer(level, "rivalled", Innate.TEN_SHADOWS, 0);
+        List<String> wrong = new ArrayList<>();
+        var seen = new TreeMap<String, Integer>();
+        for (int g = 0; g < 5; g++) {
+            Sorcery.data(p).xp = Grades.XP_REQUIRED[g];
+            for (int i = 0; i < 60; i++) {
+                var r = (RivalSorcererEntity) ModEntities.CURSES.get(CurseType.RIVAL_SORCERER).get().create(level);
+                r.moveTo(12.5, 201, 8.5, 0, 0);
+                r.finalizeSpawn(level, level.getCurrentDifficultyAt(r.blockPosition()), net.minecraft.world.entity.MobSpawnType.EVENT, null);
+                if (r.grade() > Math.min(g, 3)) wrong.add(Grades.NAMES[g] + " met " + r.grade());
+                var s = r.loot();
+                if (s.isEmpty() || s.is(ModItems.SUKUNA_FINGER.get()) || s.is(ModItems.REBIRTH_SEAL.get()) || s.is(ModItems.PRISON_REALM.get())) wrong.add("drops " + s);
+                seen.merge(s.getHoverName().getString(), 1, Integer::sum);
+            }
+        }
+        LOG.info("TABLE what 300 rivals would drop: {}", seen);
+        check("rivals never outrank the player or pass Grade 1, and drop one thing that isn't ultra-rare", wrong.isEmpty(), "wrong: " + wrong);
+        long sum = 0;
+        int lo = Integer.MAX_VALUE, hi = 0;
+        for (int i = 0; i < 2000; i++) {
+            int t = Rivals.interval(level.random);
+            sum += t;
+            lo = Math.min(lo, t);
+            hi = Math.max(hi, t);
+        }
+        check("a rival comes once per 1 to 2 hours of a player's own play time", lo >= 72000 && hi <= 144000, "average " + sum / 2000 / 1200 + " minutes");
+        Sorcery.data(p).xp = Grades.XP_REQUIRED[4];
+        RivalSorcererEntity came = null;
+        int tries = 0;
+        while (came == null && tries++ < 60) came = Rivals.come(p);
+        check("one can turn up near a player", came != null && level.getEntity(came.getUUID()) != null, tries + " tries");
+        if (came != null) came.discard();
+        Phase7Checks.leave(p);
+    }
+
+    private static void trophies(ServerLevel level) {
+        ServerPlayer p = sorcerer(level, "trophies", Innate.TEN_SHADOWS, 4);
+        float bare = BossRewards.shielded(p, 30, 1000);
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(BossRewards.LIVING_METAL.get()));
+        float first = BossRewards.shielded(p, 30, 1000), second = BossRewards.shielded(p, 30, 1100), later = BossRewards.shielded(p, 30, 1000 + 400);
+        check("the Sphere of Living Metal swallows part of one hit every 20 seconds", bare == 30 && first == 20 && second == 30 && later == 20, first + " " + second + " " + later);
+        p.getInventory().clearContent();
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(BossRewards.COCOON_HUSK.get()));
+        float all = p.getHealth();
+        float light = BossRewards.shielded(p, 1, 5000), deadly = BossRewards.shielded(p, all, 5001), during = BossRewards.shielded(p, 10, 5050), after = BossRewards.shielded(p, all, 5100);
+        check("the Shed Cocoon Husk closes on a deadly hit for 3 seconds, then needs 2 minutes", light == 1 && Math.abs(deadly - all * 0.2f) < 0.01 && Math.abs(during - 2) < 0.01 && after == all,
+                light + " " + deadly + " " + during + " " + after);
+        Phase7Checks.leave(p);
+    }
+
+    // ---------------------------------------------------------------- over real ticks, in the middle of Phase 7's plan
+
+    private static CurseEntity foe(ServerLevel level, CurseType type, double x) {
+        CurseEntity f = (CurseEntity) ModEntities.CURSES.get(type).get().create(level);
+        f.moveTo(x, 201, 8.5, 90, 0);
+        f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(0);
+        f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
+        level.addFreshEntity(f);
+        return f;
+    }
+
+    static int plan(ServerLevel level, int t) {
+        List<String> landed = new ArrayList<>(), dud = new ArrayList<>(), casts = new ArrayList<>(), empty = new ArrayList<>();
+        for (String move : List.of("CANNONEER.blast", "CANNONEER.quick", "CANNONEER.split", "FRAMEBOUND_HEIR.dash", "FRAMEBOUND_HEIR.flurry",
+                "QUICKSILVER_ALCHEMIST.blades", "QUICKSILVER_ALCHEMIST.spikes", "QUICKSILVER_ALCHEMIST.horn")) {
+            String[] m = move.split("[.]");
+            Phase7Checks.at(t, () -> {
+                Phase7Checks.home(level);
+                Phase7Checks.foe = foe(level, CurseType.valueOf(m[0]), 15.5);
+                Phase7Checks.low = 400;
+            });
+            Phase7Checks.at(t + 2, () -> {
+                Phase7Checks.foe.setTarget(Phase7Checks.me);
+                ((SkilledCurse) Phase7Checks.foe).use(m[1], Phase7Checks.me);
+            });
+            watch(t + 3, 60);
+            Phase7Checks.at(t + 63, () -> {
+                (Phase7Checks.low < 400 ? landed : dud).add(move.toLowerCase() + String.format(" %.1f", 400 - Phase7Checks.low));
+                Phase7Checks.foe.discard();
+            });
+            t += 66;
+        }
+        for (Innate innate : Innate.values()) {
+            Phase7Checks.at(t, () -> {
+                Phase7Checks.home(level);
+                var r = (RivalSorcererEntity) foe(level, CurseType.RIVAL_SORCERER, 14.5);
+                r.setup(3, innate);
+                r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(0);
+                Phase7Checks.foe = r;
+                Phase7Checks.low = 400;
+            });
+            Phase7Checks.at(t + 2, () -> {
+                Phase7Checks.foe.setTarget(Phase7Checks.me);
+                ((SkilledCurse) Phase7Checks.foe).use("technique", Phase7Checks.me);
+            });
+            watch(t + 3, 60);
+            Phase7Checks.at(t + 63, () -> {
+                (Phase7Checks.low < 400 ? casts : empty).add(innate.name().toLowerCase() + String.format(" %.1f", 400 - Phase7Checks.low));
+                Phase7Checks.foe.discard();
+            });
+            t += 66;
+        }
+        Phase7Checks.at(t, () -> {
+            LOG.info("TABLE 0.61 boss moves on a player standing still (Hard, no armour): {}", landed);
+            LOG.info("TABLE a Grade 1 rival's techniques, one cast each (Hard, no armour): {}", casts);
+            check("every new boss move lands on a player who stands still", dud.isEmpty(), "missed: " + dud);
+            check("rivals can use every technique in the mod", empty.isEmpty(), "did nothing: " + empty);
+        });
+
+        // the frame: still is safe, moving is not
+        float[] kept = new float[1];
+        for (boolean moves : new boolean[]{false, true}) {
+            Phase7Checks.at(t += 5, () -> {
+                Phase7Checks.home(level);
+                Phase7Checks.foe = foe(level, CurseType.FRAMEBOUND_HEIR, 16.5);
+                Phase7Checks.low = 400;
+            });
+            Phase7Checks.at(t + 2, () -> {
+                Phase7Checks.foe.setTarget(Phase7Checks.me);
+                ((SkilledCurse) Phase7Checks.foe).use("frame", Phase7Checks.me);
+            });
+            if (moves) Phase7Checks.at(t + 7, () -> Phase7Checks.me.teleportTo(12.5, 201, 9.5));
+            watch(t + 3, 30);
+            Phase7Checks.at(t + 34, () -> {
+                if (!moves) kept[0] = Phase7Checks.low;
+                else check("the frame spares whoever stands still and catches whoever moves", kept[0] == 400 && Phase7Checks.low < 400, "still " + kept[0] + ", moved " + Phase7Checks.low);
+                Phase7Checks.foe.discard();
+            });
+            t += 36;
+        }
+
+        // the Perfect Sphere: a player walking round her (never sprinting) is never touched; one who stands still is gone
+        Phase7Checks.at(t += 5, () -> {
+            Phase7Checks.home(level);
+            Phase7Checks.me.teleportTo(10.5, 201, 8.5);
+            Phase7Checks.foe = foe(level, CurseType.QUICKSILVER_ALCHEMIST, 16.5);
+            Phase7Checks.low = 400;
+        });
+        int s = t + 2;
+        Phase7Checks.at(s, () -> {
+            Phase7Checks.foe.setTarget(Phase7Checks.me);
+            ((SkilledCurse) Phase7Checks.foe).use("sphere", Phase7Checks.me);
+        });
+        for (int i = 1; i < 245; i++) {
+            double a = Math.PI + i * 0.21 / 6;
+            Phase7Checks.at(s + i, () -> Phase7Checks.me.teleportTo(16.5 + Math.cos(a) * 6, 201, 8.5 + Math.sin(a) * 6));
+        }
+        watch(s + 1, 250);
+        ServerPlayer[] idler = new ServerPlayer[1];
+        Phase7Checks.at(s + 252, () -> {
+            check("a player walking round her for the whole Perfect Sphere is never touched", Phase7Checks.low == 400 && ((QuicksilverAlchemistEntity) Phase7Checks.foe).orb() == null, "health " + Phase7Checks.low);
+            Phase7Checks.home(level);
+            Phase7Checks.me.teleportTo(30.5, 201, 2.5);
+            idler[0] = Phase7Checks.player(level, "idler");
+            idler[0].teleportTo(12.5, 201, 8.5);
+            Phase7Checks.foe = foe(level, CurseType.QUICKSILVER_ALCHEMIST, 16.5);
+            Phase7Checks.foe.setTarget(idler[0]);
+            ((SkilledCurse) Phase7Checks.foe).use("sphere", idler[0]);
+        });
+        Phase7Checks.at(s + 340, () -> {
+            check("it kills whoever lets it touch them", !idler[0].isAlive(), "health " + idler[0].getHealth());
+            Phase7Checks.foe.discard();
+            Phase7Checks.leave(idler[0]);
+        });
+        return com.jacob.jjk.world.EncounterChecks.plan(level, s + 345);
+    }
+
+    private static void watch(int from, int ticks) {
+        for (int i = 0; i < ticks; i++) Phase7Checks.at(from + i, () -> Phase7Checks.low = Math.min(Phase7Checks.low, Phase7Checks.hp(Phase7Checks.me)));
+    }
+
+    /** For checks that live in other packages. */
+    public static void later(int tick, Runnable r) {
+        Phase7Checks.at(tick, r);
+    }
+
+    public static ServerPlayer fighter() {
+        return Phase7Checks.me;
+    }
+
+    public static void verdict(String what, boolean ok, String detail) {
+        check(what, ok, detail);
     }
 
     private ExpansionChecks() {}

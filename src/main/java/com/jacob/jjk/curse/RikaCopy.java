@@ -25,40 +25,44 @@ public final class RikaCopy {
     private RikaCopy() {}
 
     public static void cast(RikaEntity r, ServerLevel sl, Innate t, LivingEntity target) {
+        cast(r, sl, t, target, target.position(), r.manifested() ? 1.25f : 1f);
+    }
+
+    /** JJK Additions: rival sorcerers cast these too. at: where it's thrown (their target's feet, now or a moment ago). */
+    public static void cast(CurseEntity r, ServerLevel sl, Innate t, LivingEntity target, Vec3 at, float k) {
         if (t == null) return;
-        float k = r.manifested() ? 1.25f : 1f;
         switch (t) {
-            case LIMITLESS -> red(r, sl, target, 18 * k);
-            case DISASTER_FLAMES -> eruption(r, sl, target, 16 * k);
-            case ICE_FORMATION -> iceSpikes(r, sl, target, 14 * k);
-            case BLOOD_MANIPULATION -> bloodBeam(r, sl, target, 16 * k);
+            case LIMITLESS -> red(r, sl, target, at, 18 * k);
+            case DISASTER_FLAMES -> eruption(r, sl, target, at, 16 * k);
+            case ICE_FORMATION -> iceSpikes(r, sl, target, at, 14 * k);
+            case BLOOD_MANIPULATION -> bloodBeam(r, sl, target, at, 16 * k);
             case CURSED_SPEECH -> stop(r, sl);
             case BOOGIE_WOOGIE -> swap(r, sl, target);
             case TEN_SHADOWS -> shadows(r, sl, target, 10 * k);
             case IDLE_TRANSFIGURATION -> soulTouch(r, sl, target, 12 * k);
             case PROJECTION_SORCERY -> frame(r, sl, target, 10 * k);
             case CURSED_SPIRIT_MANIPULATION -> release(r, sl, target);
-            case IDLE_DEATH_GAMBLE -> balls(r, sl, target, 3 * k);
-            case PUPPET_MANIPULATION, ENERGY_DISCHARGE -> cannon(r, sl, target, 16 * k);
-            case AUSPICIOUS_BEASTS -> red(r, sl, target, 14 * k);   // the dragon goes straight through
+            case IDLE_DEATH_GAMBLE -> balls(r, sl, target, at, 3 * k);
+            case PUPPET_MANIPULATION, ENERGY_DISCHARGE -> cannon(r, sl, target, at, 16 * k);
+            case AUSPICIOUS_BEASTS -> red(r, sl, target, at, 14 * k);   // the dragon goes straight through
         }
     }
 
     /** Puppet Manipulation: no puppets of her own, so she makes herself the cannon. */
-    static void cannon(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
+    static void cannon(CurseEntity r, ServerLevel sl, LivingEntity t, Vec3 aimAt, float dmg) {
         Vec3 from = mouth(r);
-        Vec3 to = t.position().add(0, t.getBbHeight() * 0.5, 0);
+        Vec3 to = aimAt.add(0, t.getBbHeight() * 0.5, 0);
         com.jacob.jjk.puppet.MechEntity.fireBeam(sl, r, null, from, to.subtract(from), from.distanceTo(to) + 2, 1.3, dmg, 2.0, false);
         sl.playSound(null, from.x, from.y, from.z, com.jacob.jjk.registry.ModSounds.CANNON_FIRE.get(), net.minecraft.sounds.SoundSource.HOSTILE, 2.5f, 0.8f);
     }
 
-    static Vec3 mouth(RikaEntity r) {
+    static Vec3 mouth(CurseEntity r) {
         return r.position().add(0, r.getBbHeight() * 0.82, 0);
     }
 
     /** Limitless: her Red, a repelling blast down a line at the target. */
-    static void red(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
-        Vec3 from = mouth(r), aim = CurseEntity.center(t).subtract(from).normalize();
+    static void red(CurseEntity r, ServerLevel sl, LivingEntity t, Vec3 aimAt, float dmg) {
+        Vec3 from = mouth(r), aim = aimAt.add(0, t.getBbHeight() * 0.5, 0).subtract(from).normalize();
         double len = 22;
         Fx.at(sl, FxType.RED, from, aim, (float) len);
         sl.playSound(null, r.getX(), r.getY(), r.getZ(), ModSounds.RED_BLAST.get(), SoundSource.HOSTILE, 3f, 0.8f);
@@ -73,8 +77,8 @@ public final class RikaCopy {
     }
 
     /** Disaster Flames: the ground under the target glows, then erupts. */
-    static void eruption(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
-        Vec3 at = ground(sl, t.position());
+    static void eruption(CurseEntity r, ServerLevel sl, LivingEntity t, Vec3 aimAt, float dmg) {
+        Vec3 at = ground(sl, aimAt);
         Fx.at(sl, FxType.ERUPTION_WARN, at, Vec3.ZERO, 16);
         sl.playSound(null, at.x, at.y, at.z, ModSounds.ERUPTION_RUMBLE.get(), SoundSource.HOSTILE, 2f, 0.8f);
         CurseTasks.later(sl, 16, () -> {
@@ -91,8 +95,8 @@ public final class RikaCopy {
     }
 
     /** Ice Formation: a line of spikes racing along the ground to the target. */
-    static void iceSpikes(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
-        Vec3 dir = t.position().subtract(r.position()).multiply(1, 0, 1).normalize();
+    static void iceSpikes(CurseEntity r, ServerLevel sl, LivingEntity t, Vec3 aimAt, float dmg) {
+        Vec3 dir = aimAt.subtract(r.position()).multiply(1, 0, 1).normalize();
         sl.playSound(null, r.getX(), r.getY(), r.getZ(), ModSounds.ICE_SPIKE.get(), SoundSource.HOSTILE, 2.5f, 0.8f);
         java.util.Set<LivingEntity> hit = new java.util.HashSet<>();
         for (int i = 1; i <= 16; i++) {
@@ -114,8 +118,8 @@ public final class RikaCopy {
     }
 
     /** Blood Manipulation: a piercing beam of compressed blood, and the wound keeps bleeding. */
-    static void bloodBeam(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
-        Vec3 from = mouth(r), aim = CurseEntity.center(t).subtract(from).normalize();
+    static void bloodBeam(CurseEntity r, ServerLevel sl, LivingEntity t, Vec3 aimAt, float dmg) {
+        Vec3 from = mouth(r), aim = aimAt.add(0, t.getBbHeight() * 0.5, 0).subtract(from).normalize();
         double len = 30;
         Fx.at(sl, FxType.BLOOD_BEAM, from, aim.scale(len), 0);
         sl.playSound(null, r.getX(), r.getY(), r.getZ(), ModSounds.BLOOD_PIERCE.get(), SoundSource.HOSTILE, 3f, 0.8f);
@@ -129,7 +133,7 @@ public final class RikaCopy {
     }
 
     /** Cursed Speech: "Stop." - every player around her is stopped where they stand. */
-    static void stop(RikaEntity r, ServerLevel sl) {
+    static void stop(CurseEntity r, ServerLevel sl) {
         Fx.at(sl, FxType.SPEECH, mouth(r), r.getLookAngle(), com.jacob.jjk.innate.CursedSpeech.Command.STOP.ordinal());
         sl.playSound(null, r.getX(), r.getY(), r.getZ(), ModSounds.SPEECH_STOP.get(), SoundSource.HOSTILE, 3f, 0.7f);
         for (LivingEntity e : r.victims(r.getBoundingBox().inflate(16))) {
@@ -140,7 +144,7 @@ public final class RikaCopy {
     }
 
     /** Boogie Woogie: a clap, and she and the target trade places. */
-    static void swap(RikaEntity r, ServerLevel sl, LivingEntity t) {
+    static void swap(CurseEntity r, ServerLevel sl, LivingEntity t) {
         Vec3 a = r.position(), b = t.position();
         Fx.on(r, FxType.CLAP);
         sl.playSound(null, a.x, a.y, a.z, ModSounds.CLAP.get(), SoundSource.HOSTILE, 3f, 0.8f);
@@ -155,7 +159,7 @@ public final class RikaCopy {
     }
 
     /** Ten Shadows: the target's shadow swallows its legs and holds it. */
-    static void shadows(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
+    static void shadows(CurseEntity r, ServerLevel sl, LivingEntity t, float dmg) {
         Fx.on(t, FxType.SHADOW_GRAB, 40);
         sl.playSound(null, t.getX(), t.getY(), t.getZ(), ModSounds.SHADOW_SUMMON.get(), SoundSource.HOSTILE, 2f, 0.8f);
         t.hurt(r.damageSources().mobAttack(r), dmg);
@@ -164,7 +168,7 @@ public final class RikaCopy {
     }
 
     /** Idle Transfiguration: she reaches out and touches the soul - two stacks of Transfigured. */
-    static void soulTouch(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
+    static void soulTouch(CurseEntity r, ServerLevel sl, LivingEntity t, float dmg) {
         Vec3 to = t.position().subtract(r.position());
         if (to.horizontalDistance() > 4) {   // she bounds in to reach them
             Vec3 at = t.position().subtract(to.multiply(1, 0, 1).normalize().scale(2.5));
@@ -178,7 +182,7 @@ public final class RikaCopy {
     }
 
     /** Projection Sorcery: a dash past the target that freezes it in a frame. */
-    static void frame(RikaEntity r, ServerLevel sl, LivingEntity t, float dmg) {
+    static void frame(CurseEntity r, ServerLevel sl, LivingEntity t, float dmg) {
         Vec3 dir = t.position().subtract(r.position()).multiply(1, 0, 1).normalize();
         Vec3 end = t.position().add(dir.scale(3));
         Fx.onDir(r, FxType.PROJ_DASH, end.subtract(r.position()), 6);
@@ -191,9 +195,9 @@ public final class RikaCopy {
     }
 
     /** Cursed Spirit Manipulation: she lets out a few lesser curses of her own. */
-    static void release(RikaEntity r, ServerLevel sl, LivingEntity t) {
+    static void release(CurseEntity r, ServerLevel sl, LivingEntity t) {
         sl.playSound(null, r.getX(), r.getY(), r.getZ(), ModSounds.SPIRIT_RELEASE.get(), SoundSource.HOSTILE, 2.5f, 0.8f);
-        CurseType[] kinds = {CurseType.LURKER, CurseType.FLY_HEAD, CurseType.FLY_HEAD};
+        CurseType[] kinds = {r instanceof RikaEntity ? CurseType.LURKER : CurseType.FLY_HEAD, CurseType.FLY_HEAD, CurseType.FLY_HEAD};
         for (int i = 0; i < kinds.length; i++) {
             double a = i * Math.PI * 2 / kinds.length;
             Vec3 at = ground(sl, r.position().add(Math.cos(a) * 3, 0, Math.sin(a) * 3));
@@ -209,8 +213,8 @@ public final class RikaCopy {
     }
 
     /** Idle Death Gamble: a spray of steel balls. */
-    static void balls(RikaEntity r, ServerLevel sl, LivingEntity t, float each) {
-        Vec3 from = mouth(r), aim = CurseEntity.center(t).subtract(from).normalize();
+    static void balls(CurseEntity r, ServerLevel sl, LivingEntity t, Vec3 aimAt, float each) {
+        Vec3 from = mouth(r), aim = aimAt.add(0, t.getBbHeight() * 0.5, 0).subtract(from).normalize();
         Fx.at(sl, FxType.BALL_RUSH, from, aim, 20);
         sl.playSound(null, r.getX(), r.getY(), r.getZ(), ModSounds.BALL_RUSH.get(), SoundSource.HOSTILE, 3f, 0.8f);
         for (LivingEntity e : r.victims(new AABB(from, from.add(aim.scale(20))).inflate(4))) {

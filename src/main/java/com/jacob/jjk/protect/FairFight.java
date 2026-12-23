@@ -25,6 +25,13 @@ public final class FairFight {
 
     private static final Map<Player, Burst> BURSTS = new WeakHashMap<>();
 
+    private static final java.util.Set<net.minecraft.world.damagesource.DamageSource> EXEMPT = java.util.Collections.newSetFromMap(new WeakHashMap<>());
+
+    /** The one deliberate exception (the Perfect Sphere): this hit isn't capped. */
+    public static void exempt(net.minecraft.world.damagesource.DamageSource s) {
+        EXEMPT.add(s);
+    }
+
     static boolean wild(Entity e) {
         return e instanceof CurseEntity c && !c.isServant() || e instanceof ShikigamiEntity s && s.isWild();
     }
@@ -42,7 +49,7 @@ public final class FairFight {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDamage(LivingDamageEvent.Pre event) {
-        if (event.getEntity() instanceof Player p && !p.level().isClientSide && wild(event.getSource().getEntity()))
+        if (event.getEntity() instanceof Player p && !p.level().isClientSide && wild(event.getSource().getEntity()) && !EXEMPT.contains(event.getSource()))
             event.setNewDamage(allow(p, event.getNewDamage(), p.level().getGameTime()));
     }
 

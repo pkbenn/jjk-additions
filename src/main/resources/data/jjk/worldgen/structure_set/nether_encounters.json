@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "jjk:nether_pit",
+      "weight": 1
+    },
+    {
+      "structure": "jjk:nether_detention",
+      "weight": 1
+    },
+    {
+      "structure": "jjk:nether_platform",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 6,
+    "salt": 734161,
+    "exclusion_zone": {
+      "other_set": "jjk:nether_boss_arenas",
+      "chunk_count": 4
+    }
+  }
+}

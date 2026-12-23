@@ -1,0 +1,9 @@
+{
+  "type": "jjk:cursed_site",
+  "kind": "detention",
+  "place": "nether",
+  "biomes": "minecraft:crimson_forest",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}
