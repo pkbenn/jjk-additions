@@ -6,7 +6,7 @@
       "#minecraft:is_overworld",
       {
         "type": "neoforge:not",
-        "value": "#neoforge:no_default_monsters"
+        "value": "#c:no_default_monsters"
       }
     ]
   },

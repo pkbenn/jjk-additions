@@ -409,10 +409,12 @@ final class CursedMobChecks {
         boolean stays = night != null && night.isPersistenceRequired();
         if (night != null) {
             night.setNoAi(true);
-            for (int i = 0; i < 21; i++) night.tick();
+            night.tickCount = 1;   // (it looks at the clock once a second)
+            night.tick();
             stays &= !night.isRemoved();
             level.setDayTime(24000 + 1000);
-            for (int i = 0; i < 21; i++) night.tick();
+            night.tickCount = 1;   // (it looks at the clock once a second)
+            night.tick();
         }
         check("one at a time, there all night, gone at dawn", second && stays && night.isRemoved(), "second refused " + second + ", stayed " + stays);
         level.setDayTime(day);

@@ -6,7 +6,7 @@
       "#jjk:dark_places",
       {
         "type": "neoforge:not",
-        "value": "#neoforge:no_default_monsters"
+        "value": "#c:no_default_monsters"
       }
     ]
   },
