@@ -430,6 +430,12 @@ final class CursedMobChecks {
         return n;
     }
 
+    private static int items(ServerPlayer p) {
+        int n = 0;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) n += p.getInventory().getItem(i).getCount();
+        return n;
+    }
+
     private static void rewards(ServerLevel level) {
         List<String> open = new ArrayList<>();
         for (CurseType t : CurseType.values()) if (t.isSpecial() != com.jacob.jjk.registry.ModEntities.type(t).is(net.neoforged.neoforge.common.Tags.EntityTypes.BOSSES)) open.add(t.id);
@@ -440,10 +446,22 @@ final class CursedMobChecks {
         BossRewards.reward(CurseType.POX_MOTHER, b, p);
         int wild = cores(p), full = com.jacob.jjk.world.Respawns.xp(b, 100);
         com.jacob.jjk.world.Respawns.markCalled(b);
-        for (int i = 0; i < 5; i++) BossRewards.reward(CurseType.POX_MOTHER, b, p);
+        boolean neverEmpty = true;
+        for (int i = 0; i < 5; i++) {
+            int had = items(p);
+            BossRewards.reward(CurseType.POX_MOTHER, b, p);
+            neverEmpty &= items(p) > had;
+        }
+        check("a rematch always pays a tool or a rare", neverEmpty, "");
         int after = cores(p), half = com.jacob.jjk.world.Respawns.xp(b, 100);
+        int none = com.jacob.jjk.sorcery.JjkDamage.scaled(b, 100);
+        com.jacob.jjk.sorcery.JjkDamage.record(b, com.jacob.jjk.sorcery.JjkDamage.tag(level.damageSources().playerAttack(p)), b.getMaxHealth() * 0.25f);
+        int quarter = com.jacob.jjk.sorcery.JjkDamage.scaled(b, 100);
+        com.jacob.jjk.sorcery.JjkDamage.record(b, com.jacob.jjk.sorcery.JjkDamage.tag(level.damageSources().playerAttack(p)), b.getMaxHealth() * 0.5f);
+        check("XP follows the share of its health jujutsu took: none, half at a quarter, all from half up", none == 0 && quarter == 50 && com.jacob.jjk.sorcery.JjkDamage.scaled(b, 100) == 100,
+                none + " " + quarter + " " + com.jacob.jjk.sorcery.JjkDamage.scaled(b, 100));
         BossRewards.testRewards = false;
-        check("a boss found in the world pays 2 or 3 cores, a called-back one none and half the XP", wild >= 2 && wild <= 3 && after == wild && full == 100 && half == 50,
+        check("a boss found in the world pays 2 or 3 cores, a called-back one none and three quarters of the XP", wild >= 2 && wild <= 3 && after == wild && full == 100 && half == 75,
                 "cores " + wild + " then " + after + ", XP " + full + " then " + half);
         b.discard();
     }

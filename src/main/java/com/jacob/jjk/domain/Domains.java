@@ -408,8 +408,9 @@ public final class Domains {
             sound(arena, p.position(), ModSounds.DOMAIN_SHATTER.get(), 2.5f, 0.8f);
             if (mine > theirs) {
                 if (sp != null) com.jacob.jjk.quest.Milestones.grant(sp, com.jacob.jjk.quest.Milestones.DOMAIN_CLASH);
-                if (sp != null) DomainMastery.gain(sp, DomainMastery.CLASH_WIN);
-                if (other instanceof ServerPlayer op) DomainMastery.gain(op, DomainMastery.CLASH_LOSS);
+                boolean pays = clashPays(p, other);
+                if (sp != null && pays) DomainMastery.gain(sp, DomainMastery.CLASH_WIN);
+                if (other instanceof ServerPlayer op && pays) DomainMastery.gain(op, DomainMastery.CLASH_LOSS);
                 if (other instanceof ServerPlayer op) Sorcery.title(op, Component.literal("DOMAIN CRUSHED").withStyle(ChatFormatting.DARK_RED),
                         Component.literal(name(p) + "'s domain overpowered yours").withStyle(ChatFormatting.GRAY));
                 collapse(host, true);
@@ -422,8 +423,9 @@ public final class Domains {
                             Component.literal(host.ownerName + "'s domain is stronger").withStyle(ChatFormatting.GRAY));
                 } else CurseDomains.failed(p);
                 if (other instanceof ServerPlayer op) com.jacob.jjk.quest.Milestones.grant(op, com.jacob.jjk.quest.Milestones.DOMAIN_CLASH);
-                if (other instanceof ServerPlayer op) DomainMastery.gain(op, DomainMastery.CLASH_WIN);
-                if (sp != null) DomainMastery.gain(sp, DomainMastery.CLASH_LOSS);
+                boolean pays = clashPays(p, other);
+                if (other instanceof ServerPlayer op && pays) DomainMastery.gain(op, DomainMastery.CLASH_WIN);
+                if (sp != null && pays) DomainMastery.gain(sp, DomainMastery.CLASH_LOSS);
                 if (other instanceof ServerPlayer op) Sorcery.bar(op, "Your domain held against " + name(p) + "'s", ChatFormatting.GOLD);
             }
             if (sp != null) Sorcery.sync(sp);
@@ -434,6 +436,20 @@ public final class Domains {
     }
 
     // ================================================================ opening
+
+    /** When each pair of players last clashed for mastery (server ticks). */
+    static final Map<String, Integer> CLASHED = new HashMap<>();
+
+    /** Two players trading clashes only earn mastery for it every so often; a clash with a curse always counts. */
+    static boolean clashPays(LivingEntity a, LivingEntity b) {
+        if (!(a instanceof ServerPlayer pa) || !(b instanceof ServerPlayer pb)) return true;
+        String pair = pa.getUUID().compareTo(pb.getUUID()) < 0 ? pa.getUUID() + "+" + pb.getUUID() : pb.getUUID() + "+" + pa.getUUID();
+        int now = pa.server.getTickCount();
+        Integer last = CLASHED.get(pair);
+        if (last != null && now - last < com.jacob.jjk.config.CurseNumbers.get("xp.clashGapSeconds") * 20) return false;
+        CLASHED.put(pair, now);
+        return true;
+    }
 
     static int freeSlot(DomainType type) {
         for (int s = 0; ; s++) {
@@ -455,7 +471,6 @@ public final class Domains {
         a.barrierMax = a.barrier = p instanceof ServerPlayer sp ? (60 + 25 * Sorcery.data(sp).grade()) * DomainMastery.barrier(mastery) : CurseDomains.BARRIER;
         a.duration = p instanceof ServerPlayer ? DomainMastery.duration(type, mastery, open) : type.duration;
         a.duration += (int) Math.round(com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.DOMAIN_EXTRA, 5) * 20);   // JJK Additions: pays back the sure-hit delay
-        if (p instanceof ServerPlayer sp) DomainMastery.gain(sp, DomainMastery.OPENED);
         if (open) {
             openField(a, p);
             return;
@@ -663,8 +678,7 @@ public final class Domains {
     static void press(Active a, LivingEntity owner, boolean pressing) {
         if (!pressing || a.age() < LANDING || a.ticks % 20 != 0 || a.pressure >= DomainMastery.PRESSURE_CAP) return;
         if (!(owner instanceof ServerPlayer sp)) return;
-        a.pressure++;
-        DomainMastery.gain(sp, 1);
+        DomainMastery.gain(sp, a.pressure++ == 0 ? 1 + DomainMastery.OPENED : 1);   // the points for opening it land with the first enemy caught
     }
 
     // ================================================================ a Perfected domain, without a barrier
@@ -901,6 +915,7 @@ public final class Domains {
         CASTING.clear();
         ACTIVE.clear();
         HIT_CD.clear();
+        CLASHED.clear();
         SimpleDomain.clear();
         DomainEffects.clear();
         CurseDomains.clear();

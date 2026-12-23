@@ -310,7 +310,7 @@ public final class Sorcery {
             playSound(p, com.jacob.jjk.registry.ModSounds.BLACK_FLASH.get(), 1.6f, 1f);
             title(p, Component.empty(), Component.literal("BLACK FLASH").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
             d.energy = Math.min(d.maxEnergy(), d.energy + 30);
-            addXp(p, d, 10);
+            if (target instanceof net.minecraft.world.entity.monster.Enemy) addXp(p, d, 10);   // not for punching villagers, pets or friends
         } else {
             amount += bonus;
             playSound(p, com.jacob.jjk.registry.ModSounds.DIVERGENT_HIT.get(), 1f, 0.95f + p.getRandom().nextFloat() * 0.1f);

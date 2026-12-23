@@ -230,7 +230,8 @@ public final class Respawns {
 
     /** Kill XP for a curse: half for one that was lured or called back. */
     public static int xp(Entity curse, int xp) {
-        return curse.getPersistentData().getBoolean(LURED) || calledBack(curse) ? (int) Math.round(xp * ServerConfig.get(ServerConfig.LURE_XP_MULT, 0.5)) : xp;
+        if (calledBack(curse)) return (int) Math.round(xp * com.jacob.jjk.config.CurseNumbers.get("bossLoot.rematchXp"));
+        return curse.getPersistentData().getBoolean(LURED) ? (int) Math.round(xp * ServerConfig.get(ServerConfig.LURE_XP_MULT, 0.5)) : xp;
     }
 
     /** Whether a dead Finger Bearer drops its finger: always for one out of its own seal, rarely for one called back. */

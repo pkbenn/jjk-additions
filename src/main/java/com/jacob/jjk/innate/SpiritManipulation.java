@@ -184,12 +184,13 @@ public final class SpiritManipulation {
         CurseType t = c.curseType();
         d.spirits.add(t.id);
         d.spiritSel = d.spirits.size() - 1;
+        int gained = com.jacob.jjk.sorcery.JjkDamage.scaled(c, com.jacob.jjk.world.Respawns.xp(c, com.jacob.jjk.sorcery.Grades.killXp(t.xp)));   // the same rules as a kill
         c.discard();   // taken in whole: no corpse, no drops
-        Sorcery.addXp(p, d, com.jacob.jjk.sorcery.Grades.killXp(t.xp));   // it counts as an exorcism
+        Sorcery.addXp(p, d, gained);   // it counts as an exorcism
         d.exorcised.merge(t.id, 1, Integer::sum);
         Fx.on(p, FxType.SPIRIT_SWALLOW);
         p.level().playSound(null, p.getX(), p.getEyeY(), p.getZ(), ModSounds.SPIRIT_SWALLOW.get(), SoundSource.PLAYERS, 1.2f, 1f);
-        p.displayClientMessage(Component.literal("Absorbed " + t.displayName + ". It tastes like a rag soaked in vomit.  +" + t.xp + " XP")
+        p.displayClientMessage(Component.literal("Absorbed " + t.displayName + ". It tastes like a rag soaked in vomit.  +" + gained + " XP")
                 .withStyle(ChatFormatting.DARK_PURPLE), true);
     }
 

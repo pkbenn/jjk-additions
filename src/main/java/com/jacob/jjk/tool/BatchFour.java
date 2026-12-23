@@ -745,8 +745,9 @@ public final class BatchFour {
         Fx.on(p, FxType.CAST_ANIM, AnimIds.SPIRIT_ABSORB);
         Fx.onDir(c, FxType.SPIRIT_ABSORB, p.getEyePosition().subtract(c.position()), 14);
         sound(c, ModSounds.SPIRIT_ABSORB.get(), 1.2f, 1.2f);
+        int gained = com.jacob.jjk.sorcery.JjkDamage.scaled(c, com.jacob.jjk.world.Respawns.xp(c, com.jacob.jjk.sorcery.Grades.killXp(t.xp)));   // the same rules as a kill
         c.discard();
-        Sorcery.addXp(p, Sorcery.data(p), com.jacob.jjk.sorcery.Grades.killXp(t.xp));
+        Sorcery.addXp(p, Sorcery.data(p), gained);
         ItemStack full = new ItemStack(stack.getItem());
         CompoundTag tag = new CompoundTag();
         tag.putString("curse", t.id);

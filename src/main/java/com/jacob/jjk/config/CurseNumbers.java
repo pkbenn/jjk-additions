@@ -77,10 +77,14 @@ public final class CurseNumbers {
         add("charge.meteorSeconds", 10, "Maximum: Meteor, from the key to the impact (the last 2 seconds are the fall).");
         add("charge.mechCannonSeconds", 10, "The Cursed Mech's main cannon.");
         add("golems.truce", 1, "1 = iron golems and wild curses ignore each other completely. 0 = they fight as before.");
+        add("xp.fullShare", 0.5, "A kill pays full sorcerer XP once players' jujutsu has taken this share of its max health; below that the XP scales down. (Goop, falls and plain weapons don't count.)");
+        add("xp.summonRange", 32, "A shikigami's or released curse's damage only counts for its master within this many blocks of the victim...");
+        add("xp.summonIdleSeconds", 60, "...and only if the master has moved or looked around in the last this many seconds.");
+        add("xp.clashGapSeconds", 600, "Two players clashing domains earn mastery for it at most once in this many seconds.");
         add("bossLoot.toolChance", 1, "Chance that each fighter gets a cursed tool from a Special Grade boss, every kill.");
         add("bossLoot.rareChance", 1, "Chance that each fighter gets one item from bossRare from a Special Grade boss, every kill.");
-        add("bossLoot.rematchToolChance", 0.5, "The same for a boss that was called back with a talisman, once you've beaten that boss before. (A called-back one never drops Calamity Cores.)");
-        add("bossLoot.rematchRareChance", 0.5, "And the same for the item from bossRare.");
+        add("bossLoot.rematchBothChance", 0.25, "A boss called back with a talisman, once you've beaten that boss before, always gives each fighter a cursed tool or an item from bossRare; this is the chance of both. (A called-back one never drops Calamity Cores.)");
+        add("bossLoot.rematchXp", 0.75, "Share of the usual XP a called-back boss gives.");
         add("bossLoot.lowerToolChance", 0.25, "The strongest curse of a site without a Special Grade: each fighter's chance of a cursed tool.");
         add("bossLoot.lowerRareChance", 0.25, "And of an item from bossRare.");
         add("bossLoot.rebirthSealChance", 0.008, "A separate roll for the Unbound Rebirth Seal, per fighter per Special Grade boss. Never guaranteed. (A boss's finger is 0.01.)");

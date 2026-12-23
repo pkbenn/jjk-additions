@@ -2871,7 +2871,7 @@ public final class SelfTest {
                 d.domainMastery = 0;
                 d.innate = com.jacob.jjk.sorcery.Innate.LIMITLESS;
                 com.jacob.jjk.domain.Domains.forceExpand(player);
-                check("opening a domain earns 10 mastery", d.domainMastery == com.jacob.jjk.domain.DomainMastery.OPENED, d.domainMastery + "");
+                check("opening a domain on nobody earns no mastery (the 10 land with the first enemy caught)", d.domainMastery == 0, d.domainMastery + "");
                 var opened = com.jacob.jjk.domain.Domains.owned(player);
                 check("mastery lengthens it and toughens its barrier (none yet at Unrefined)", opened != null && opened.duration == it.duration, opened == null ? "none" : opened.duration + "");
                 if (opened != null) opened.ticks = 100000;   // let it close

@@ -177,12 +177,12 @@ public final class BossRewards {
         boolean first = d.bossesBeaten.add(type.id);
         List<ItemStack> loot = new ArrayList<>();
         if (!rematch) loot.add(new ItemStack(CursedArmor.CORE.get(), 2 + r.nextInt(2)));
-        if (first || r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get(rematch ? "bossLoot.rematchToolChance" : "bossLoot.toolChance")) {
-            loot.add(gradedRelic(r));
-        }
+        // A rematch you've won before never sends you home empty-handed: a tool or a rare, and now and then both.
+        boolean again = rematch && !first, both = again && r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rematchBothChance"), toolSide = r.nextBoolean();
+        if (again ? both || toolSide : r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.toolChance")) loot.add(gradedRelic(r));
         if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_KILL_RATE, 0.1))   // (those two drop fingers of their own)
             loot.add(new ItemStack(ModItems.SUKUNA_FINGER.get()));
-        if (r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get(rematch && !first ? "bossLoot.rematchRareChance" : "bossLoot.rareChance")) loot.add(rare("bossRare", r));
+        if (again ? both || !toolSide : r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rareChance")) loot.add(rare("bossRare", r));
         if (r.nextDouble() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rebirthSealChance")) loot.add(new ItemStack(ModItems.REBIRTH_SEAL.get()));
         if (type == CurseType.KENJAKU) loot.add(KenjakusChoice.forPlayer(p));   // JJK Additions: a new three every kill
         if (first) {
@@ -244,7 +244,9 @@ public final class BossRewards {
     // ---------------------------------------------------------------- trophy powers
 
     public static boolean carrying(Player p, DeferredItem<Item> trophy) {
-        return p.getInventory().contains(new ItemStack(trophy.get()));
+        if (p.getInventory().contains(new ItemStack(trophy.get()))) return true;
+        for (ItemStack s : Baubles.worn(p)) if (s.is(trophy.get())) return true;   // or worn in a bauble slot
+        return false;
     }
 
     /** Flesh Effigy (less from techniques) and Shrine Fang (more from yours). */

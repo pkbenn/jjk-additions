@@ -75,7 +75,14 @@ public final class ServerEvents {
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer p) Sorcery.tickPlayer(p);
+        if (event.getEntity() instanceof ServerPlayer p) {
+            Sorcery.tickPlayer(p);
+            if (p.tickCount % 20 == 0) {
+                com.jacob.jjk.sorcery.JjkDamage.seen(p);
+                for (ItemStack s : com.jacob.jjk.curse.Baubles.worn(p))   // trophies worn as baubles work as they do when carried
+                    if (s.getItem() instanceof com.jacob.jjk.curse.BossRewards.Trophy) s.inventoryTick(p.level(), p, -1, false);
+            }
+        }
     }
 
     @SubscribeEvent
@@ -189,7 +196,7 @@ public final class ServerEvents {
             CurseType ct = curse.curseType();
             d.exorcised.merge(ct.id, 1, Integer::sum);
             if (earned) {
-                int gained = com.jacob.jjk.world.Respawns.xp(curse, com.jacob.jjk.sorcery.Grades.killXp(curse.killXp()));
+                int gained = com.jacob.jjk.sorcery.JjkDamage.scaled(curse, com.jacob.jjk.world.Respawns.xp(curse, com.jacob.jjk.sorcery.Grades.killXp(curse.killXp())));
                 Sorcery.addXp(p, d, gained);
                 p.displayClientMessage(Component.literal((ct == CurseType.RIVAL_SORCERER ? "Defeated " : "Exorcised ") + ct.displayName + " (" + CurseType.GRADE_NAMES[curse.grade()] + ")  +" + gained + " XP")
                         .withStyle(ChatFormatting.AQUA), true);
@@ -209,7 +216,7 @@ public final class ServerEvents {
             // Not curses, so not much: 1 XP for most mobs, up to 5 for tough ones; the great vanilla bosses are worth more.
             int xp = type == EntityType.WITHER || type == EntityType.ENDER_DRAGON ? 50 : type == EntityType.WARDEN ? 40 : type == EntityType.ELDER_GUARDIAN ? 20
                     : Math.max(1, Math.min(5, Math.round(victim.getMaxHealth() / 20f)));
-            if (earned) Sorcery.addXp(p, d, com.jacob.jjk.sorcery.Grades.killXp(xp));
+            if (earned) Sorcery.addXp(p, d, com.jacob.jjk.sorcery.JjkDamage.scaled(victim, com.jacob.jjk.sorcery.Grades.killXp(xp)));
             chance = -1;
         }
         if (chance >= 0) {
@@ -232,7 +239,7 @@ public final class ServerEvents {
     /** JJK Additions: everyone else who really fought the curse (the boss-reward share of its health, mostly with jujutsu) gets its full XP too. */
     static void shareXp(CurseEntity victim, ServerPlayer killer) {
         if (!(victim.level() instanceof net.minecraft.server.level.ServerLevel sl)) return;
-        int gained = com.jacob.jjk.world.Respawns.xp(victim, com.jacob.jjk.sorcery.Grades.killXp(victim.killXp()));
+        int gained = com.jacob.jjk.sorcery.JjkDamage.scaled(victim, com.jacob.jjk.world.Respawns.xp(victim, com.jacob.jjk.sorcery.Grades.killXp(victim.killXp())));
         for (var e : com.jacob.jjk.sorcery.JjkDamage.dealt(victim).entrySet()) {
             if (e.getValue() < victim.getMaxHealth() * com.jacob.jjk.curse.BossRewards.SHARE) continue;
             ServerPlayer p = sl.getServer().getPlayerList().getPlayer(e.getKey());

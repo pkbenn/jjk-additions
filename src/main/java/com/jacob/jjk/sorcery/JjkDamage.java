@@ -116,6 +116,7 @@ public final class JjkDamage {
         if (amount <= 0) return;
         ServerPlayer p = credit(s.getEntity());
         if (p == null) return;
+        if (p != s.getEntity() && !present(p, victim)) return;   // a summon working while its master is away earns them nothing
         float[] t = TALLY.computeIfAbsent(victim, k -> new HashMap<>()).computeIfAbsent(p.getUUID(), k -> new float[2]);
         if (isJjk(s)) t[0] += amount;
         t[1] += amount;
@@ -127,6 +128,33 @@ public final class JjkDamage {
         Map<UUID, float[]> m = TALLY.get(victim);
         if (m != null) for (var e : m.entrySet()) out.put(e.getKey(), e.getValue()[1]);
         return out;
+    }
+
+    /** When each player last moved or looked around (server ticks), and where they were looking then. */
+    private static final Map<UUID, double[]> SEEN = new HashMap<>();
+
+    /** Call once a second per player. */
+    public static void seen(ServerPlayer p) {
+        double[] now = {p.getX(), p.getZ(), p.getYRot(), p.getXRot(), p.server.getTickCount()};
+        double[] was = SEEN.get(p.getUUID());
+        if (was == null || was[0] != now[0] || was[1] != now[1] || was[2] != now[2] || was[3] != now[3]) SEEN.put(p.getUUID(), now);
+    }
+
+    /** Is the master near their summon's victim and at the controls (moved or looked around lately)? */
+    static boolean present(ServerPlayer p, LivingEntity victim) {
+        double[] was = SEEN.get(p.getUUID());
+        if (was != null && p.server.getTickCount() - was[4] > com.jacob.jjk.config.CurseNumbers.get("xp.summonIdleSeconds") * 20) return false;
+        double r = com.jacob.jjk.config.CurseNumbers.get("xp.summonRange");
+        return p.level() == victim.level() && p.distanceToSqr(victim) <= r * r;
+    }
+
+    /** XP for a kill, scaled by how much of its health players' jujutsu really took: full from xp.fullShare of it up. */
+    public static int scaled(LivingEntity victim, int xp) {
+        Map<UUID, float[]> m = TALLY.get(victim);
+        float jujutsu = 0;
+        if (m != null) for (float[] t : m.values()) jujutsu += t[0];
+        double full = victim.getMaxHealth() * com.jacob.jjk.config.CurseNumbers.get("xp.fullShare");
+        return full <= 0 || jujutsu >= full ? xp : (int) Math.round(xp * jujutsu / full);
     }
 
     /** Did this player kill it mostly with jujutsu? */
@@ -155,6 +183,7 @@ public final class JjkDamage {
         PURPLE.clear();
         TALLY.clear();
         EXORCISED_BY.clear();
+        SEEN.clear();
     }
 
     private JjkDamage() {}
