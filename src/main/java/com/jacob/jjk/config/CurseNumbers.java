@@ -89,11 +89,12 @@ public final class CurseNumbers {
         add("bossRare.gojo_blindfold", 8, "Weight.");
 
         // ---- 0.61: rival sorcerers
-        add("rival.minMinutes", 60, "Each player's own play time between two rival sorcerers: at least this many minutes...");
-        add("rival.maxMinutes", 120, "...and at most this many. 0 turns them off.");
+        add("rival.chancePerMinute", 0.005, "Rival sorcerers: the chance, each minute, that one finds a player who is outdoors in the Overworld. Pure luck, no timer. 0 turns them off.");
+        add("rival.speed", 0.28, "How fast one runs. 0.28 is about a player's walking pace, so sprinting gets away.");
+        add("rival.chaseRange", 32, "Get further away than this, in blocks, and it loses you.");
         add("rival.lowerGradeChance", 0.4, "Chance that a rival is one grade below the nearest player instead of the same grade. Never above Grade 1.");
         add("rival.leaveMinutes", 5, "A rival with nobody to fight leaves after this long.");
-        add("rival.toolShare", 0.5, "Chance that a rival carries (and drops) a cursed tool from rivalTool. The others drop one item from rivalRare.");
+        add("rival.toolShare", 0.5, "Every rival fights with a cursed tool from rivalTool. This is the chance that it drops that tool; the others drop one item from rivalRare.");
         add("rival.health_grade4", 60, "Health, as the player sees it.");
         add("rival.health_grade3", 150, "Health.");
         add("rival.health_grade2", 300, "Health.");
@@ -106,6 +107,7 @@ public final class CurseNumbers {
         add("rival.power_grade3", 0.25, "Techniques.");
         add("rival.power_grade2", 0.35, "Techniques.");
         add("rival.power_grade1", 0.5, "Techniques.");
+        add("rival.toolMove", 1, "A rival's move with its tool (a lunging cut, or a shot from a bow or gun), as a share of its plain blow.");
         add("rivalTool.nobara_hammer", 20, "Weights: which cursed tool a rival carries.");
         add("rivalTool.nanami_blunt_blade", 20, "Weight.");
         add("rivalTool.slaughter_demon", 20, "Weight.");
@@ -113,7 +115,10 @@ public final class CurseNumbers {
         add("rivalTool.meimei_axe", 10, "Weight.");
         add("rivalTool.kamo_bow", 10, "Weight.");
         add("rivalTool.mai_revolver", 5, "Weight.");
-        add("rivalRare.tempered_bone_frame", 25, "Weights: the rare item a rival without a tool drops.");
+        add("rivalTool.kusakabe_katana", 5, "Weight.");
+        add("rivalTool.kashimo_staff", 5, "Weight.");
+        add("rivalTool.yuta_katana", 5, "Weight.");
+        add("rivalRare.tempered_bone_frame", 25, "Weights: the rare item a rival drops when it keeps its tool.");
         add("rivalRare.maki_glasses", 20, "Weight.");
         add("rivalRare.momo_broom", 20, "Weight.");
         add("rivalRare.inventory_curse", 20, "Weight.");

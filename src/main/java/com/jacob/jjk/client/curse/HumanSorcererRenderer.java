@@ -18,8 +18,7 @@ public class HumanSorcererRenderer extends HumanoidMobRenderer<HumanSorcerer, Pl
 
     @Override
     public void render(HumanSorcerer e, float yaw, float partial, PoseStack ps, MultiBufferSource buf, int light) {
-        model.rightArmPose = e.casting() ? HumanoidModel.ArmPose.BOW_AND_ARROW : HumanoidModel.ArmPose.EMPTY;
-        model.leftArmPose = e.getOffhandItem().isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
+        model.rightArmPose = e.casting() ? HumanoidModel.ArmPose.BOW_AND_ARROW : e.getOffhandItem().isEmpty() ? HumanoidModel.ArmPose.EMPTY : HumanoidModel.ArmPose.ITEM;
         super.render(e, yaw, partial, ps, buf, light);
     }
 

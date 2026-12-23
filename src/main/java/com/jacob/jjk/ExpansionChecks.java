@@ -23,6 +23,7 @@ import net.minecraft.world.entity.EntityType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 
 import static com.jacob.jjk.AdditionsChecks.LOG;
@@ -226,21 +227,22 @@ public final class ExpansionChecks {
         }
         LOG.info("TABLE what 300 rivals would drop: {}", seen);
         check("rivals never outrank the player or pass Grade 1, and drop one thing that isn't ultra-rare", wrong.isEmpty(), "wrong: " + wrong);
-        long sum = 0;
-        int lo = Integer.MAX_VALUE, hi = 0;
-        for (int i = 0; i < 2000; i++) {
-            int t = Rivals.interval(level.random);
-            sum += t;
-            lo = Math.min(lo, t);
-            hi = Math.max(hi, t);
-        }
-        check("a rival comes once per 1 to 2 hours of a player's own play time", lo >= 72000 && hi <= 144000, "average " + sum / 2000 / 1200 + " minutes");
         Sorcery.data(p).xp = Grades.XP_REQUIRED[4];
         RivalSorcererEntity came = null;
         int tries = 0;
         while (came == null && tries++ < 60) came = Rivals.come(p);
         check("one can turn up near a player", came != null && level.getEntity(came.getUUID()) != null, tries + " tries");
-        if (came != null) came.discard();
+        if (came != null) {
+            came.moveTo(p.getX() + 20, p.getY(), p.getZ());
+            boolean keeps = !came.loses(p);
+            came.setTarget(p);
+            came.moveTo(p.getX() + 40, p.getY(), p.getZ());
+            check("a rival loses whoever gets 32 blocks away", keeps && came.loses(p) && came.getTarget() == null, "");
+            came.discard();
+        }
+        boolean up = Rivals.outdoors(p);
+        p.moveTo(p.getX(), -55, p.getZ());
+        check("rivals only come to players on the surface", up && !Rivals.outdoors(p) && Rivals.come(p) == null, "outdoors up there " + up);
         Phase7Checks.leave(p);
     }
 
@@ -299,6 +301,7 @@ public final class ExpansionChecks {
                 Phase7Checks.home(level);
                 var r = (RivalSorcererEntity) foe(level, CurseType.RIVAL_SORCERER, 14.5);
                 r.setup(3, innate);
+                r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
                 r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(0);
                 Phase7Checks.foe = r;
                 Phase7Checks.low = 400;
@@ -315,6 +318,28 @@ public final class ExpansionChecks {
                 Phase7Checks.foe.discard();
             });
             t += 66;
+        }
+        for (var arm : Map.of("lunge", ModItems.MIWA_KATANA, "shot", ModItems.MAI_REVOLVER).entrySet()) {
+            Phase7Checks.at(t, () -> {
+                Phase7Checks.home(level);
+                var r = (RivalSorcererEntity) foe(level, CurseType.RIVAL_SORCERER, 16.5);
+                r.setup(3, Innate.CURSED_SPEECH);
+                r.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(arm.getValue().get()));
+                r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE).setBaseValue(0);
+                r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
+                Phase7Checks.foe = r;
+                Phase7Checks.low = 400;
+            });
+            Phase7Checks.at(t + 2, () -> {
+                Phase7Checks.foe.setTarget(Phase7Checks.me);
+                ((SkilledCurse) Phase7Checks.foe).use(arm.getKey(), Phase7Checks.me);
+            });
+            watch(t + 3, 10);
+            Phase7Checks.at(t + 13, () -> {
+                (Phase7Checks.low < 400 ? landed : dud).add("rival." + arm.getKey() + String.format(" %.1f", 400 - Phase7Checks.low));
+                Phase7Checks.foe.discard();
+            });
+            t += 16;
         }
         Phase7Checks.at(t, () -> {
             LOG.info("TABLE 0.61 boss moves on a player standing still (Hard, no armour): {}", landed);

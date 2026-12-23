@@ -33,6 +33,7 @@ public final class EncounterChecks {
         for (SiteKind k : SiteKind.values()) if (k.encounter()) {
             Run run = new Run(level, k, new BlockPos(400 + 160 * i, 150, 400), Rotation.values()[i % 4]);
             i++;
+            run.force(true);   // now, long before it's needed: the test runs faster than chunks load
             ExpansionChecks.later(t, run::build);
             for (int s = 0; s < STEPS; s++) ExpansionChecks.later(t + 20 + s * STEP, run::step);
             ExpansionChecks.later(t + 20 + STEPS * STEP, run::finish);
@@ -60,14 +61,15 @@ public final class EncounterChecks {
             this.turn = turn;
         }
 
+        void force(boolean on) {
+            for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) sl.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, on);
+        }
+
         void build() {
             var tpl = sl.getServer().getStructureManager().get(JJKMod.id(kind.id)).orElseThrow();
             var size = tpl.getSize();
             if (size.getX() != kind.half * 2 + 1 || size.getY() - 1 - kind.ground > kind.above) problems.add("size " + size);
-            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
-                sl.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, true);
-                sl.getChunk((at.getX() >> 4) + x, (at.getZ() >> 4) + z);
-            }
+            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) sl.getChunk((at.getX() >> 4) + x, (at.getZ() >> 4) + z);
             BlockPos pivot = new BlockPos(size.getX() / 2, 0, size.getZ() / 2), o = at.offset(-pivot.getX(), -kind.ground, -pivot.getZ());
             tpl.placeInWorld(sl, o, o, new StructurePlaceSettings().setRotation(turn).setRotationPivot(pivot).setKnownShape(false), sl.random, 2);
             for (BlockPos p : BlockPos.betweenClosed(at.offset(-kind.half, -kind.ground, -kind.half), at.offset(kind.half, size.getY(), kind.half))) {
@@ -215,7 +217,7 @@ public final class EncounterChecks {
             ExpansionChecks.verdict("encounter " + kind.id + " plays through: waves, locks, leash, loot", ok, waves + ", chests " + chests.size() + " (" + opened + ", then " + (ward == null ? "no ward" : shut())
                     + " locked), " + stacks + " stacks, " + tools + " graded tools, barred " + barred + ", broke " + broke + ", leashed " + leashed + ", reopened " + reopened + ", lured " + again + ", problems " + problems);
             if (ward != null) alive(-1).forEach(CurseEntity::discard);
-            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) sl.setChunkForced((at.getX() >> 4) + x, (at.getZ() >> 4) + z, false);
+            force(false);
         }
     }
 
