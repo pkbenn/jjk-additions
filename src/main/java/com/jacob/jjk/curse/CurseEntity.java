@@ -158,7 +158,19 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
     private long sealedUntil;
 
     /** Cut this curse's techniques: no abilities for a while. */
+    private long sealableAgainAt;
+
+    /** JJK Additions: when a Special Grade can next have its technique sealed (game time). */
+    public long sealableAgainAt() {
+        return sealableAgainAt;
+    }
+
     public void seal(int ticks) {
+        if (curseType().isSpecial()) {   // JJK Additions: a tool can't keep a boss switched off: shorter seals, and a breather after each
+            if (level().getGameTime() < sealableAgainAt) return;
+            ticks = (int) Math.round(ticks * com.jacob.jjk.config.CurseNumbers.get("bosses.sealShare"));
+            sealableAgainAt = level().getGameTime() + ticks + Math.round(com.jacob.jjk.config.CurseNumbers.get("bosses.sealGapSeconds") * 20);
+        }
         sealedUntil = level().getGameTime() + ticks;
         playSound(com.jacob.jjk.registry.ModSounds.CURSE_SEALED.get(), 1.2f, getVoicePitch());
         onSealed();

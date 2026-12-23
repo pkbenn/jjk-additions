@@ -77,6 +77,8 @@ public final class CurseNumbers {
         add("charge.meteorSeconds", 10, "Maximum: Meteor, from the key to the impact (the last 2 seconds are the fall).");
         add("charge.mechCannonSeconds", 10, "The Cursed Mech's main cannon.");
         add("golems.truce", 1, "1 = iron golems and wild curses ignore each other completely. 0 = they fight as before.");
+        add("bosses.sealShare", 0.5, "How long a technique seal (Black Rope, Inverted Spear, Executioner's Sword...) lasts on a Special Grade, as a share of its usual length.");
+        add("bosses.sealGapSeconds", 10, "After a seal on a Special Grade ends, it can't be sealed again for this many seconds.");
         add("xp.fullShare", 0.5, "A kill pays full sorcerer XP once players' jujutsu has taken this share of its max health; below that the XP scales down. (Goop, falls and plain weapons don't count.)");
         add("xp.summonRange", 32, "A shikigami's or released curse's damage only counts for its master within this many blocks of the victim...");
         add("xp.summonIdleSeconds", 60, "...and only if the master has moved or looked around in the last this many seconds.");

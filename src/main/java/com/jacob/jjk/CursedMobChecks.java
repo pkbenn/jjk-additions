@@ -463,6 +463,10 @@ final class CursedMobChecks {
         BossRewards.testRewards = false;
         check("a boss found in the world pays 2 or 3 cores, a called-back one none and three quarters of the XP", wild >= 2 && wild <= 3 && after == wild && full == 100 && half == 75,
                 "cores " + wild + " then " + after + ", XP " + full + " then " + half);
+        long now = level.getGameTime();
+        b.seal(100);
+        b.seal(100);
+        check("a Special Grade's technique is sealed for half as long, then not again for 10 seconds", b.techniqueSealed() && b.sealableAgainAt() == now + 50 + 200, (b.sealableAgainAt() - now) + "");
         b.discard();
     }
 
