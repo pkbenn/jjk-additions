@@ -1,5 +1,5 @@
 name: Test jar
-# Editing this file builds the jar and puts it in a DRAFT release: only the repository's owner sees it, nothing is published. (Last build: cursed mobs, batch 1.)
+# Editing this file builds the jar and puts it in a DRAFT release: only the repository's owner sees it, nothing is published. (Last build: cursed mobs, batch 1, grade label hidden.)
 on:
   push:
     branches: ['claude/**']

@@ -105,6 +105,27 @@ public abstract class CursedMob extends SkilledCurse {
         return concealed() ? 1 + (random.nextFloat() - random.nextFloat()) * 0.2f : super.getVoicePitch();
     }
 
+    /** Our server add-on hangs "[Grade 3] Wailer" over every curse as a custom name. A name someone gave it is no secret. */
+    private boolean labelHidden() {
+        Component name = concealed() ? super.getCustomName() : null;
+        return name != null && name.getString().equals("[" + curseType().gradeName() + "] " + curseType().displayName);
+    }
+
+    @Override
+    public Component getCustomName() {
+        return labelHidden() ? null : super.getCustomName();
+    }
+
+    @Override
+    public boolean hasCustomName() {
+        return !labelHidden() && super.hasCustomName();
+    }
+
+    @Override
+    public boolean isCustomNameVisible() {
+        return !labelHidden() && super.isCustomNameVisible();
+    }
+
     @Override
     protected Component getTypeName() {
         return concealed() ? base().getDescription() : super.getTypeName();

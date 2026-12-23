@@ -70,12 +70,14 @@ final class CursedMobChecks {
     private static void concealment(ServerLevel level) {
         ServerPlayer p = ExpansionChecks.sorcerer(level, "senser", Innate.CURSED_SPIRIT_MANIPULATION, 4);
         CursedMob c = Phase7Checks.curse(level, CurseType.WAILER, 6.5, 8.5);
-        boolean hidden = c.concealed() && !felt(p, c) && c.getName().getString().equals(EntityType.CREEPER.getDescription().getString());
+        c.setCustomName(net.minecraft.network.chat.Component.literal("[Grade 3] Wailer"));   // (what the server add-on does to every curse)
+        c.setCustomNameVisible(true);
+        boolean hidden = c.concealed() && !c.hasCustomName() && !c.isCustomNameVisible() && !felt(p, c) && c.getName().getString().equals(EntityType.CREEPER.getDescription().getString());
         Sorcery.data(p).sixEyes = true;
         boolean eyes = felt(p, c);
         Sorcery.data(p).sixEyes = false;
         c.setTarget(p);
-        boolean shown = !c.concealed() && felt(p, c) && c.getName().getString().equals("Wailer");
+        boolean shown = !c.concealed() && felt(p, c) && c.isCustomNameVisible() && c.getName().getString().equals("[Grade 3] Wailer");
         c.setTarget(null);
         int wait = CurseNumbers.ticks("cursedMobs.concealSeconds");
         for (int i = 0; i < wait - 1; i++) c.tick();
