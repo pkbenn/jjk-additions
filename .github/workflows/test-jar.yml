@@ -21,4 +21,5 @@ jobs:
         run: |
           v=$(sed -n "s/^version = '\(.*\)'/\1/p" build.gradle)
           sha256sum "build/libs/jjk-additions-$v.jar"
-          gh release create "v$v-test" "build/libs/jjk-additions-$v.jar" --draft --target "$GITHUB_SHA" --title "JJK Additions $v TEST BUILD (not released)" --notes "Test build. Try it on a copy of a world."
+          jar="build/libs/jjk-additions-$v.jar"
+          gh release upload "v$v-test" "$jar" --clobber || gh release create "v$v-test" "$jar" --draft --target "$GITHUB_SHA" --title "JJK Additions $v TEST BUILD (not released)" --notes "Test build. Try it on a copy of a world."
