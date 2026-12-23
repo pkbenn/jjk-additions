@@ -126,7 +126,7 @@ public final class ExpansionChecks {
     }
 
     private static void discharge(ServerLevel level) {
-        int[][] approved = {{13, 36, 51}, {20, 54, 104}, {26, 71, 138}, {40, 107, 207}, {53, 143, 276}};
+        int[][] approved = {{23, 62, 89}, {35, 94, 181}, {46, 125, 242}, {69, 187, 362}, {92, 250, 483}};
         boolean ok = true;
         for (int g = 0; g < 5; g++) {
             float[] got = {EnergyDischarge.damage(g, 10, 0), EnergyDischarge.damage(g, 70, 0.5f), g == 0 ? EnergyDischarge.damage(g, 100, 0.75f) : EnergyDischarge.damage(g, 130, 1)};
@@ -147,13 +147,34 @@ public final class ExpansionChecks {
         for (int i = 0; i < 250; i++) EnergyDischarge.tick(p, d);
         float spent = d.maxEnergy() - d.energy;
         EnergyDischarge.release(p);
+        EnergyDischarge.fly();
+        boolean travels = c.getHealth() == before;
+        for (int i = 0; i < 20; i++) EnergyDischarge.fly();
         float dealt = before - c.getHealth();
-        check("a full Special Grade blast deals its 276, and never more than a tenth of Sukuna", dealt > 260 && dealt <= EnergyDischarge.cap(), "dealt " + dealt + ", cap " + EnergyDischarge.cap() + ", energy spent " + spent);
+        check("the Granite Blast takes time to arrive", travels, "");
+        check("a full Special Grade blast deals its 483, and never more than a tenth of Sukuna", dealt > 460 && dealt <= EnergyDischarge.cap(), "dealt " + dealt + ", cap " + EnergyDischarge.cap() + ", energy spent " + spent);
         d.innateCd[1] = 0;
         d.energy = 25;
         EnergyDischarge.key(p, d, 1);
         for (int i = 0; i < 100; i++) EnergyDischarge.tick(p, d);
         check("running dry fires the blast by itself", !EnergyDischarge.charging(p) && d.innateCd[1] > 0, "energy " + d.energy);
+        for (int i = 0; i < 20; i++) EnergyDischarge.fly();
+
+        // whoever steps out of its way is safe, and the wall behind them stays whole
+        var wall = net.minecraft.core.BlockPos.containing(p.getEyePosition().add(p.getLookAngle().scale(12)));
+        var was = level.getBlockState(wall);
+        level.setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+        d.innateCd[1] = 0;
+        d.energy = 25;
+        c.invulnerableTime = 0;
+        before = c.getHealth();
+        EnergyDischarge.key(p, d, 1);
+        EnergyDischarge.release(p);
+        EnergyDischarge.fly();
+        c.setPos(c.getX(), c.getY(), c.getZ() + 4);
+        for (int i = 0; i < 20; i++) EnergyDischarge.fly();
+        check("the Granite Blast misses who steps aside and breaks no block", c.getHealth() == before && level.getBlockState(wall).is(net.minecraft.world.level.block.Blocks.DIRT), "lost " + (before - c.getHealth()));
+        level.setBlockAndUpdate(wall, was);
         c.discard();
         Phase7Checks.leave(p);
     }

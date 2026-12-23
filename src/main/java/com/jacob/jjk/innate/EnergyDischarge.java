@@ -19,11 +19,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,7 +41,8 @@ import java.util.WeakHashMap;
 
 /**
  * JJK Additions, Cursed Energy Discharge: raw cursed energy, let out all at once.
- * G held: Granite Blast. Every tick held drains energy and grows the beam; letting go (or running dry) fires it.
+ * G held: Granite Blast. Every tick held drains energy; letting go (or running dry) fires one thin shot that flies dead
+ * straight, hits the first thing in its way and never breaks a block.
  * V: Quick Discharge, half a tap from the palm. B held: Split Blast, the same charge as several homing beams.
  * One formula for all three (config discharge.*), and it is never multiplied again by the grade bonus against mobs.
  */
@@ -101,7 +106,7 @@ public final class EnergyDischarge {
         if (id == 2) {
             if (!Tech.ready(p, d, 2, num("quickEnergy"), 40, 0, "Quick Discharge")) return;
             Tech.anim(p, AnimIds.BLOOD_FIRE);
-            fire(p, damage(d.grade(), num("quickEnergy"), 0) * num("quickShare"), 0);
+            fire(p, damage(d.grade(), num("quickEnergy"), 0) * num("quickShare"));
         } else if (id == 1 || id == 3) {
             boolean split = id == 3;
             if (!Tech.ready(p, d, id, num("tapEnergy"), 0, split ? 2 : 0, split ? "Split Blast" : "Granite Blast")) return;
@@ -150,16 +155,16 @@ public final class EnergyDischarge {
     }
 
     /** The key came up. */
-    public static List<LivingEntity> release(ServerPlayer p) {
+    public static void release(ServerPlayer p) {
         Charge c = end(p);
-        if (c == null) return List.of();
+        if (c == null) return;
         SorcererData d = Sorcery.data(p);
         float k = charge(c.ticks), dmg = damage(d.grade(), c.spent, k);
         d.innateCd[c.split ? 3 : 1] = c.split ? 160 : 100;
         Tech.anim(p, AnimIds.BLOOD_FIRE);
-        List<LivingEntity> hit = c.split ? split(p, dmg * num("splitTotal"), k) : fire(p, dmg, k);
+        if (c.split) split(p, dmg * num("splitTotal"), k);
+        else shoot(p, dmg, k);
         Sorcery.sync(p);
-        return hit;
     }
 
     static void hurt(ServerPlayer p, LivingEntity e, float dmg) {
@@ -169,25 +174,86 @@ public final class EnergyDischarge {
         e.hurt(s, dmg);
     }
 
-    /** One beam along the look, through everything, stopped by walls. */
-    static List<LivingEntity> fire(ServerPlayer p, float dmg, float k) {
+    /** A Granite Blast in the air. */
+    static final class Shot {
+        final ServerPlayer owner;
+        final ServerLevel level;
+        final Vec3 dir;
+        final float dmg, charge;
+        Vec3 at;
+        double left;
+
+        Shot(ServerPlayer owner, float dmg, float charge) {
+            this.owner = owner;
+            this.level = owner.serverLevel();
+            this.dir = owner.getLookAngle();
+            this.at = owner.getEyePosition();
+            this.dmg = dmg;
+            this.charge = charge;
+            this.left = grow("range", charge);
+        }
+    }
+
+    private static final List<Shot> SHOTS = new ArrayList<>();
+
+    static void shoot(ServerPlayer p, float dmg, float k) {
+        Shot s = new Shot(p, dmg, k);
+        SHOTS.add(s);
+        Tech.sound(p, ModSounds.RED_BLAST.get(), 1.2f + k, 1.3f - 0.5f * k);
+        p.push(-s.dir.x * (0.15 + 0.5 * k), 0.05, -s.dir.z * (0.15 + 0.5 * k));
+        p.hurtMarked = true;
+    }
+
+    @SubscribeEvent
+    public static void onTick(ServerTickEvent.Post event) {
+        fly();
+    }
+
+    /** One tick of flight for every shot. */
+    public static void fly() {
+        SHOTS.removeIf(EnergyDischarge::step);
+    }
+
+    /** True once the shot is spent. */
+    private static boolean step(Shot s) {
+        if (s.owner.isRemoved() || !s.owner.isAlive() || s.owner.level() != s.level) return true;
+        Vec3 from = s.at, to = from.add(s.dir.scale(Math.min(s.left, num("shotSpeed"))));
+        var wall = s.level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, s.owner));
+        boolean blocked = wall.getType() != HitResult.Type.MISS;
+        if (blocked) to = wall.getLocation();
+        double width = num("shotWidth"), best = Double.MAX_VALUE;
+        LivingEntity hit = null;
+        for (LivingEntity e : s.level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(width + 1), e -> Aim.valid(s.owner, e))) {
+            AABB box = e.getBoundingBox().inflate(width);
+            Vec3 touch = box.contains(from) ? from : box.clip(from, to).orElse(null);
+            if (touch != null && touch.distanceToSqr(from) < best) {
+                best = touch.distanceToSqr(from);
+                hit = e;
+            }
+        }
+        if (hit != null) to = from.add(s.dir.scale(Math.sqrt(best)));
+        Fx.at(s.level, FxType.GRANITE_BEAM, from, to.subtract(from), (float) width);
+        s.left -= num("shotSpeed");
+        s.at = to;
+        if (hit != null) hurt(s.owner, hit, s.dmg);
+        if (hit == null && !blocked && s.left > 0) return false;
+        com.jacob.jjk.domain.Domains.impact(s.level, to, width + 1, 15 + 35 * s.charge, s.owner);
+        return true;
+    }
+
+    /** Quick Discharge: one short beam along the look, through everything, stopped by walls. */
+    static void fire(ServerPlayer p, float dmg) {
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        double range = grow("range", k), len = Aim.clearRange(p, range), width = grow("width", k);
+        double len = Aim.clearRange(p, num("range")), width = num("width");
         Vec3 end = eye.add(look.scale(len));
-        List<LivingEntity> hits = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().expandTowards(look.scale(len)).inflate(width + 1),
-                e -> Aim.valid(p, e) && e.getBoundingBox().inflate(width).clip(eye, end).isPresent());
-        for (LivingEntity e : hits) hurt(p, e, dmg);
+        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().expandTowards(look.scale(len)).inflate(width + 1),
+                e -> Aim.valid(p, e) && e.getBoundingBox().inflate(width).clip(eye, end).isPresent())) hurt(p, e, dmg);
         ServerLevel sl = p.serverLevel();
         Fx.at(sl, FxType.GRANITE_BEAM, eye.add(look.scale(0.7)).add(0, -0.25, 0), look.scale(len), (float) width);
-        com.jacob.jjk.domain.Domains.impact(sl, end, width + 1, 15 + 35 * k, p);
-        if (len < range && num("blockDamage") > 0) {
-            double r = grow("breakRadius", k);
-            com.jacob.jjk.world.Terrain.crater(sl, end, r, r, p, com.jacob.jjk.world.Terrain.STONE);
-        }
-        Tech.sound(p, ModSounds.RED_BLAST.get(), 1.2f + k, 1.3f - 0.5f * k);
-        p.push(-look.x * (0.15 + 0.5 * k), 0.05, -look.z * (0.15 + 0.5 * k));
+        com.jacob.jjk.domain.Domains.impact(sl, end, width + 1, 15, p);
+        Tech.sound(p, ModSounds.RED_BLAST.get(), 1.2f, 1.3f);
+        p.push(-look.x * 0.15, 0.05, -look.z * 0.15);
         p.hurtMarked = true;
-        return hits;
     }
 
     /** The charge divides: each beam finds the nearest target in front that has the fewest beams on it already. */
