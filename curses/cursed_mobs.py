@@ -1,6 +1,6 @@
 """
 Skins for the cursed versions of ordinary mobs. Each is painted from nothing onto the ordinary mob's own UV layout, at
-4 pixels a texel and mostly see-through, so the ordinary skin still shows: it lies over the game's model (client/curse/CursedMobRenderer.java). No game texture is copied.
+the game's own pixel size, in solid pixels: bare ones leave the ordinary skin showing. It lies over the game's model (client/curse/CursedMobRenderer.java). No game texture is copied.
 
     python3 curses/cursed_mobs.py              # write every skin
     python3 curses/cursed_mobs.py preview DIR  # and a picture of each
@@ -16,7 +16,7 @@ import zlib
 import numpy as np
 from PIL import Image
 
-S = 4
+S = 1
 OUT = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/jjk/textures/entity")
 GAME = os.path.join(os.path.dirname(__file__), "..", "build/moddev/artifacts/neoforge-21.1.266-client-extra-aka-minecraft-resources.jar")
 MOBS = {}
@@ -49,49 +49,43 @@ def noise(h, w, cell, rng):
 
 
 class Face:
-    """One face of one box, in pixels, with brushes that take texel coordinates. Bare pixels let the ordinary skin show."""
+    """One face of one box. One pixel is one of the game's: a pixel is painted or it isn't, nothing is softened."""
 
     def __init__(self, sheet, glow, rect, rng):
-        u, v, w, h = [int(k * S) for k in rect]
+        u, v, w, h = rect
         self.c, self.g, self.w, self.h, self.rng = sheet[v:v + h, u:u + w], glow[v:v + h, u:u + w], w, h, rng
-        self.y, self.x = np.mgrid[0:h, 0:w] / S + 0.5 / S
 
-    def put(self, mask, colour, k=1.0):
-        """Paint over what's there, as opaque as mask * k."""
-        a = (np.round(np.clip(mask, 0, 1) * 3) / 3 * k)[..., None]
-        under = self.c[..., 3:] / 255
-        out = a + under * (1 - a)
-        self.c[..., :3] = np.where(out > 0, (np.array(colour) * a + self.c[..., :3] * under * (1 - a)) / np.maximum(out, 1e-6), 0)
-        self.c[..., 3:] = out * 255
+    def dot(self, x, y, colour, glow=None):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.c[y, x] = (*colour, 255)
+            self.g[y, x] = (*glow, 255) if glow else 0
 
-    def stain(self, colour, k, cell=2.5):
-        """Blotches of a colour, k at the most: the ordinary skin stays readable under it."""
-        self.put(np.clip(noise(self.h, self.w, int(cell * S), self.rng) * 1.6 - 0.5, 0, 1), colour, k)
+    def wash(self, colour, k):
+        """The same tint on every pixel: the ordinary skin's own pixels stay as sharp as they were."""
+        self.c[:] = (*colour, 255 * k)
 
-    def light(self, mask, colour):
-        m = np.clip(mask, 0, 1)[..., None]
-        self.g[..., :3] = np.maximum(self.g[..., :3], np.array(colour) * m)
-        self.g[..., 3] = np.where(self.g[..., :3].max(-1) > 6, 255, self.g[..., 3])
+    def patches(self, colours, share, cell=3):
+        """Clumps of solid pixels, each in one of a few shades, over this share of the face."""
+        n = noise(self.h, self.w, cell, self.rng) + self.rng.random((self.h, self.w)) * 0.2
+        for y, x in np.argwhere(n > np.quantile(n, 1 - share)):
+            self.dot(x, y, colours[self.rng.integers(len(colours))])
 
-    def oval(self, x, y, rx, ry, soft=0.12):
-        d = np.sqrt(((self.x - x) / rx) ** 2 + ((self.y - y) / ry) ** 2)
-        return np.clip((1 - d) / soft, 0, 1)
+    def veins(self, n, colour, length=4):
+        for _ in range(n):
+            x, y = self.rng.integers(self.w), self.rng.integers(self.h)
+            for _ in range(length):
+                self.dot(x, y, colour)
+                if self.rng.random() < 0.6:
+                    y += 1
+                else:
+                    x += self.rng.choice([-1, 1])
 
-    def stroke(self, pts, width, soft=0.15):
-        m = np.zeros((self.h, self.w))
-        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-            dx, dy = x1 - x0, y1 - y0
-            t = np.clip(((self.x - x0) * dx + (self.y - y0) * dy) / (dx * dx + dy * dy + 1e-9), 0, 1)
-            m = np.maximum(m, np.clip((width / 2 - np.hypot(self.x - x0 - t * dx, self.y - y0 - t * dy)) / soft + 0.5, 0, 1))
-        return m
-
-    def crack(self, x, y, angle, length, width=0.22):
-        pts = [(x, y)]
-        for _ in range(int(length / 0.7)):
-            angle += self.rng.normal(0, 0.5)
-            x, y = x + np.cos(angle) * 0.7, y + np.sin(angle) * 0.7
-            pts.append((x, y))
-        return self.stroke(pts, width, 0.1)
+    def art(self, x, y, rows, key):
+        """Pixel by pixel. A dot leaves what's there; a key is a colour, or a colour and its glow."""
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch != ".":
+                    self.dot(x + i, y + j, *(key[ch] if isinstance(key[ch][0], tuple) else (key[ch],)))
 
 
 def paint(name):
@@ -109,20 +103,7 @@ def paint(name):
 
 # ------------------------------------------------------------------------------------------------ the marks
 
-INK, VEIN, VIOLET, BONE = (12, 8, 18), (58, 30, 84), (186, 112, 255), (226, 218, 196)
-
-
-def veins(f, n, colour=VEIN):
-    for _ in range(n):
-        f.put(f.crack(f.rng.uniform(0, f.w / S), f.rng.uniform(0, f.h / S), f.rng.uniform(0, 6.28), f.rng.uniform(2, 4.5), 0.4), colour, 0.85)
-
-
-def tears(f, x, y, length, w=0.45):
-    f.put(f.stroke([(x, y), (x + f.rng.normal(0, 0.15), y + length)], w), INK, 0.9)
-
-
-def eye(f, x, y, r=0.45, colour=VIOLET):
-    f.light(f.oval(x, y, r, r, 0.6), colour)
+INK, VEIN, BONE, SHADE = (12, 8, 18), (52, 28, 76), (232, 226, 206), (176, 166, 144)
 
 
 CREEPER = [("head", (0, 0), (8, 8, 8), (-4, -8, -4), (0, 6, 0), 0), ("body", (16, 16), (8, 12, 4), (-4, 0, -2), (0, 6, 0), 0)] + [
@@ -131,22 +112,18 @@ CREEPER = [("head", (0, 0), (8, 8, 8), (-4, -8, -4), (0, 6, 0), 0), ("body", (16
 
 @mob("wailer", ["creeper/creeper"], 64, 32, CREEPER)
 def wailer(part, side, f):
-    f.stain((70, 78, 74), 0.7, 3)   # the green has gone out of it in patches
-    f.stain((34, 26, 44), 0.55, 1.8)
-    veins(f, {"head": 2, "body": 4}.get(part, 2))
-    if (part, side) == ("head", "front"):   # a creeper's own face, crying, with a mouthful of teeth
-        for x in (2, 6):
-            eye(f, x, 3)
-            tears(f, x - 0.6, 4, 3.6)
-            tears(f, x + 0.5, 4, 2.4)
-        for x in (2.5, 3.5, 4.5, 5.5):
-            f.put(f.stroke([(x, 6.05), (x, 6.6)], 0.5), BONE)
-            f.put(f.stroke([(x, 8), (x, 7.5)], 0.5), BONE)
-        f.light(f.oval(4, 6.9, 1.6, 0.5, 0.8), (90, 36, 150))
+    f.patches([(66, 78, 70), (84, 96, 86), (52, 60, 58)], 0.25)   # the green has gone out of it in patches
+    f.veins({"head": 1, "body": 3}.get(part, 1), VEIN)
+    key = {"K": INK, "B": BONE, "V": ((60, 24, 100), (130, 70, 200)), "v": ((70, 32, 112), (70, 34, 120))}
+    if (part, side) == ("head", "front"):   # a creeper's own face, crying, with teeth in it
+        f.art(0, 2, [".KK..KK.",
+                     ".VK..KV.",
+                     "...KK...",
+                     ".KKKKKK.",
+                     ".KBKKBK.",
+                     ".K....K."], key)
     if (part, side) == ("body", "front"):
-        crack = f.stroke([(4, 0.6), (3.6, 3), (4.4, 5), (3.8, 7.5), (4.2, 10)], 0.7)
-        f.put(crack, INK)
-        f.light(crack, (120, 60, 200))
+        f.art(2, 1, ["..v.", "..v.", ".vK.", ".v..", ".v..", "..v.", "..v.", "...v"], key)
 
 
 BIPED = [("head", (0, 0), (8, 8, 8), (-4, -8, -4), (0, 0, 0), 0), ("body", (16, 16), (8, 12, 4), (-4, 0, -2), (0, 0, 0), 0)]
@@ -156,28 +133,28 @@ BIPED = [("head", (0, 0), (8, 8, 8), (-4, -8, -4), (0, 0, 0), 0), ("body", (16, 
     ("arm:r", (40, 16), (2, 12, 2), (-1, -2, -1), (-5, 2, 0), 0), ("arm:l", (40, 16), (2, 12, 2), (-1, -2, -1), (5, 2, 0), 0),
     ("leg:r", (0, 16), (2, 12, 2), (-1, 0, -1), (-2, 12, 0), 0), ("leg:l", (0, 16), (2, 12, 2), (-1, 0, -1), (2, 12, 0), 0)])
 def marrow_archer(part, side, f):
-    MARROW = (150, 26, 44)
-    if side in ("top", "bottom") and part != "head":
-        return
+    key = {"K": INK, "M": (150, 26, 44), "m": (104, 18, 34), "R": ((120, 20, 34), (220, 40, 60)), "r": ((160, 26, 46), (50, 6, 14)), "B": SHADE}
     if part == "head":
-        f.stain((120, 84, 70), 0.35)
-        veins(f, 2, (96, 22, 36))
-        if side == "front":
-            for x in (2, 6):
-                eye(f, x, 4.5, 0.5, (255, 70, 90))
-            f.put(f.crack(4.6, 0, 1.4, 3.6, 0.6), INK)
-            for x in (1.4, 6.5):
-                f.put(f.stroke([(x, 5), (x, 7.6)], 0.5), MARROW, 0.9)
-        return
-    # the marrow shows through splits in the bone (the gaps in its chest stay gaps)
-    if part != "body":
-        f.stain((96, 62, 54), 0.5, 2)
-    mid = f.w / S / 2
-    for a, b in ((0.6, 3.6), (5, 8), (9, 11.4)) if part != "body" else ((0.4, 11.6),):
-        line = f.stroke([(mid + f.rng.normal(0, 0.15), a), (mid + f.rng.normal(0, 0.15), b)], 0.6)
-        f.put(line, MARROW, 0.95)
-        if side == "front":
-            f.light(line * 0.4, (150, 20, 40))
+        f.patches([(176, 158, 140), (158, 136, 120)], 0.2)
+        if side != "front":
+            f.veins(1, key["m"])
+        else:
+            f.art(0, 0, ["....K...",
+                         "....KK..",
+                         ".....K..",
+                         "........",
+                         ".RK..KR.",
+                         ".M....M.",
+                         ".MKKKKM.",
+                         ".m......"], key)
+    elif part == "body":   # only on the bones: the gaps in its chest stay gaps
+        if side in ("front", "back"):
+            f.art(0, 0, ["", ".m....m.", "", "...r....", "...rr...", "...rr...", ".m....m.", "", "", "", "", "...mm..."], key)
+    elif side not in ("top", "bottom"):   # the marrow shows through splits in the bone
+        f.patches([(176, 158, 140), (150, 128, 114)], 0.2)
+        x = int(f.rng.integers(2))
+        for y in (1, 2, 3, 7, 8, 9):
+            f.dot(x if y < 5 else 1 - x, y, *(key["r"] if side == "front" else (key["M"],)))
 
 
 @mob("rot_hound", ["wolf/wolf"], 64, 32, [
@@ -187,22 +164,20 @@ def marrow_archer(part, side, f):
     ("tail", (9, 18), (2, 8, 2), (0, 0, -1), (-1, 12, 8), 0.9)] + [
     (f"leg:{i}", (0, 18), (2, 8, 2), (0, 0, -1), p, 0) for i, p in enumerate([(-2.5, 16, 7), (0.5, 16, 7), (-2.5, 16, -4), (0.5, 16, -4)])])
 def rot_hound(part, side, f):
-    f.stain((72, 84, 40), 0.55, 2)
-    f.stain((60, 34, 30), 0.45, 1.6)
+    f.patches([(112, 118, 82), (90, 98, 64), (128, 126, 98)], 0.3)
+    f.patches([(94, 58, 50), (74, 44, 40)], 0.06, 2)
+    key = {"K": INK, "G": ((60, 110, 20), (120, 200, 60)), "B": BONE, "b": SHADE, "R": (96, 24, 28), "r": (66, 16, 22)}
     if part == "head" and side == "front":
-        for x in (1.5, 4.5):
-            f.put(f.oval(x, 2.5, 0.75, 0.75), INK)
-            eye(f, x, 2.5, 0.5, (170, 255, 90))
-            tears(f, x, 3, 2.4)
+        f.art(0, 2, ["KG..GK",
+                     "KK..KK",
+                     ".K..K.",
+                     ".K...."], key)
     if part == "body" and side in ("left", "right"):   # ribs through the hide
-        f.put(f.oval(3, 4, 2.7, 3.2), (74, 18, 24), 0.95)
-        for y in (1.8, 3.4, 5, 6.4):
-            f.put(f.stroke([(0.8, y), (5.2, y + 0.3)], 0.6), BONE)
+        f.art(0, 1, [".rRRr.", "BBBBBb", "rRRRRr", "BBBBBb", "rRRRRr", "bBBBBb", ".rRRr."], key)
     if part == "snout" and side in ("left", "right", "front"):
-        for x in np.arange(0.4, f.w / S, 0.9):
-            f.put(f.stroke([(x, 1.6), (x, 2.6)], 0.4), BONE)
+        f.art(0, 1, ["KKKK"[:f.w], "BKBK"[:f.w]], key)
     if part == "leg" and side not in ("top", "bottom"):
-        f.put(np.clip((f.y - 5.5) / 1.5, 0, 1), INK, 0.7)
+        f.art(0, 5, ["K.", "KK", "KK"], key)
 
 
 @mob("hollow_villager", ["villager/villager", "villager/type/plains"], 64, 64, [
@@ -212,23 +187,24 @@ def rot_hound(part, side, f):
     ("hands", (40, 38), (8, 4, 4), (-4, 2, -2), (0, 3, -1), -0.75),
     ("leg:r", (0, 22), (4, 12, 4), (-2, 0, -2), (-2, 12, 0), 0), ("leg:l", (0, 22), (4, 12, 4), (-2, 0, -2), (2, 12, 0), 0)])
 def hollow_villager(part, side, f):
+    key = {"K": INK, "W": ((150, 144, 160), (100, 96, 110)), "B": BONE}
     if part in ("head", "nose", "arm", "hands"):
-        f.put(np.ones_like(f.x), (122, 122, 134), 0.5)   # the blood has left it
-        f.stain((60, 48, 70), 0.5, 2)
-    if part == "robe" and side not in ("top", "bottom"):
-        f.stain((26, 18, 36), 0.5)
-        for x in np.arange(0.5, f.w / S, 1):
-            f.put(f.stroke([(x, 20), (x, 20 - f.rng.uniform(1, 6))], 0.9), INK, 0.8)
-    if part == "head":
-        veins(f, 2)
+        f.wash((118, 122, 134), 0.55)   # the blood has left it
+        f.patches([(104, 92, 104), (90, 78, 94)], 0.14)
+    if part in ("robe", "body") and side not in ("top", "bottom"):
+        f.patches([(52, 38, 44), (40, 30, 38)], 0.16)
+    if part == "robe" and side not in ("top", "bottom"):   # the hem has rotted black
+        for x in range(f.w):
+            for y in range(20 - int(f.rng.integers(2, 7)), 20):
+                f.dot(x, y, INK)
+    if part == "head" and side not in ("top", "bottom"):
+        f.veins(1, VEIN, 3)
         if side == "front":   # nobody home: two holes and a mouth that isn't a villager's
-            for x in (2, 6):
-                f.put(f.oval(x, 6.3, 1.25, 1.35, 0.2), INK)
-                eye(f, x, 6.4, 0.32, (235, 225, 255))
-                tears(f, x, 7.2, 2.6)
-            f.put(f.stroke([(0.9, 8.6), (2.6, 9.3), (5.4, 9.3), (7.1, 8.6)], 0.8), INK)
-            for x in (1.6, 2.6, 5.4, 6.4):
-                f.put(f.stroke([(x, 8.8), (x, 9.3)], 0.35), BONE)
+            f.art(0, 5, [".KK..KK.",
+                         ".KW..WK.",
+                         ".KK..KK.",
+                         "KK....KK",
+                         "KBKBBKBK"], key)
 
 
 @mob("watcher", ["enderman/enderman"], 64, 32, [
@@ -236,50 +212,39 @@ def hollow_villager(part, side, f):
     ("limb:ar", (56, 0), (2, 30, 2), (-1, -2, -1), (-5, -12, 0), 0), ("limb:al", (56, 0), (2, 30, 2), (-1, -2, -1), (5, -12, 0), 0),
     ("limb:lr", (56, 0), (2, 30, 2), (-1, 0, -1), (-2, -5, 0), 0), ("limb:ll", (56, 0), (2, 30, 2), (-1, 0, -1), (2, -5, 0), 0)])
 def watcher(part, side, f):
-    WHITE = (244, 236, 250)
-
-    def open_eye(x, y, r):
-        f.put(f.oval(x, y, r, r * 0.62, 0.25), WHITE)
-        f.put(f.oval(x, y, r * 0.42, r * 0.5, 0.3), (160, 20, 60))
-        f.put(f.oval(x, y, r * 0.18, r * 0.4, 0.3), INK)
-        f.light(f.oval(x, y, r, r * 0.62, 0.25) * 0.55, (200, 150, 220))
-        f.light(f.oval(x, y, r * 0.42, r * 0.5, 0.3), (255, 40, 90))
-
+    key = {"W": ((200, 180, 214), (60, 50, 70)), "R": ((150, 16, 50), (120, 20, 50)), "K": INK, "p": (84, 40, 110)}
     if part == "jaw":
         return
-    f.stain((70, 44, 88), 0.7, 3)
+    f.patches([(40, 26, 54), (54, 34, 72)], 0.25)
     if part == "limb":
-        veins(f, 5, (120, 40, 90))
+        f.veins(1, (92, 30, 78), 5)
     if part == "head" and side == "front":   # an enderman's own eyes, and one more
-        open_eye(4, 2.1, 1.7)
+        f.art(1, 0, [".pppp.", "pWRRWp", ".pWWp."], key)
     elif part == "head" and side in ("left", "right", "back"):
-        open_eye(4, 4, 1.4)
+        f.art(1, 2, [".pppp.", "pWRRWp", ".pWWp."], key)
     elif part == "body" and side in ("front", "back"):
-        for x, y, r in ((2.4, 2.4, 1.3), (5.6, 4.6, 1.5), (2.8, 7.4, 1.4), (5.7, 9.8, 1.0)):
-            open_eye(x, y, r)
+        f.art(0, 1, [".p......", "WRW.....", ".p...p..", "....WRW.", ".....p..", ".p......", "WRW.....", ".p...p..", "....WRW.", ".....p.."], key)
 
 
 @mob("undertow", ["zombie/drowned", "zombie/drowned_outer_layer"], 64, 64, BIPED + [
     ("arm:r", (40, 16), (4, 12, 4), (-3, -2, -2), (-5, 2, 0), 0), ("arm:l", (32, 48), (4, 12, 4), (-1, -2, -2), (5, 2, 0), 0),
     ("leg:r", (0, 16), (4, 12, 4), (-2, 0, -2), (-1.9, 12, 0), 0), ("leg:l", (16, 48), (4, 12, 4), (-2, 0, -2), (1.9, 12, 0), 0)])
 def undertow(part, side, f):
-    f.stain((14, 26, 44), 0.75)
-    f.stain((120, 150, 150), 0.35, 2)
-    veins(f, 2, (16, 26, 44))
+    f.patches([(24, 44, 58), (34, 58, 70), (18, 32, 46)], 0.28)
+    key = {"K": INK, "C": ((40, 120, 130), (90, 200, 210)), "B": BONE, "b": SHADE, "t": (72, 188, 196), "n": (20, 30, 44)}
+    if part != "head":
+        f.veins(1, key["n"], 5)
     if (part, side) == ("head", "front"):
-        for x in (2, 6):
-            f.put(f.oval(x, 4.5, 1.15, 0.8, 0.2), INK)
-            eye(f, x, 4.5, 0.5, (110, 240, 255))
-        f.put(f.stroke([(1.2, 6.6), (6.8, 6.6)], 1.3), INK)
-        for x in np.arange(1.4, 7, 0.8):
-            f.put(f.stroke([(x, 6.1), (x + 0.2, 6.9)], 0.35), BONE)
+        f.art(0, 3, [".KK..KK.",
+                     ".KC..CK.",
+                     ".KK..KK.",
+                     "KBKBKBKB",
+                     "KKBKBKBK"], key)
     if part == "arm" and side not in ("top", "bottom"):   # hands drowned black, gripping
-        f.put(np.clip((f.y - 7) / 1.5, 0, 1), INK, 0.85)
-        for y in (3, 5):
-            f.put(f.stroke([(0, y), (4, y + 0.4)], 0.5), (70, 190, 200), 0.6)
-    if (part, side) == ("body", "front"):
-        for i in range(3):   # finger marks of whoever it held last
-            f.put(f.stroke([(1 + i * 1.2, 3), (1.6 + i * 1.2, 6)], 0.6), (70, 190, 200), 0.55)
+        f.art(0, 2, ["tttt", "....", "tttt"], key)
+        f.art(0, 7, ["K..K", "KK.K", "KKKK", "KKKK", "KKKK"], key)
+    if (part, side) == ("body", "front"):   # finger marks of whoever it held last
+        f.art(1, 3, ["t.t.t.", "t.t.t.", "t.t.t.", "..t..."], key)
 
 
 # ------------------------------------------------------------------------------------------------ pictures of them
@@ -304,7 +269,7 @@ def view(name, yaw, cursed=True, size=420, tilt=0.18):
     k = size / (52 if name == "watcher" else 36)
     for _, uv, (bw, bh, bd), corner, pivot, pitch in boxes:
         for side, (u, v, fw, fh) in faces(uv, (bw, bh, bd)).items():
-            ss = 3
+            ss = 12
             a, b = np.meshgrid((np.arange(int(fw * S * ss)) + 0.5) / S / ss, (np.arange(int(fh * S * ss)) + 0.5) / S / ss)
             z = np.zeros_like(a)
             p = {"front": (a, b, z), "back": (bw - a, b, z + bd), "right": (z, b, bd - a), "left": (z + bw, b, a),

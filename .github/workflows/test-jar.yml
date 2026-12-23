@@ -1,5 +1,5 @@
 name: Test jar
-# Editing this file builds the jar and puts it in a DRAFT release: only the repository's owner sees it, nothing is published. (Last build: turned skins, cursed mobs batch 2.)
+# Editing this file builds the jar and puts it in a DRAFT release: only the repository's owner sees it, nothing is published. (Last build: cursed skins at the game's own pixel size.)
 on:
   push:
     branches: ['claude/**']
