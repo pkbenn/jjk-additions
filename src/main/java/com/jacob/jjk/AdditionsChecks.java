@@ -558,18 +558,18 @@ public final class AdditionsChecks {
         check("a repeat kill of a called-back boss gives no second signature reward", trophies == 1, "trophies " + trophies);
         var recipes = level.getServer().getRecipeManager();
         var missing = new java.util.ArrayList<String>();
-        for (CurseType c : CurseType.values()) if (c.isSpecial()) {
+        for (CurseType c : CurseType.values()) if (c.isBoss()) {
             var r = recipes.byKey(JJKMod.id("talisman_" + c.id)).orElse(null);
             if (r == null || r.value().getType() != net.minecraft.world.item.crafting.RecipeType.CRAFTING
                     || com.jacob.jjk.world.Respawns.calls(r.value().getResultItem(level.registryAccess())) != c) missing.add(c.id);
         }
-        check("every Special Grade has a talisman you can make at a crafting table", missing.isEmpty(), "missing: " + missing);
+        check("every Special Grade boss has a talisman you can make at a crafting table", missing.isEmpty(), "missing: " + missing);
         var home = new java.util.HashSet<CurseType>();
         for (var k : com.jacob.jjk.world.SiteKind.values()) for (int v = 0; v < 4; v++) home.add(com.jacob.jjk.world.Respawns.bossOf(k, v));
         home.add(CurseType.SUKUNA);   // (his altar)
         for (CurseType c : CurseType.values()) if (com.jacob.jjk.curse.WildBosses.home(c) != null) home.add(c);   // (anywhere in its home dimension)
-        var lost = java.util.Arrays.stream(CurseType.values()).filter(c -> c.isSpecial() && !home.contains(c)).toList();
-        check("every Special Grade has a place it can be called back", lost.isEmpty(), "missing: " + lost);
+        var lost = java.util.Arrays.stream(CurseType.values()).filter(c -> c.isBoss() && !home.contains(c)).toList();
+        check("every Special Grade boss has a place it can be called back", lost.isEmpty(), "missing: " + lost);
 
         var altar = new net.minecraft.core.BlockPos(22, 201, 5);
         var was = level.getBlockState(altar);

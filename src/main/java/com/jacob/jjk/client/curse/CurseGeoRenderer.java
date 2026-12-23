@@ -35,6 +35,11 @@ public class CurseGeoRenderer<T extends CurseEntity> extends GeoEntityRenderer<T
             for (int i = 7; i <= 9; i++) getGeoModel().getBone("tail" + i).ifPresent(b -> b.setHidden(c.isCopy()));
         if (entity instanceof com.jacob.jjk.curse.QuicksilverAlchemistEntity q)   // the insect armour comes and goes
             for (String b : new String[]{"shell_torso", "shell_head", "shell_arm_l", "shell_arm_r", "shell_wings"}) getGeoModel().getBone(b).ifPresent(x -> x.setHidden(!q.armoured()));
+        if (entity instanceof com.jacob.jjk.curse.RocWingedCurseEntity || entity instanceof com.jacob.jjk.curse.ClothWraithEntity) {   // their heads fill a rider's view
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            boolean mine = mc.player != null && mc.player.getVehicle() == entity && mc.options.getCameraType().isFirstPerson();
+            getGeoModel().getBone("head").ifPresent(b -> b.setHidden(mine));
+        }
         super.render(entity, yaw, partialTick, poseStack, buffers, light);
     }
 
