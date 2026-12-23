@@ -26,6 +26,7 @@ final class InnateFx {
             case BOOGIE_MARK -> mark(level, (int) param);
             case BLOOD_CHARGE -> { if (e != null) bloodCharge(level, e, (int) param); }
             case BLOOD_BEAM -> bloodBeam(level, pos, dir);
+            case GRANITE_BEAM -> graniteBeam(level, pos, dir, param);
             case SUPERNOVA_ORBS -> { if (e != null) orbs(level, e, (int) param); }
             case SUPERNOVA_BURST -> burst(level, pos, param);
             case RED_SCALE -> { if (e != null) redScale(level, e, param > 0); }
@@ -132,6 +133,23 @@ final class InnateFx {
     }
 
     /** Piercing Blood: a dense, fast line of blood, a mist along it, a splash where it ends. */
+    /** JJK Additions: raw cursed energy, a white core in a rough blue-grey sheath. */
+    static void graniteBeam(ClientLevel level, Vec3 from, Vec3 dir, float r) {
+        double len = dir.length();
+        if (len < 0.1) return;
+        Vec3 d = dir.normalize();
+        Color core = new Color(240, 248, 255), sheath = new Color(90, 150, 230), stone = new Color(130, 138, 150);
+        for (double t = 0; t < len; t += 0.4) {
+            Vec3 at = from.add(d.scale(t));
+            glow(core, sheath, r * 1.6f, 0f, 7, 0.8f).spawn(level, at.x, at.y, at.z);
+            Vec3 off = at.add(randDir().scale(r));
+            if (Math.random() < 0.5) solid(stone, sheath, 0.08f, 0f, 14, 0.8f).setMotion(randDir().scale(0.05)).spawn(level, off.x, off.y, off.z);
+        }
+        Vec3 end = from.add(dir);
+        glow(core, sheath, r * 4f, 0f, 9, 0.8f).spawn(level, end.x, end.y, end.z);
+        shake(from, 0.2f + r * 0.3f, 7, 14);
+    }
+
     static void bloodBeam(ClientLevel level, Vec3 from, Vec3 dir) {
         double len = dir.length();
         if (len < 0.1) return;

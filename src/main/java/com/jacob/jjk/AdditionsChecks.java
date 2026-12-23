@@ -61,6 +61,7 @@ public final class AdditionsChecks {
             phase5(server.overworld());
             phase6(server.overworld());
             Phase7Checks.now(server.overworld());
+            ExpansionChecks.run(server.overworld());
             Phase7Checks.plan(server.overworld());
         } catch (Exception e) {
             LOG.error("FAIL exception", e);

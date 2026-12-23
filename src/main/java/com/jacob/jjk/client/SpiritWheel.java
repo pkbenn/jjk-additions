@@ -42,7 +42,11 @@ import java.util.Map;
 public final class SpiritWheel {
     /** Shorter than this (in real time) is a tap: the wheel. Longer starts the hold. Real time, not ticks: a slow
      *  frame runs several ticks at once, which would turn a tap into a hold. */
-    static final long TAP_MS = 250, HOLD_MS = SpiritManipulation.MASS_TICKS * 50L;
+    static final long TAP_MS = 250;
+
+    static long holdMs() {
+        return SpiritManipulation.massTicks() * 50L;
+    }
 
     static long downAt = -1;
     static boolean fired, charging;
@@ -58,7 +62,7 @@ public final class SpiritWheel {
     }
 
     static float progress() {
-        return downAt < 0 ? 0 : Math.min(1f, (System.currentTimeMillis() - downAt - TAP_MS) / (float) HOLD_MS);
+        return downAt < 0 ? 0 : Math.min(1f, (System.currentTimeMillis() - downAt - TAP_MS) / (float) holdMs());
     }
 
     @SubscribeEvent
@@ -74,7 +78,7 @@ public final class SpiritWheel {
                 charging = true;
                 send(1);
             }
-            if (charging && !fired && held >= TAP_MS + HOLD_MS) {
+            if (charging && !fired && held >= TAP_MS + holdMs()) {
                 fired = true;
                 charging = false;
                 send(2);

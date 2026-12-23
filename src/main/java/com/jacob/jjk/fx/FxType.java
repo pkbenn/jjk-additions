@@ -198,6 +198,7 @@ public enum FxType {
     SUKUNA_EMERGE,   // pos: where he tears into the world (param = ticks of build-up)
     ALTAR_RITUAL,    // pos: the altar burning through its offering (param = ticks)
     TAKEOVER_LOOK,   // only to the possessed: dir.x = the entity Sukuna is looking at
+    GRANITE_BEAM,    // JJK Additions: pos = start, dir = the whole beam, param = radius
     TAKEOVER_RESIST; // only to the possessed: param = how far they've fought him back (0..1)
 
     public static FxType byId(int id) {

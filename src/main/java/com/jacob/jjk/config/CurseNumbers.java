@@ -7,7 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * JJK Additions: every tunable number of the Phase 7 curses, in jjk-server.toml under [newCurses.<curse>].
+ * JJK Additions: every tunable number of the Phase 7 curses and the 0.61 expansion, in jjk-server.toml under [newCurses.<name>].
  * Damage is before curseDamageMultiplier. Health and melee are the curse's base attributes: override health with bossHealth.
  */
 public final class CurseNumbers {
@@ -29,6 +29,66 @@ public final class CurseNumbers {
         add("traps.teammateHits", 3, "Hits on a held player by someone else that also free them.");
         add("traps.breakShare", 0.04, "Losing this share of its health also makes a curse let go.");
         add("traps.graceSeconds", 8, "Nobody can be held again this soon after getting out.");
+
+        // ---- 0.61: grades, shikigami, golems, loot
+        add("gradeScale.grade4", 1, "How much stronger shikigami, beasts and the Granite Blast are for a Grade 4 sorcerer.");
+        add("gradeScale.grade3", 1.5, "The same, Grade 3.");
+        add("gradeScale.grade2", 2, "The same, Grade 2.");
+        add("gradeScale.grade1", 3, "The same, Grade 1.");
+        add("gradeScale.special", 4, "The same, Special Grade.");
+        add("shikigami.health", 2, "Multiplies every tamed shikigami's health, on top of gradeScale at the moment it is summoned. Taming rituals are not changed.");
+        add("shikigami.damage", 1.5, "Multiplies every tamed shikigami's damage. (Their damage already grows with grade against mobs.)");
+        add("shikigami.mahoragaShare", 0.9, "Tamed Mahoraga's health for a Special Grade summoner, as a share of Sukuna's. Lower grades get gradeScale's fraction of it. Never reaches Sukuna's, whatever this says.");
+        add("beasts.kaichiDamage", 7, "Kaichi: its horn, when it catches what you aimed at. Multiplied by shikigami.damage, like every beast.");
+        add("beasts.kaichiSeconds", 4, "How long Kaichi chases.");
+        add("beasts.reikiSeconds", 1.5, "How long Reiki's slide lasts.");
+        add("beasts.reikiSpeed", 0.9, "Blocks a tick along the ground.");
+        add("beasts.kirinSeconds", 10, "How long Kirin numbs you.");
+        add("beasts.kirinResist", 0.5, "Share of each hit Kirin takes for you.");
+        add("beasts.kirinHealth", 15, "Damage Kirin can take before it breaks. Multiplied by shikigami.health and gradeScale, like a shikigami's health.");
+        add("beasts.kirinPayback", 0.35, "Share of what it took that you feel when it ends. It never kills you.");
+        add("beasts.kirinCrashSeconds", 6, "Weakness and slowness after Kirin.");
+        add("beasts.ryuDamage", 16, "Ryu: everything along its path. Multiplied by shikigami.damage.");
+        add("beasts.ryuRange", 26, "Blocks.");
+        add("discharge.base", 12, "Granite Blast: base x gradeScale x (1 + energy spent / energyDivisor) x charge multiplier.");
+        add("discharge.energyDivisor", 100, "See base.");
+        add("discharge.tapEnergy", 10, "Cursed energy a tap costs.");
+        add("discharge.drainPerSecond", 10, "Cursed energy a second while the key is held.");
+        add("discharge.fullSeconds", 12, "Seconds to full charge. Holding longer changes nothing.");
+        add("discharge.fullMultiplier", 2.5, "Charge multiplier at full.");
+        add("discharge.sukunaCap", 0.1, "The most one hit can do, as a share of Sukuna's maximum health.");
+        add("discharge.playerCap", 0.5, "The most one blast can take from a player, as a share of their maximum health.");
+        add("discharge.moveSpeed", 0.5, "Walking speed while charging (1 = normal).");
+        add("discharge.breakDamage", 50, "One hit above this breaks the charge. The energy spent is lost.");
+        add("discharge.range", 24, "Beam length at a tap, in blocks.");
+        add("discharge.rangeFull", 48, "Beam length at full charge.");
+        add("discharge.width", 0.5, "Beam radius at a tap, in blocks.");
+        add("discharge.widthFull", 0.9, "Beam radius at full charge.");
+        add("discharge.blockDamage", 1, "1 = the blast breaks blocks where it lands (they grow back like any crater). 0 = never.");
+        add("discharge.breakRadius", 1, "Crater radius at a tap, in blocks.");
+        add("discharge.breakRadiusFull", 1.8, "Crater radius at full charge.");
+        add("discharge.quickEnergy", 6, "Quick Discharge: cost. Damage is the same formula with no charge.");
+        add("discharge.quickShare", 0.5, "Quick Discharge: share of a tap's damage.");
+        add("discharge.splitBeams", 4, "Split Blast: homing beams.");
+        add("discharge.splitTotal", 1, "Split Blast: all its beams together, as a share of the Granite Blast it was charged as.");
+        add("charge.releaseAllSeconds", 10, "Cursed Spirit Manipulation: how long to hold V to release every curse.");
+        add("charge.releaseAllLasts", 30, "Seconds they all stay out.");
+        add("charge.uzumakiSeconds", 10, "Maximum: Uzumaki's charge.");
+        add("charge.meteorSeconds", 10, "Maximum: Meteor, from the key to the impact (the last 2 seconds are the fall).");
+        add("charge.mechCannonSeconds", 10, "The Cursed Mech's main cannon.");
+        add("golems.truce", 1, "1 = iron golems and wild curses ignore each other completely. 0 = they fight as before.");
+        add("bossLoot.toolChance", 1, "Chance that each fighter gets a cursed tool from a Special Grade boss, every kill.");
+
+        add("bossLoot.rareChance", 1, "Chance that each fighter gets one item from bossRare from a Special Grade boss, every kill.");
+        add("bossLoot.lowerToolChance", 0.25, "The strongest curse of a site without a Special Grade: each fighter's chance of a cursed tool.");
+        add("bossLoot.lowerRareChance", 0.25, "And of an item from bossRare.");
+        add("bossLoot.rebirthSealChance", 0.008, "A separate roll for the Unbound Rebirth Seal, per fighter per Special Grade boss. Never guaranteed. (A boss's finger is 0.01.)");
+        add("bossRare.sealed_calamity_core", 22, "Weights: how often each rare item comes up against the others. 0 takes it out.");
+        add("bossRare.inventory_curse", 15, "Weight.");
+        add("bossRare.maki_glasses", 15, "Weight.");
+        add("bossRare.concealment_barrier", 15, "Weight.");
+        add("bossRare.momo_broom", 12, "Weight.");
+        add("bossRare.gojo_blindfold", 8, "Weight.");
 
         add("nine_tailed_courtesan.copies", 3, "False copies each time she splits (at 75, 50 and 25% health). A copy has six tails, she has nine.");
         add("nine_tailed_courtesan.copySeconds", 20, "How long the copies last. They never deal damage themselves.");
@@ -100,6 +160,27 @@ public final class CurseNumbers {
         var v = VALUES.get(key);
         if (v == null) throw new IllegalArgumentException("no such curse number: " + key);
         return ServerConfig.get(v, DEFAULTS.get(key));
+    }
+
+    /** A config time in seconds, as ticks. */
+    public static int ticks(String key) {
+        return Math.max(1, (int) Math.round(get(key) * 20));
+    }
+
+    private static final String[] GRADES = {"gradeScale.grade4", "gradeScale.grade3", "gradeScale.grade2", "gradeScale.grade1", "gradeScale.special"};
+
+    /** The one grade table everything new scales by. */
+    public static double gradeScale(int grade) {
+        return get(GRADES[Math.max(0, Math.min(4, grade))]);
+    }
+
+    /** One key of a weighted table ("bossRare" and so on) without its prefix, or null if every weight is 0. */
+    public static String pick(String table, net.minecraft.util.RandomSource r) {
+        double total = 0;
+        for (String k : DEFAULTS.keySet()) if (k.startsWith(table + ".")) total += get(k);
+        double x = r.nextDouble() * total;
+        for (String k : DEFAULTS.keySet()) if (k.startsWith(table + ".") && (x -= get(k)) < 0) return k.substring(table.length() + 1);
+        return null;
     }
 
     private CurseNumbers() {}

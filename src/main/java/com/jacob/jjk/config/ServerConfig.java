@@ -69,7 +69,7 @@ public final class ServerConfig {
         b.pop();
         b.comment("JJK Additions loot. Grade lists always run Grade 4, Grade 3, Grade 2, Grade 1, Special Grade.").push("loot");
         CURSED_ITEM_RATE = b.comment("Chance a cursed tool that would drop (any chest, or a curse kill) actually does. Fingers aren't cursed tools here.")
-                .defineInRange("cursedItemRate", 0.5, 0.0, 1.0);
+                .defineInRange("cursedToolRate", 0.75, 0.0, 1.0);
         FINGER_OTHER_CHEST_RATE = b.comment("Chance a Sukuna Finger in a chest that isn't one of this mod's own structure chests actually stays.")
                 .defineInRange("fingerOtherChestRate", 0.1, 0.0, 1.0);
         FINGER_KILL_RATE = b.comment("Multiplier on every finger chance from a kill: curses, Special Grade bosses and ordinary mobs (Wither, Dragon, Warden...).",

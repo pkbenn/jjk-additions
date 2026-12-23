@@ -43,7 +43,7 @@ import java.util.UUID;
  */
 public final class SpiritManipulation {
     public static final float ABSORB_AT = 0.35f;
-    public static final int ABSORB_TICKS = 16, UZUMAKI_TICKS = 30, UZUMAKI_MIN = 4;
+    public static final int ABSORB_TICKS = 16, UZUMAKI_MIN = 4;
     public static final double ABSORB_RANGE = 12, UZUMAKI_RANGE = 32, UZUMAKI_RADIUS = 2.5;
 
     /** Released curses, by master. */
@@ -61,13 +61,23 @@ public final class SpiritManipulation {
     }
 
     /** Hold V this long (after the short tap window) to release everything at once. */
-    public static final int MASS_TICKS = 200;
+    public static int massTicks() {
+        return com.jacob.jjk.config.CurseNumbers.ticks("charge.releaseAllSeconds");
+    }
+
+    public static int uzumakiTicks() {
+        return com.jacob.jjk.config.CurseNumbers.ticks("charge.uzumakiSeconds");
+    }
+
     /** Letting everything out at once costs this share of each curse's normal release cost. */
     public static final float MASS_COST = 0.5f;
     /** When each player started channelling a mass release (game time). */
     public static final Map<UUID, Long> CHARGING = new HashMap<>();
     /** A mass release is a rampage, not a standing army: for this long nothing drains, then they all sink back in. */
-    public static final int RAMPAGE_TICKS = 400;
+    public static int rampageTicks() {
+        return com.jacob.jjk.config.CurseNumbers.ticks("charge.releaseAllLasts");
+    }
+
     /** When each player's rampage ends (game time). */
     public static final Map<UUID, Long> RAMPAGE_UNTIL = new HashMap<>();
 
@@ -104,6 +114,11 @@ public final class SpiritManipulation {
 
     public static List<CurseEntity> out(ServerPlayer p) {
         return OUT.getOrDefault(p.getUUID(), List.of());
+    }
+
+    /** Test hook: count a curse that already serves this player as released. */
+    public static void adopt(ServerPlayer p, CurseEntity c) {
+        OUT.computeIfAbsent(p.getUUID(), k -> new ArrayList<>()).add(c);
     }
 
     /** Could this curse be taken in by this sorcerer right now? Null if yes, otherwise why not. */
@@ -254,7 +269,7 @@ public final class SpiritManipulation {
             }
             CHARGING.put(p.getUUID(), now);
             FIRE_WHEN_READY.remove(p.getUUID());
-            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, MASS_TICKS + 40, 2, false, false));
+            p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, massTicks() + 40, 2, false, false));
             p.level().playSound(null, p.getX(), p.getEyeY(), p.getZ(), ModSounds.UZUMAKI_CHARGE.get(), SoundSource.PLAYERS, 1.6f, 0.6f);
             Sorcery.bar(p, "Opening yourself up... (hold)", ChatFormatting.DARK_PURPLE);
             return;
@@ -266,7 +281,7 @@ public final class SpiritManipulation {
             return;
         }
         // the server keeps the time, not the client: a client that's early (or a server that's lagging) waits for it
-        if (now - start < MASS_TICKS - 10) {
+        if (now - start < massTicks() - 10) {
             FIRE_WHEN_READY.add(p.getUUID());
             return;
         }
@@ -287,7 +302,7 @@ public final class SpiritManipulation {
     /** While channelling: rifts keep tearing open on the ground around the sorcerer, bigger as the ten seconds run out. */
     static void chargeFx(ServerPlayer p, long elapsed) {
         if (elapsed % 8 != 0 || !(p.level() instanceof ServerLevel sl)) return;
-        float f = Math.min(1f, elapsed / (float) MASS_TICKS);
+        float f = Math.min(1f, elapsed / (float) massTicks());
         double ang = p.getRandom().nextDouble() * Math.PI * 2, r = 3.5 + p.getRandom().nextDouble() * (1.5 + f * 3);   // (kept out of the camera)
         Vec3 at = p.position().add(Math.cos(ang) * r, 0.05, Math.sin(ang) * r);
         Fx.at(sl, FxType.SPIRIT_RELEASE, at, new Vec3(Math.cos(ang), 0, Math.sin(ang)), 0.5f + f * 1.6f);
@@ -327,13 +342,13 @@ public final class SpiritManipulation {
             n++;
         }
         d.spiritSel = 0;
-        if (n > 0) RAMPAGE_UNTIL.put(p.getUUID(), sl.getGameTime() + RAMPAGE_TICKS);
+        if (n > 0) RAMPAGE_UNTIL.put(p.getUUID(), sl.getGameTime() + rampageTicks());
         Fx.on(p, FxType.CAST_ANIM, AnimIds.SPIRIT_RELEASE);
         com.jacob.jjk.cine.Cinematics.impact(sl, p.position().add(0, 1, 0), Math.min(1f, 0.3f + n / 20f));
         sl.playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.SPIRIT_RELEASE.get(), SoundSource.PLAYERS, 3f, 0.6f);
         sl.playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.UZUMAKI_FIRE.get(), SoundSource.PLAYERS, 1.5f, 0.5f);
         String left = d.spirits.isEmpty() ? "" : "  (" + (held - n) + " stayed inside: not enough cursed energy)";
-        Sorcery.bar(p, "Released " + n + " curses at once for " + RAMPAGE_TICKS / 20 + "s" + left, ChatFormatting.DARK_PURPLE);
+        Sorcery.bar(p, "Released " + n + " curses at once for " + rampageTicks() / 20 + "s" + left, ChatFormatting.DARK_PURPLE);
         return n;
     }
 
@@ -388,10 +403,10 @@ public final class SpiritManipulation {
             return;
         }
         d.energy -= cost;
-        d.uzumaki = UZUMAKI_TICKS;
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, UZUMAKI_TICKS + 5, 3, false, false));
+        d.uzumaki = uzumakiTicks();
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, uzumakiTicks() + 5, 3, false, false));
         Fx.on(p, FxType.CAST_ANIM, AnimIds.UZUMAKI);
-        Fx.on(p, FxType.UZUMAKI_CHARGE, UZUMAKI_TICKS);
+        Fx.on(p, FxType.UZUMAKI_CHARGE, uzumakiTicks());
         p.level().playSound(null, p.getX(), p.getEyeY(), p.getZ(), ModSounds.UZUMAKI_CHARGE.get(), SoundSource.PLAYERS, 2f, 1f);
         Sorcery.bar(p, "Maximum: Uzumaki", ChatFormatting.DARK_PURPLE);
     }
@@ -441,9 +456,9 @@ public final class SpiritManipulation {
         Long start = CHARGING.get(p.getUUID());
         if (start != null) {
             long elapsed = p.level().getGameTime() - start;
-            if (d.innate != com.jacob.jjk.sorcery.Innate.CURSED_SPIRIT_MANIPULATION || !Sorcery.canAct(p, d) || elapsed > MASS_TICKS + 200) {
+            if (d.innate != com.jacob.jjk.sorcery.Innate.CURSED_SPIRIT_MANIPULATION || !Sorcery.canAct(p, d) || elapsed > massTicks() + 200) {
                 stopCharging(p);   // stunned, sealed, or the client never finished: drop it
-            } else if (FIRE_WHEN_READY.contains(p.getUUID()) && elapsed >= MASS_TICKS - 10) {
+            } else if (FIRE_WHEN_READY.contains(p.getUUID()) && elapsed >= massTicks() - 10) {
                 mass(p, 2);
             } else chargeFx(p, elapsed);
         }

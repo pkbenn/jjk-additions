@@ -196,7 +196,7 @@ public final class ClientFx {
             case SNAP -> {
                 if (e != null && e != Minecraft.getInstance().player) e.moveTo(pos.x, pos.y, pos.z, e.getYRot(), e.getXRot());
             }
-            case SPEECH, COUGH, TWIST, CLAP, SWAP, BOOGIE_MARK, BLOOD_CHARGE, BLOOD_BEAM, SUPERNOVA_ORBS, SUPERNOVA_BURST, RED_SCALE ->
+            case SPEECH, COUGH, TWIST, CLAP, SWAP, BOOGIE_MARK, BLOOD_CHARGE, BLOOD_BEAM, GRANITE_BEAM, SUPERNOVA_ORBS, SUPERNOVA_BURST, RED_SCALE ->
                     InnateFx.handle(level, type, pos, dir, p.param(), e);
             case DOMAIN_CAST, DOMAIN_CLOSE, DOMAIN_SHATTER, DOMAIN_ENTER, DOMAIN_CLASH, BARRIER_HIT, VOID_OVERLOAD, SHADOW_GRAB, SIMPLE_DOMAIN, SIMPLE_CUT, DOMAIN_TREMOR, DOMAIN_STANDING ->
                     DomainFx.handle(level, type, pos, dir, p.param(), e);

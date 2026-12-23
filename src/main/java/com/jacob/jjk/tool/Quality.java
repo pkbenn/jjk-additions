@@ -122,7 +122,7 @@ public final class Quality {
     }
 
     public static boolean keepCursed(RandomSource r) {
-        return r.nextDouble() < ServerConfig.get(ServerConfig.CURSED_ITEM_RATE, 0.5);
+        return r.nextDouble() < ServerConfig.get(ServerConfig.CURSED_ITEM_RATE, 0.75);
     }
 
     /** Runs after every other loot modifier (last in global_loot_modifiers.json); chests only. */

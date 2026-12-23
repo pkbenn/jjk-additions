@@ -39,7 +39,8 @@ public final class RikaCopy {
             case PROJECTION_SORCERY -> frame(r, sl, target, 10 * k);
             case CURSED_SPIRIT_MANIPULATION -> release(r, sl, target);
             case IDLE_DEATH_GAMBLE -> balls(r, sl, target, 3 * k);
-            case PUPPET_MANIPULATION -> cannon(r, sl, target, 16 * k);
+            case PUPPET_MANIPULATION, ENERGY_DISCHARGE -> cannon(r, sl, target, 16 * k);
+            case AUSPICIOUS_BEASTS -> red(r, sl, target, 14 * k);   // the dragon goes straight through
         }
     }
 

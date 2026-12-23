@@ -294,7 +294,7 @@ public abstract class CurseEntity extends Monster implements GeoEntity {
         if (master != null)   // a servant's abilities spare its master's side, and do hit other curses
             return level().getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive() && !friendlyTo(e)
                     && !(e instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())));
-        return level().getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive() && !(e instanceof CurseEntity));
+        return level().getEntitiesOfClass(LivingEntity.class, box, e -> e != this && e.isAlive() && !(e instanceof CurseEntity) && !Truce.between(this, e));
     }
 
     public static Vec3 center(Entity e) {

@@ -1349,7 +1349,7 @@ public final class SelfTest {
                 csmHusk = spawn(EntityType.HUSK, 10);
                 Sorcery.tryUse(player, 3);
                 check("with nothing out, B at Special Grade begins Maximum: Uzumaki", d.uzumaki > 0, "");
-                for (int i = 0; i < com.jacob.jjk.innate.SpiritManipulation.UZUMAKI_TICKS; i++) com.jacob.jjk.innate.SpiritManipulation.tick(player, d);
+                for (int i = 0; i < com.jacob.jjk.innate.SpiritManipulation.uzumakiTicks(); i++) com.jacob.jjk.innate.SpiritManipulation.tick(player, d);
                 check("Uzumaki tears through what's in front", csmHusk.isDeadOrDying() || csmHusk.getHealth() < csmHusk.getMaxHealth(), "husk hp " + csmHusk.getHealth());
                 check("it uses up every lesser curse, keeping the Special Grade one", d.spirits.equals(java.util.List.of("cinder_disaster")), "stored " + d.spirits);
                 csmHusk.discard();

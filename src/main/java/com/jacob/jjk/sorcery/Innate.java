@@ -16,7 +16,10 @@ public enum Innate {
     ICE_FORMATION("Ice Formation", 14),
     IDLE_DEATH_GAMBLE("Idle Death Gamble", 10),
     /** Always comes with the Cursed Energy Heavenly Restriction (see HeavenlyBody.bindToInnate). Appended last: saves store the ordinal. */
-    PUPPET_MANIPULATION("Puppet Manipulation", 10);
+    PUPPET_MANIPULATION("Puppet Manipulation", 10),
+    // JJK Additions
+    AUSPICIOUS_BEASTS("Auspicious Beasts Summon", 14),
+    ENERGY_DISCHARGE("Cursed Energy Discharge", 12);
 
     public final String displayName;
     /** Relative chance in the first-join roll. Limitless is the rarer one. */
@@ -41,6 +44,8 @@ public enum Innate {
             case ICE_FORMATION -> "G Frost Calm, V Ice Spikes, B Encase";
             case IDLE_DEATH_GAMBLE -> "G Rough Energy, V Shutter Slam, B Ball Rush; X gambles on the jackpot (at any health)";
             case PUPPET_MANIPULATION -> "G deploy a puppet (sneak + G recalls), V Cursed Cannon (Grade 2), B pilot your mech (Special Grade)";
+            case AUSPICIOUS_BEASTS -> "G Kaichi hunts your target, V Reiki slides you along, sneak + V Kirin numbs you (Grade 2), B Ryu (Grade 1)";
+            case ENERGY_DISCHARGE -> "hold G Granite Blast, V Quick Discharge, hold B Split Blast (Grade 2)";
             default -> "G Blue, V Red, B Hollow Purple";
         };
     }

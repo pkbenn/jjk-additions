@@ -138,6 +138,10 @@ public final class ServerEvents {
                 event.setNewDamage(event.getNewDamage() * (float) com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.PVP_TECHNIQUE_DAMAGE, 1.0));
             return;
         }
+        if (com.jacob.jjk.innate.EnergyDischarge.isBlast(event.getSource())) {   // JJK Additions: its own grade table, and a hard cap
+            event.setNewDamage(Math.min(event.getNewDamage(), com.jacob.jjk.innate.EnergyDischarge.cap()));
+            return;
+        }
         if (!com.jacob.jjk.sorcery.JjkDamage.isTechnique(event.getSource())) return;
         ServerPlayer p = com.jacob.jjk.sorcery.JjkDamage.credit(event.getSource().getEntity());
         if (p != null) event.setNewDamage(event.getNewDamage() * com.jacob.jjk.sorcery.Grades.pve(Sorcery.data(p).grade()));
@@ -167,6 +171,8 @@ public final class ServerEvents {
         boolean boss = !stored && victim instanceof CurseEntity bc && com.jacob.jjk.curse.BossRewards.isBoss(bc.curseType());
         if (boss)   // everyone who fought it gets their own reward, however it died
             com.jacob.jjk.curse.BossRewards.reward(((CurseEntity) victim).curseType(), victim, killer instanceof ServerPlayer kp ? kp : null);
+        if (victim instanceof CurseEntity head && head.getPersistentData().getBoolean(com.jacob.jjk.curse.BossRewards.SITE_HEAD))   // JJK Additions
+            com.jacob.jjk.curse.BossRewards.lower(head, killer instanceof ServerPlayer kp ? kp : null);
         if (victim instanceof CurseEntity sc) shareXp(sc, killer instanceof ServerPlayer kp ? kp : null);   // JJK Additions
         if (!(killer instanceof ServerPlayer p)) return;
         // XP only for a kill made mostly with jujutsu; drops and the exorcism tally happen either way.

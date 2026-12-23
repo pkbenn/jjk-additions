@@ -217,6 +217,13 @@ public class MahoragaEntity extends ShikigamiEntity {
                 e -> e != this && e.isAlive() && !friendly(e) && usable(e) && (wild || rampage || !(e instanceof Player p && p == owner)));
     }
 
+    /** JJK Additions: just under Sukuna at Special Grade, gradeScale's fraction of that below it. */
+    @Override
+    protected double baseHealth(double base, double scale) {
+        double share = com.jacob.jjk.config.CurseNumbers.get("shikigami.mahoragaShare") * scale / com.jacob.jjk.config.CurseNumbers.gradeScale(4);
+        return com.jacob.jjk.curse.CurseScaling.sukunaHealth() * Math.min(0.99, share);
+    }
+
     void slam() {
         if (!(level() instanceof ServerLevel sl)) return;
         Vec3 c = position().add(getLookAngle().multiply(1, 0, 1).normalize().scale(1.5));
@@ -228,7 +235,7 @@ public class MahoragaEntity extends ShikigamiEntity {
             if (!wild && !rampage && (e == owner || e instanceof ShikigamiEntity s && s.owner == owner)) continue;
             Vec3 away = e.position().subtract(position()).multiply(1, 0, 1);
             away = away.lengthSqr() < 0.01 ? Vec3.ZERO : away.normalize();
-            if (e.hurt(damageSources().mobAttack(this), 14)) {
+            if (e.hurt(damageSources().mobAttack(this), (float) (14 * (wild ? 1 : com.jacob.jjk.config.CurseNumbers.get("shikigami.damage"))))) {
                 e.setDeltaMovement(away.scale(0.9).add(0, 0.6, 0));
                 e.hurtMarked = true;
                 if (!wild && owner != null) e.setLastHurtByPlayer(owner);

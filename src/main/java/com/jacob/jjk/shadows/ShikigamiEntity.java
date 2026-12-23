@@ -1,5 +1,6 @@
 package com.jacob.jjk.shadows;
 
+import com.jacob.jjk.config.CurseNumbers;
 import com.jacob.jjk.fx.Fx;
 import com.jacob.jjk.fx.FxType;
 import net.minecraft.server.level.ServerLevel;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -99,7 +101,21 @@ public abstract class ShikigamiEntity extends PathfinderMob implements GeoEntity
             if (hp != null) hp.setBaseValue(hp.getBaseValue() * 1.5);
             setHealth(getMaxHealth());
             setTarget(owner);
-        }
+        } else empower(com.jacob.jjk.sorcery.Sorcery.data(owner).grade());
+    }
+
+    /** JJK Additions: a tamed shikigami is as strong as its summoner was when they called it. */
+    void empower(int grade) {
+        double scale = CurseNumbers.gradeScale(grade);
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) hp.setBaseValue(baseHealth(hp.getBaseValue(), scale));
+        setHealth(getMaxHealth());
+        var dmg = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null) dmg.setBaseValue(dmg.getBaseValue() * CurseNumbers.get("shikigami.damage"));
+    }
+
+    protected double baseHealth(double base, double scale) {
+        return base * CurseNumbers.get("shikigami.health") * scale;
     }
 
     public ServerPlayer owner() {

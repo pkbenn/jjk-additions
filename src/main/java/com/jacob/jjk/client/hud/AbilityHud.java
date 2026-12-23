@@ -48,7 +48,7 @@ public final class AbilityHud {
 
     static final int GOLD = 0xFFFFC94D, WHITE = 0xFFFFFFFF, GRAY = 0xFFAAAAAA, DARK = 0xFF666666, RED = 0xFFFF5555, GREEN = 0xFF7CFF9A;
     static final int[] ACCENT = {
-            0xFF6FA8FF, 0xFF9C8CFF, 0xFFD7A0FF, 0xFFFFC94D, 0xFFFF5060, 0xFFC77DFF, 0xFF60E0C0, 0xFF70E8FF, 0xFFFF9030, 0xFF9AD8FF, 0xFFFFD040, 0xFF9CCBFF
+            0xFF6FA8FF, 0xFF9C8CFF, 0xFFD7A0FF, 0xFFFFC94D, 0xFFFF5060, 0xFFC77DFF, 0xFF60E0C0, 0xFF70E8FF, 0xFFFF9030, 0xFF9AD8FF, 0xFFFFD040, 0xFF9CCBFF, 0xFFE8D48A, 0xFF7FB4F0
     };
 
     // ---------------------------------------------------------------- building the model from the synced state
@@ -254,6 +254,16 @@ public final class AbilityHud {
                     float f = Math.min(1f, ClientData.fever / 100f);
                     m.bars.add(new Bar("Fever", f, f < 0.5f ? 0xFF50E090 : f < 0.85f ? 0xFFE0C040 : 0xFFFF50A0, String.valueOf(Math.round(ClientData.fever))));
                 }
+            }
+            case AUSPICIOUS_BEASTS -> {
+                m.slots.add(move(p, 1, "Kaichi", "kaichi", 15, 0, null));
+                m.slots.add(p.isShiftKeyDown() ? move(p, 4, "Kirin", "kirin", 30, 2, "sneak") : move(p, 2, "Reiki", "reiki", 12, 0, "sneak: Kirin"));
+                m.slots.add(move(p, 3, "Ryu", "ryu", 45, 3, null));
+            }
+            case ENERGY_DISCHARGE -> {
+                m.slots.add(move(p, 1, "Granite Blast", "granite_blast", com.jacob.jjk.innate.EnergyDischarge.num("tapEnergy"), 0, "hold to charge"));
+                m.slots.add(move(p, 2, "Quick Discharge", "quick_discharge", com.jacob.jjk.innate.EnergyDischarge.num("quickEnergy"), 0, null));
+                m.slots.add(move(p, 3, "Split Blast", "split_blast", com.jacob.jjk.innate.EnergyDischarge.num("tapEnergy"), 2, "hold to charge"));
             }
             case PUPPET_MANIPULATION -> {
                 java.util.UUID me = p.getUUID();

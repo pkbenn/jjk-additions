@@ -154,6 +154,7 @@ public class CurseSealBlockEntity extends BlockEntity {
         woken = true;
         List<CurseType> roster = roster(sl);
         Vec3 c = Vec3.atBottomCenterOf(worldPosition);
+        CurseEntity head = null;   // JJK Additions: with no Special Grade here, the strongest one pays like a lesser boss
         for (int i = 0; i < roster.size(); i++) {
             CurseType t = roster.get(i);
             boolean boss = i == 0 && (kind == SiteKind.WOMB || kind == SiteKind.SANCTUM || kind == SiteKind.CHAPEL || kind == SiteKind.GATE);
@@ -163,7 +164,9 @@ public class CurseSealBlockEntity extends BlockEntity {
             if (e != null) held.add(e.getUUID());
             if (boss && e instanceof CurseEntity ce)   // JJK Additions: the site is its arena
                 com.jacob.jjk.curse.BossArena.setArena(ce, arena(sl), e.position());
+            if (e instanceof CurseEntity ce && (head == null || t.grade > head.curseType().grade)) head = ce;
         }
+        if (head != null && !head.curseType().isSpecial()) head.getPersistentData().putBoolean(com.jacob.jjk.curse.BossRewards.SITE_HEAD, true);
         sl.playSound(null, c.x, c.y, c.z, ModSounds.SEAL_BREAK.get(), SoundSource.HOSTILE, 3f, 1f);
         sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, c.x, c.y + 0.6, c.z, 40, 0.4, 0.6, 0.4, 0.08);
         sl.sendParticles(ParticleTypes.LARGE_SMOKE, c.x, c.y + 0.6, c.z, 30, 1.0, 0.8, 1.0, 0.02);

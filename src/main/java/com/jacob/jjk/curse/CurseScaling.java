@@ -37,6 +37,12 @@ public final class CurseScaling {
         return t.isSpecial() ? Math.max(ServerConfig.get(ServerConfig.SPECIAL_MIN_HEALTH, 1500.0), hp) : hp;
     }
 
+    /** Sukuna's own maximum health in this world: the ceiling a few of the player's things are measured against. */
+    public static double sukunaHealth() {
+        return targetHealth(CurseType.SUKUNA, net.minecraft.world.entity.ai.attributes.DefaultAttributes
+                .getSupplier(com.jacob.jjk.registry.ModEntities.CURSES.get(CurseType.SUKUNA).get()).getBaseValue(Attributes.MAX_HEALTH));
+    }
+
     public static void apply(CurseEntity c) {
         AttributeInstance hp = c.getAttribute(Attributes.MAX_HEALTH);
         if (hp == null) return;

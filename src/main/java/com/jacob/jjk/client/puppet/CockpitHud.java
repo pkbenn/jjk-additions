@@ -181,7 +181,7 @@ public final class CockpitHud {
             }
         g.fill(cx, cy, cx + 1, cy + 1, col);
         int dots = 16;
-        float charged = m.charge() > 0 ? 1f - m.charge() / (float) (MechEntity.CANNON_CHARGE + 6) : 0f;
+        float charged = m.charge() > 0 ? 1f - m.charge() / (float) (MechEntity.cannonCharge() + 6) : 0f;
         for (int i = 0; i < dots; i++) {
             double a = i * Math.PI * 2 / dots - Math.PI / 2;
             int x = cx + (int) Math.round(Math.cos(a) * 15), y = cy + (int) Math.round(Math.sin(a) * 15);

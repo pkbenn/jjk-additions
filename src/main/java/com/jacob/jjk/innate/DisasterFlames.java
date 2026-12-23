@@ -38,9 +38,8 @@ public final class DisasterFlames {
             }
             case 3 -> {
                 if (d.grade() >= Grades.SPECIAL) {
-                    Vec3 at = ground(p, 44);
                     if (!Tech.ready(p, d, 3, 80, 900, Grades.SPECIAL, "Maximum: Meteor")) return;
-                    meteor(p, at);
+                    callMeteor(p);
                 } else {
                     if (!Tech.ready(p, d, 3, 22, 100, 0, "Flame Wave")) return;
                     flameWave(p);
@@ -127,6 +126,30 @@ public final class DisasterFlames {
         Tech.anim(p, AnimIds.FLAME_WAVE);
         Tech.sound(p, ModSounds.FLAME_WAVE.get(), 1.6f, 1f);
         return hit;
+    }
+
+    /** JJK Additions: the long call before it falls. It lands where they're looking when the call ends; a stun breaks it. */
+    static void callMeteor(ServerPlayer p) {
+        ServerLevel sl = p.serverLevel();
+        int call = Math.max(1, com.jacob.jjk.config.CurseNumbers.ticks("charge.meteorSeconds") - METEOR_DELAY);
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, call, 2, false, false));
+        Tech.anim(p, AnimIds.METEOR);
+        Tech.sound(p, ModSounds.FLAME_WAVE.get(), 1.6f, 0.5f);
+        boolean[] broken = {false};
+        for (int t = 5; t <= call; t += 5) {
+            float k = t / (float) call;
+            boolean last = t + 5 > call;
+            CurseTasks.later(sl, t, () -> {
+                if (broken[0]) return;
+                if (p.isRemoved() || p.level() != sl || !Sorcery.canAct(p, Sorcery.data(p))) {
+                    broken[0] = true;
+                    return;
+                }
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.FLAME, p.getX(), p.getY() + 2.6, p.getZ(), 4 + (int) (k * 20), 0.3 + k, 0.3 + k * 0.5, 0.3 + k, 0.02);
+                Sorcery.bar(p, "Maximum: Meteor " + Math.round(k * 100) + "%", net.minecraft.ChatFormatting.GOLD);
+                if (last) meteor(p, ground(p, 44));
+            });
+        }
     }
 
     public static void meteor(ServerPlayer p, Vec3 at) {

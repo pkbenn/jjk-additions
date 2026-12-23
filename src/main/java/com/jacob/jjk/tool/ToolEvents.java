@@ -754,7 +754,7 @@ public final class ToolEvents {
         };
         for (Object[] row : table) {
             if (g >= (int) row[0] && r.nextFloat() < (float) row[1]) {
-                if (!Quality.keepCursed(r)) return;   // JJK Additions: cursedItemRate
+                if (!Quality.keepCursed(r)) return;   // JJK Additions: cursedToolRate
                 ItemStack drop = new ItemStack((Item) row[2]);
                 Quality.grade(drop, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_CURSE.get(g)), 0, r);
                 victim.level().addFreshEntity(new ItemEntity(victim.level(), victim.getX(), victim.getY() + 1, victim.getZ(), drop));

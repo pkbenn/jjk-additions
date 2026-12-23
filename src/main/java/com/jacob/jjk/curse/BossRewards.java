@@ -94,8 +94,8 @@ public final class BossRewards {
 
     /** A fighter has to have dealt this share of the boss's max health (or killed it) to count. */
     public static final float SHARE = 0.03f;
-    /** Relic and finger chances on a repeat kill (a first kill always gives a relic). */
-    public static final float RELIC_CHANCE = 0.35f, FINGER_CHANCE = 0.10f;
+    /** Finger chance (relics: config bossLoot.toolChance; a first kill always gives one). */
+    public static final float FINGER_CHANCE = 0.10f;
     public static final int RIBBON_COOLDOWN = 12000;
     public static final float FLESH_CUT = 0.15f, FANG_BOOST = 0.15f;
 
@@ -166,14 +166,13 @@ public final class BossRewards {
         boolean first = d.bossesBeaten.add(type.id);
         List<ItemStack> loot = new ArrayList<>();
         loot.add(new ItemStack(CursedArmor.CORE.get(), 2 + r.nextInt(2)));
-        if (first || r.nextFloat() < RELIC_CHANCE) {
-            ItemStack relic = new ItemStack(relic(r));
-            com.jacob.jjk.tool.Quality.grade(relic, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_BOSS),
-                    com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.BOSS_MIN_GRADE, 2), r);   // JJK Additions
-            loot.add(relic);
+        if (first || r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.toolChance")) {
+            loot.add(gradedRelic(r));
         }
         if (type != CurseType.SUKUNA && type != CurseType.FINGER_BEARER && r.nextFloat() < FINGER_CHANCE * com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.FINGER_KILL_RATE, 0.1))   // (those two drop fingers of their own)
             loot.add(new ItemStack(ModItems.SUKUNA_FINGER.get()));
+        if (r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rareChance")) loot.add(rare("bossRare", r));
+        if (r.nextDouble() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.rebirthSealChance")) loot.add(new ItemStack(ModItems.REBIRTH_SEAL.get()));
         if (type == CurseType.KENJAKU) loot.add(KenjakusChoice.forPlayer(p));   // JJK Additions: a new three every kill
         if (first) {
             if (type != CurseType.KENJAKU) loot.add(new ItemStack(boon.trophy().get()));
@@ -184,12 +183,44 @@ public final class BossRewards {
                             boon.mastery() > 0 ? ", +" + boon.mastery() + " domain mastery" : "")).withStyle(ChatFormatting.WHITE));
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
         }
-        String got = String.join(", ", loot.stream().map(s -> s.getCount() + "x " + s.getHoverName().getString()).toList());   // (before the inventory takes the stacks)
-        for (ItemStack s : loot) {
-            if (!p.getInventory().add(s)) p.drop(s, false);
-        }
-        p.sendSystemMessage(Component.literal((first ? "First exorcism of " : "Exorcised ") + type.displayName + ": " + got).withStyle(first ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA));
+        hand(p, loot, (first ? "First exorcism of " : "Exorcised ") + type.displayName, first ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA);
         Sorcery.sync(p);
+    }
+
+    /** Puts the loot in their inventory (or at their feet) and says what it was. */
+    static void hand(ServerPlayer p, List<ItemStack> loot, String why, ChatFormatting color) {
+        loot.removeIf(ItemStack::isEmpty);
+        if (loot.isEmpty()) return;
+        String got = String.join(", ", loot.stream().map(s -> s.getCount() + "x " + s.getHoverName().getString()).toList());   // (before the inventory takes the stacks)
+        for (ItemStack s : loot) if (!p.getInventory().add(s)) p.drop(s, false);
+        p.sendSystemMessage(Component.literal(why + ": " + got).withStyle(color));
+    }
+
+    static ItemStack gradedRelic(RandomSource r) {
+        ItemStack relic = new ItemStack(relic(r));
+        com.jacob.jjk.tool.Quality.grade(relic, com.jacob.jjk.config.ServerConfig.grades(com.jacob.jjk.config.ServerConfig.Q_BOSS),
+                com.jacob.jjk.config.ServerConfig.get(com.jacob.jjk.config.ServerConfig.BOSS_MIN_GRADE, 2), r);
+        return relic;
+    }
+
+    /** One item from a weighted rare table in the config (its keys are this mod's item ids). */
+    public static ItemStack rare(String table, RandomSource r) {
+        String id = com.jacob.jjk.config.CurseNumbers.pick(table, r);
+        return id == null ? ItemStack.EMPTY : new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(JJKMod.id(id)));
+    }
+
+    /** JJK Additions: marks the strongest curse of a site that has no Special Grade. */
+    public static final String SITE_HEAD = "jjk_site_head";
+
+    /** What such a curse gives each fighter: a chance of a cursed tool, and of something rare. */
+    public static void lower(CurseEntity head, ServerPlayer killer) {
+        for (ServerPlayer p : fighters(head, killer)) {
+            RandomSource r = p.getRandom();
+            List<ItemStack> loot = new ArrayList<>();
+            if (r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.lowerToolChance")) loot.add(gradedRelic(r));
+            if (r.nextFloat() < com.jacob.jjk.config.CurseNumbers.get("bossLoot.lowerRareChance")) loot.add(rare("bossRare", r));
+            hand(p, loot, "The " + head.curseType().displayName + " was guarding something", ChatFormatting.AQUA);
+        }
     }
 
     /** A Special Grade relic: the curse-carried tools nobody can make. */

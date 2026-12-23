@@ -161,6 +161,8 @@ public final class JJKCommands {
                         .then(Commands.literal("disaster_flames").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.DISASTER_FLAMES)))
                         .then(Commands.literal("idle_death_gamble").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.IDLE_DEATH_GAMBLE)))
                         .then(Commands.literal("ice_formation").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.ICE_FORMATION)))
+                        .then(Commands.literal("auspicious_beasts").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.AUSPICIOUS_BEASTS)))
+                        .then(Commands.literal("energy_discharge").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.ENERGY_DISCHARGE)))
                         .then(Commands.literal("puppet_manipulation").executes(ctx -> setInnate(ctx.getSource().getPlayerOrException(), com.jacob.jjk.sorcery.Innate.PUPPET_MANIPULATION))))
                 .then(Commands.literal("site").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())

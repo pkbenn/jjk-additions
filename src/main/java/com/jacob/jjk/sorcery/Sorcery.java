@@ -186,6 +186,10 @@ public final class Sorcery {
             Rct.stop(p, null);
             return;
         }
+        if (id == com.jacob.jjk.innate.EnergyDischarge.RELEASE) {   // JJK Additions: G or B let go
+            com.jacob.jjk.innate.EnergyDischarge.release(p);
+            return;
+        }
         if (Rct.active(p)) Rct.stop(p, null);   // can't channel and cast at once
         if (p.getVehicle() instanceof com.jacob.jjk.puppet.MechEntity mech && id >= 0 && id <= 4) {   // piloting: the keys work the mech
             if (id <= 3) mech.pilotKey(p, id);
@@ -229,6 +233,8 @@ public final class Sorcery {
                 case ICE_FORMATION -> com.jacob.jjk.innate.IceFormation.key(p, d, id);
                 case IDLE_DEATH_GAMBLE -> com.jacob.jjk.innate.IdleDeathGamble.key(p, d, id);
                 case PUPPET_MANIPULATION -> com.jacob.jjk.innate.PuppetManipulation.key(p, d, id);
+                case AUSPICIOUS_BEASTS -> com.jacob.jjk.innate.AuspiciousBeasts.key(p, d, id);
+                case ENERGY_DISCHARGE -> com.jacob.jjk.innate.EnergyDischarge.key(p, d, id);
                 default -> {}
             }
             return;
@@ -385,9 +391,11 @@ public final class Sorcery {
         com.jacob.jjk.innate.BoogieWoogie.tick(p, d);
         com.jacob.jjk.innate.BloodManipulation.tick(p, d);
         com.jacob.jjk.innate.SpiritManipulation.tick(p, d);
+        com.jacob.jjk.innate.AuspiciousBeasts.tick(p);
+        com.jacob.jjk.innate.EnergyDischarge.tick(p, d);
         com.jacob.jjk.innate.ProjectionSorcery.tick(p, d);
         float max = d.maxEnergy();
-        if (d.energy < max) {
+        if (d.energy < max && !com.jacob.jjk.innate.EnergyDischarge.charging(p)) {
             float mult = d.restriction == Restriction.CURSED ? 2f : 1f;
             if (d.sixEyes && com.jacob.jjk.tool.last.GojoBlindfoldItem.wearing(p)) mult *= 1.5f;   // the blindfold filters out the noise
             d.energy = Math.min(max, d.energy + Grades.regenPerSecond(d.grade(), d.sixEyes) * mult * com.jacob.jjk.armor.CursedArmor.regenMult(p) / 20f);

@@ -49,7 +49,7 @@ public class SorcererData implements INBTSerializable<CompoundTag> {
     /** Reverse Cursed Technique: understood (once, at death's door). */
     public boolean rctAwakened;
     /** Cooldowns for the G / V / B keys of the newer techniques (ticks). Not saved. */
-    public transient int[] innateCd = new int[4];
+    public transient int[] innateCd = new int[5];
     /** Blood Manipulation: Flowing Red Scale ticks left (negative: the crash afterwards). Not saved. */
     public transient int redScale;
     /** Blood Manipulation wind-ups in progress (ticks left). Not saved. */

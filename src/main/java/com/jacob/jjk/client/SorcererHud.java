@@ -318,6 +318,23 @@ public final class SorcererHud {
                 boolean sp = grade >= Grades.SPECIAL;
                 g.drawString(font, "[" + k[3] + "] " + (sp ? "Maximum: Meteor (80)" : "Flame Wave (22)") + cd(3), x, y, ready(3, sp ? 80 : 22), true);
             }
+            case AUSPICIOUS_BEASTS -> {
+                g.drawString(font, "[" + k[1] + "] Kaichi (15)" + cd(1), x, y, ready(1, 15), true);
+                y += 10;
+                boolean kirin = player.isShiftKeyDown();
+                g.drawString(font, "[" + k[2] + "] " + (kirin ? "Kirin (30)" + (grade < 2 ? " - " + Grades.NAMES[2] : cd(4)) : "Reiki (12) - sneak: Kirin" + cd(2)), x, y,
+                        kirin ? grade < 2 ? DARK : ready(4, 30) : ready(2, 12), true);
+                y += 10;
+                g.drawString(font, "[" + k[3] + "] Ryu (45)" + (grade < 3 ? " - " + Grades.NAMES[3] : cd(3)), x, y, grade < 3 ? DARK : ready(3, 45), true);
+            }
+            case ENERGY_DISCHARGE -> {
+                float tap = com.jacob.jjk.innate.EnergyDischarge.num("tapEnergy"), quick = com.jacob.jjk.innate.EnergyDischarge.num("quickEnergy");
+                g.drawString(font, "[" + k[1] + "] Granite Blast - hold (" + Math.round(tap) + "+)" + cd(1), x, y, ready(1, tap), true);
+                y += 10;
+                g.drawString(font, "[" + k[2] + "] Quick Discharge (" + Math.round(quick) + ")" + cd(2), x, y, ready(2, quick), true);
+                y += 10;
+                g.drawString(font, "[" + k[3] + "] Split Blast - hold (" + Math.round(tap) + "+)" + (grade < 2 ? " - " + Grades.NAMES[2] : cd(3)), x, y, grade < 2 ? DARK : ready(3, tap), true);
+            }
             case PUPPET_MANIPULATION -> {
                 java.util.UUID me = player.getUUID();
                 int n = player.level().getEntitiesOfClass(com.jacob.jjk.puppet.PuppetEntity.class, player.getBoundingBox().inflate(64),

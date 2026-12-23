@@ -69,7 +69,12 @@ public class MechEntity extends PathfinderMob implements GeoEntity {
 
     public static final int ASSEMBLE_TICKS = 40, SHUTDOWN_TICKS = 30;
     public static final int ACTIVE = 0, ENDING = 1;
-    public static final int STOMP_CD = 120, PUNCH_CD = 30, CANNON_CD = 200, CANNON_CHARGE = 26;
+    public static final int STOMP_CD = 120, PUNCH_CD = 30, CANNON_CD = 200;
+
+    public static int cannonCharge() {
+        return com.jacob.jjk.config.CurseNumbers.ticks("charge.mechCannonSeconds");
+    }
+
     /** More than a Special Grade restricted puppeteer regenerates (18/s), so a full reserve runs it for a few minutes. */
     public static final float UPKEEP_PER_SECOND = 22f, CANNON_COST = 40;
     public static final double CANNON_RANGE = 64, STOMP_RADIUS = 6;
@@ -396,10 +401,10 @@ public class MechEntity extends PathfinderMob implements GeoEntity {
     void cannon() {
         ServerLevel sl = (ServerLevel) level();
         triggerAnim("action", "cannon");
-        entityData.set(CHARGE, CANNON_CHARGE + 6);
-        Fx.on(this, FxType.CANNON_CHARGE, CANNON_CHARGE + 100);   // +100 marks it as the mech's charge (bigger, at the muzzle)
+        entityData.set(CHARGE, cannonCharge() + 6);
+        Fx.on(this, FxType.CANNON_CHARGE, cannonCharge() + 100);   // +100 marks it as the mech's charge (bigger, at the muzzle)
         sl.playSound(null, getX(), getY() + 4, getZ(), ModSounds.CANNON_CHARGE.get(), SoundSource.PLAYERS, 2.5f, 0.7f);
-        CurseTasks.later(sl, CANNON_CHARGE, () -> {
+        CurseTasks.later(sl, cannonCharge(), () -> {
             if (ending() || pilot == null) return;
             Vec3 look = pilot.getLookAngle();
             Vec3 muzzle = muzzle();

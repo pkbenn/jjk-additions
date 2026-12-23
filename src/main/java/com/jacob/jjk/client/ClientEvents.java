@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = JJKMod.MODID, value = Dist.CLIENT)
 public final class ClientEvents {
-    static boolean rctHeld;
+    static boolean rctHeld, chargeHeld;
 
 
     @SubscribeEvent
@@ -48,6 +48,11 @@ public final class ClientEvents {
             rctHeld = rctDown;
             PacketDistributor.sendToServer(new TechniquePayload(rctDown ? 5 : 6));
         }
+        // JJK Additions: Granite Blast and Split Blast fire when the key comes up (G = 1, B = 3)
+        boolean chargeDown = ClientData.innate == com.jacob.jjk.sorcery.Innate.ENERGY_DISCHARGE.ordinal() && net.minecraft.client.Minecraft.getInstance().screen == null
+                && (ClientSetup.TECHNIQUE_KEYS[1].isDown() || ClientSetup.TECHNIQUE_KEYS[3].isDown());
+        boolean letGo = chargeHeld && !chargeDown;
+        chargeHeld = chargeDown;
         while (ClientSetup.INFINITY_KEY.consumeClick())
             PacketDistributor.sendToServer(new com.jacob.jjk.network.ToolPayload(com.jacob.jjk.network.ToolPayload.INFINITY, 0, 0));
         while (ClientSetup.DODGE_KEY.consumeClick()) {
@@ -66,8 +71,10 @@ public final class ClientEvents {
                     continue;
                 }   // Cursed Spirit Manipulation's V is the release wheel (tap) or release-all (hold)
                 PacketDistributor.sendToServer(new TechniquePayload(i));
+                if (i == 1 || i == 3) letGo |= !chargeDown;
             }
         }
+        if (letGo) PacketDistributor.sendToServer(new TechniquePayload(com.jacob.jjk.innate.EnergyDischarge.RELEASE));   // after the press, so a quick tap arrives in order
     }
 
     @SubscribeEvent
