@@ -186,17 +186,22 @@ final class CursedMobChecks {
         check("Rot Hounds come in packs of 3 to 5", sized, sizes);
     }
 
+    static void face(ServerPlayer p, double x, double y, double z, float yaw) {
+        p.moveTo(x, y, z, yaw, 0);
+        p.setYHeadRot(yaw);   // (a server player looks where its head points)
+    }
+
     private static void villager(ServerLevel level) {
         Villager v = spawn(level, EntityType.VILLAGER, 9.5);
         HollowVillagerEntity h = CursedSwaps.hollow(level, v);
         h.setNoAi(true);
         boolean plain = v.isRemoved() && h.concealed() && h.disguised() && h.isPersistenceRequired() && h.getName().getString().equals(EntityType.VILLAGER.getDescription().getString());
         ServerPlayer p = ExpansionChecks.sorcerer(level, "trader", Innate.CURSED_SPIRIT_MANIPULATION, 2);
-        p.moveTo(h.getX() - 3, h.getY(), h.getZ(), -90, 0);   // looking at it
+        face(p, h.getX() - 3, h.getY(), h.getZ(), -90);   // looking at it
         boolean facing = h.backTurned(p);
-        p.moveTo(h.getX() - 3, h.getY(), h.getZ(), 90, 0);
+        face(p, h.getX() - 3, h.getY(), h.getZ(), 90);
         boolean away = h.backTurned(p);
-        p.moveTo(h.getX() - 9, h.getY(), h.getZ(), 90, 0);
+        face(p, h.getX() - 9, h.getY(), h.getZ(), 90);
         boolean far = h.backTurned(p);
         h.interact(p, InteractionHand.MAIN_HAND);
         check("a Hollow Villager passes for one until you turn your back up close or ask to trade", plain && !facing && away && !far && !h.concealed() && h.getTarget() == p,
@@ -211,11 +216,11 @@ final class CursedMobChecks {
     private static void watcher(ServerLevel level) {
         ServerPlayer p = ExpansionChecks.sorcerer(level, "watched", Innate.CURSED_SPIRIT_MANIPULATION, 4);
         WatcherEntity w = Phase7Checks.curse(level, CurseType.WATCHER, 24.5, 8.5);
-        p.moveTo(16.5, 201, 8.5, -90, 0);   // looking at it
+        face(p, 16.5, 201, 8.5, -90);   // looking at it
         w.reveal();
         boolean seen = w.watched(), blow = w.doHurtTarget(p);
-        p.moveTo(16.5, 201, 8.5, 90, 0);
-        boolean unseen = !w.watched(), jumped = w.blinkBehind(p), behind = w.getX() > p.getX() && w.distanceTo(p) < 3.5, waits = !w.doHurtTarget(p);
+        face(p, 16.5, 201, 8.5, 90);
+        boolean unseen = !w.watched(), jumped = w.blinkBehind(p), behind = w.getX() > p.getX() + 1 && w.distanceTo(p) < 3.5, waits = !w.doHurtTarget(p);
         check("a Watcher can't touch you while you look at it, jumps behind you when you don't, and gives you a moment", seen && !blow && unseen && jumped && behind && waits,
                 "seen " + seen + ", hit while seen " + blow + ", unseen " + unseen + ", jumped " + jumped + " behind " + behind + ", waits " + waits);
         w.discard();

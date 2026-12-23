@@ -381,7 +381,7 @@ final class Phase7Checks {
             for (String skill : skills) {
                 boolean count = type == CurseType.OKIKU;
                 boolean close = type == CurseType.TENOME || type == CurseType.NURE_ONNA || skill.equals("swallow");   // these only reach two or three blocks
-                boolean leap = type == CurseType.GAKI;   // its lunge hurts by carrying its bite to you, so the bite stays on
+                boolean leap = type == CurseType.GAKI || type == CurseType.HOLLOW_VILLAGER;   // its lunge hurts by carrying its bite to you, so the bite stays on
                 at(t, () -> {
                     home(level);
                     foe = (CurseEntity) ModEntities.CURSES.get(type).get().create(level);
